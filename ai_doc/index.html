@@ -32,8 +32,9 @@
   <ul id="list"><li class="empty">불러오는 중…</li></ul>
 </main>
 <script>
-const FALLBACK = ["apple_podcasts_select_disabled_option.html", "audioplus_playpause_status_mismatch_20261125.html", "blockfile_cache_period_size.html", "brs143_porting_leak_cpu_audit_20261124.html", "brs_mobis_nowplaying_duration_api_20261125.html", "claude_crash_stack_trace_review.htm", "claude_popup_player_bug.htm", "codex_crash-stack-trace-review.htm", "cp_pc_memleak_spotify_skillshare_20261123.html", "disk_cache_blockfile_vs_simple.html", "picknow_app_partition_storage.html", "release_devtools_cdp_block_20261124.html"];
+const FALLBACK = ["apple_podcasts_select_disabled_option.html", "audioplus_playpause_status_mismatch_20261125.html", "audioplus_track_change_flicker_5623_20261201.html", "blockfile_cache_period_size.html", "brs143_porting_leak_cpu_audit_20261124.html", "brs_mobis_nowplaying_duration_api_20261125.html", "claude_crash_stack_trace_review.htm", "claude_popup_player_bug.htm", "codex_crash-stack-trace-review.htm", "cp_pc_memleak_spotify_skillshare_20261123.html", "disk_cache_blockfile_vs_simple.html", "picknow_app_partition_storage.html", "release_devtools_cdp_block_20261124.html"];
 const DESC = {
+  "audioplus_track_change_flicker_5623_20261201.html": "Audio+ 곡 전환 때 홈 위젯에 이전 곡 제목·아트, CP 이름, 페이지 제목이 보이거나 기본 배경이 바뀌던 문제(5623). 원인 6개와 brs·wch 수정 정리.",
   "apple_podcasts_select_disabled_option.html": "Apple Podcasts 드롭박스에서 선택 불가(disabled) 항목이 터치로 선택되는 문제. Blink가 터치(GestureTap) 경로에서 disabled 검사를 안 하는 엔진 결함.",
   "audioplus_playpause_status_mismatch_20261125.html": "Audio+ 홈 위젯 재생 버튼을 빠르게 누르면 재생 중인데 ▶로 남는 문제. 비동기 setNowPlayingInfo가 지난 PAUSED를 늦게 보내 덮어씀.",
   "blockfile_cache_period_size.html": "인터넷 사용 기록 삭제 화면의 캐시 용량이 기간과 상관없이 전체 크기로 나오던 문제. blockfile 백엔드에 기간별 크기 계산을 추가하고 단말에서 확인.",

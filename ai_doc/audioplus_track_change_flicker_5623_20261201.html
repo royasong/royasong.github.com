@@ -1,0 +1,92 @@
+<title>Audio+ 곡 전환 깜빡임 2026-12-01</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#1b2130; --muted:#5b6474; --line:#dde1e8;
+  --accent:#2b5fb8; --hi:#c2372f; --mid:#b8740f; --ok:#2f7a4f; --chip:#eef1f6;
+  --sans:"IBM Plex Sans KR",system-ui,-apple-system,"Noto Sans KR",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1f28; --fg:#e4e8ef; --muted:#9aa3b2; --line:#2c3340;
+  --accent:#7ea6ec; --hi:#f07a70; --mid:#e2a94a; --ok:#6fcf97; --chip:#232a36; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1f28; --fg:#e4e8ef; --muted:#9aa3b2; --line:#2c3340;
+  --accent:#7ea6ec; --hi:#f07a70; --mid:#e2a94a; --ok:#6fcf97; --chip:#232a36; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+main{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1{font-size:1.6rem;margin:0;text-wrap:balance}
+h2{font-size:1.15rem;margin:0 0 10px;text-wrap:balance}
+p{margin:0}
+.meta{color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px 16px}
+code{font-family:var(--mono);font-size:.84em;background:var(--chip);padding:1px 5px;border-radius:4px;word-break:break-all}
+pre{font-family:var(--mono);font-size:.82rem;background:var(--chip);padding:12px;border-radius:6px;overflow-x:auto;margin:8px 0 0}
+section{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;letter-spacing:.04em}
+td:first-child{white-space:nowrap;font-family:var(--mono);font-size:.84rem}
+tr.bad td{background:color-mix(in srgb,var(--hi) 9%,transparent)}
+ul,ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px}
+.note{color:var(--muted);font-size:.88rem}
+.callout{border:2px solid var(--hi)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid currentColor}
+.todo{color:var(--mid)} .done{color:var(--ok)}
+</style>
+
+<main>
+<h1>Audio+ 곡 전환 깜빡임 (HKMCCCNCMO-5623) 2026-12-01</h1>
+<div class="meta"><span>대상: Audio+ 홈 위젯 · NPB</span><span>CP: Amazon Music, Spotify, SoundCloud</span><span>저장소: brs_143, webcommonhmi</span></div>
+
+<section class="callout">
+<h2>요약</h2>
+<p>곡이 바뀔 때 홈 위젯에 <b>이전 곡 제목·아트</b>, <b>CP 이름("Amazon Music")</b>, <b>페이지 제목</b>이 잠깐 보이거나, 기본 배경이 한 번 더 바뀌던 문제. 원인 6개를 brs 5곳 + wch 1곳에서 고침.</p>
+</section>
+
+<section>
+<h2>증상과 원인</h2>
+<div class="tbl"><table>
+<tr><th>#</th><th>증상</th><th>원인</th><th>수정</th></tr>
+<tr><td>1</td><td>재생 시작 순간 제목 줄에 "Amazon Music"</td><td>LOADING 때 NPB용으로 보낸 CP 이름이 남은 채 PLAYING 상태가 먼저 도착</td><td>wch <code>refreshContentText()</code> <code>isDefaultInfo</code>면 제목 줄 비움</td></tr>
+<tr><td>2</td><td>새 곡 재생 중 이전 곡 제목·아트 0.3~2초</td><td>Amazon이 새 곡 재생 뒤 늦게 metadata 설정 → 새 media id에 이전 곡 정보가 실림, 이전 아트 재다운로드도 전송</td><td>brs <code>previous_track_metadata_</code>: 페이지가 새 metadata를 줄 때까지 빈 정보, 현재 artwork 아닌 다운로드 drop</td></tr>
+<tr><td>3</td><td>광고(곡 정보 없는 mp3)에 이전 곡 아트</td><td>media id 변경 시 이전 곡 <code>download_path_</code>를 그대로 재전송</td><td>brs <code>download_src_</code>: 받은 아트 URL이 현재 artwork에 있을 때만 재전송</td></tr>
+<tr><td>4</td><td>광고 중 제목 줄에 "Amazon Music | Stream Songs…"</td><td>metadata 없으면 Chromium이 페이지 제목을 title로 채움</td><td>brs: Audio+는 페이지가 title을 안 주면 빈 제목</td></tr>
+<tr><td>5</td><td>곡 끝에 기본 이미지 + 이전 곡 제목 한 프레임 (Spotify)</td><td>비동기 setMetadata의 오래된 PAUSED 응답이 LOADING 뒤에 도착, 6044의 보류 이미지가 그 응답과 함께 나감</td><td>brs <code>Audio.cc</code>: 최신 요청 응답만 전송(버린 응답이 force면 최신을 force로)</td></tr>
+<tr><td>6</td><td>광고 끝 → 다음 곡 사이 기본 배경이 다른 랜덤으로 바뀜</td><td>LOADING마다 <code>nextRandomImage()</code></td><td>brs: Audio+는 앱 진입 때만 랜덤 배경 변경</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>수정 후 기대 화면</h2>
+<ul>
+<li>곡 → 곡: 이전 곡 아트·제목 → (빈칸 + 기본 이미지) → 새 제목 → 새 아트</li>
+<li>곡 → 광고: CP 이름 + 빈 제목 + 기본 이미지(Audio+ 로고), 진행 원호 유지</li>
+<li>광고 → 곡: 같은 기본 배경 유지 → 새 곡 아트</li>
+<li>Video+, SoundCloud(다음 곡 정보를 먼저 주는 CP)는 기존과 동일</li>
+</ul>
+</section>
+
+<section>
+<h2>검증</h2>
+<ul>
+<li>수정 전 재현: 1201_amazon3(광고), 1201_amazon4(곡→곡), 1201_amazon7(Spotify 곡 끝)</li>
+<li>기존 로그 16개, 곡 전환 42곳을 수정 코드로 대입해 전부 차단 확인</li>
+<li>실기기(수정 빌드): 1201_amazon5·6 정상, amazon8에서 #6 확인 → 수정</li>
+<li class="todo">미확인: #5 force 보완·#6 실기기, 광고 중 NPB 빈 제목 표시(사양 미정의)</li>
+</ul>
+<p class="note">DLT 키워드: <code>drop the previous track's artwork</code>, <code>dropped, a newer metadata follows</code>, <code>isRequireMakeRandomImage bRequire: 0</code></p>
+</section>
+
+<section>
+<h2>변경 파일</h2>
+<ul>
+<li>brs: <code>content/browser/media/session/media_session_impl.cc/.h</code>, <code>obigo/extension/app/ccnc/policy/nowplaying_controller_ccnc.cc</code>, <code>app_policy_ccnc.cc</code>, <code>obigo/extension/media/*</code>, <code>obigo/port/media/ccnc/Audio.cc</code></li>
+<li>wch: <code>hwebappwidget/qml/HWebAppWidget.qml</code> (+ hwebappwidget QML 줄바꿈 CRLF 통일)</li>
+<li>재부팅: wch 변경 시 필요(HOME 프로세스), brs만이면 webappmanager 재시작</li>
+</ul>
+<p class="note">관련: 6044(#2224) 이미지 보류, 5958 비동기 setMetadata. 범위 밖: 광고 mp3 재생 멈춤(GStreamer), 아트 표시 지연(Chromium 구조).</p>
+</section>
+</main>

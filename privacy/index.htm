@@ -142,6 +142,7 @@
   .grid .card { margin-bottom: 0; }
   .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   @media (max-width: 1100px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .grid-1 { grid-template-columns: 1fr; }
   @media (max-width: 560px) { .grid, .grid-4 { grid-template-columns: 1fr; } }
   .shots-label { font-size: 15px; font-weight: 600; color: #35506f; margin: 20px 0 8px; }
   .shots { align-items: start; }
@@ -222,17 +223,17 @@
 <textarea spellcheck="false">[개선 완료/Fixed]
 원인 : -
 대책 : -
-일정 : `21.12/27
+일정 : `27.12/27
 Cause: -
 Countermeasure: -
-Date : `21.12/27</textarea>
+Date : `27.12/27</textarea>
   </div>
   <div class="card tpl">
     <div class="tpl-head"><span>양식 2 <span class="tag">Will be fixed</span></span><button class="copy-btn" title="복사"></button></div>
 <textarea spellcheck="false">[대책 완료/Will be fixed]
 원인 : -
 대책 : -
-일정 : '22.2/7
+일정 : '27.2/7
 Cause: -
 Countermeasure: -
 Date : -</textarea>
@@ -256,15 +257,25 @@ action division : -</textarea>
   </div>
 </div>
 
-<div class="shots-label">예제설명</div>
+<div class="shots-label">예제설명(92의 경우 label:WebAppM&S(26)/143은 WebAppPick)</div>
 <div class="grid shots">
   <a href="mobis_jira1.png" target="_blank"><img src="mobis_jira1.png" alt="Mobis JIRA 1"></a>
   <a href="mobis_jira2.png" target="_blank"><img src="mobis_jira2.png" alt="Mobis JIRA 2"></a>
 </div>
 
-<div class="shots-label">시간입력시</div>
-<div class="shots">
-  <a href="mobis_jira_time.png" target="_blank"><img src="mobis_jira_time.png" alt="Mobis JIRA time"></a>
+<div class="shots-label">resolve하는 법</div>
+<div class="card">
+  <ol>
+    <li>sub-task 생성하고 done 처리 (향후 시간입력용)</li>
+    <li>모비스 task 지라에서 아래와 같이 <b>[대책 완료/Will be fixed]</b> 작성. 영어도 포함</li>
+    <li>status를 resolve 처리</li>
+  </ol>
+  <div style="color:#d93025;font-weight:600">(중요: sub task에 label 작성!!)</div>
+</div>
+<div class="grid grid-1 shots">
+  <a href="resolve1.png" target="_blank"><img src="resolve1.png" alt="Resolve 1"></a>
+  <a href="resolve2.png" target="_blank"><img src="resolve2.png" alt="Resolve 2"></a>
+  <a href="resolve3.png" target="_blank"><img src="resolve3.png" alt="Resolve 3"></a>
 </div>
 
 <footer><a href="../index.htm">← Dashboard</a></footer>

@@ -32,3 +32,8 @@
 2026-11-27 (금)  총 8h
   - HKMCCCNCMO-5603    4h  [AVNSTDG6-422231] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+]"Please select content" is not displayed on home widget and NPB  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5603?focusedWorklogId=119747
   - HKMCCCNCMO-5958    4h  [AVNSTDG6-428993] [MTCI][SQA-AE][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+] Screen does not transit to HOME screen when HOME HK is selected in Video+/Audio+ Splash screen  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5958?focusedWorklogId=119748
+
+2026-11-30 (월)  총 8h
+  - HKMCCCNCMO-5986    4h  [AVNSTDG6-429497] [MTCI][SQA-AE][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+] Progress Timer is not displayed for Video+ CP apps  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5986?focusedWorklogId=119777
+  - HKMCCCNCMO-5623    2h  [AVNSTDG6-422289] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+]Flickering is observed on home media widget when home HK is pressed  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5623?focusedWorklogId=119778
+  - HKMCCCNCMO-5572    2h  [AVNSTDG6-422033] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+]Home media wiget content is not displaying as per HMI spec  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5572?focusedWorklogId=119779

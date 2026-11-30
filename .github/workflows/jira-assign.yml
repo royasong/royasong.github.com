@@ -1,0 +1,52 @@
+name: Update Jira assign list
+
+# work_roya/index.htm 의 "업무할당" 표 데이터를 갱신한다.
+# 결과는 main 이 아닌 pr-data 브랜치의 webdata/jira_assign.json 에 커밋하므로
+# main 을 amend/force-push 해도 영향이 없다.
+# 페이지의 "갱신" 버튼이 workflow_dispatch 로 이 워크플로우를 실행한다.
+# 필요한 secret: JIRA_USER_EMAIL, JIRA_API_KEY
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pr-data-writer
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main (script)
+        uses: actions/checkout@v4
+        with:
+          path: src
+          sparse-checkout: .github/scripts
+
+      - name: Checkout pr-data branch
+        uses: actions/checkout@v4
+        with:
+          ref: pr-data
+          path: data
+
+      - name: Query Jira
+        env:
+          JIRA_USER_EMAIL: ${{ secrets.JIRA_USER_EMAIL }}
+          JIRA_API_KEY: ${{ secrets.JIRA_API_KEY }}
+        run: python3 src/.github/scripts/jira_assign.py data/webdata/jira_assign.json
+
+      - name: Commit and push
+        working-directory: data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add webdata/jira_assign.json
+          git commit -m "chore: Jira 업무할당 갱신"
+          for i in 1 2 3; do
+            git push origin pr-data && exit 0
+            git pull --rebase origin pr-data
+          done
+          exit 1

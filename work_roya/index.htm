@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><title>Roya Work</title><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style>body{font-family:sans-serif;margin:24px;}li{margin:12px 0;font-size:15px;}code{background:#f2f3f5;padding:2px 6px;border-radius:4px;font-size:13px;}button{font-size:12px;margin-left:6px;}.note{font-size:12px;color:#888;margin-top:4px;}</style>
+<style>body{font-family:sans-serif;margin:24px;}li{margin:12px 0;font-size:15px;}code{background:#f2f3f5;padding:2px 6px;border-radius:4px;font-size:13px;}button{font-size:12px;margin-left:6px;}.note{font-size:12px;color:#888;margin-top:4px;}table.asg{border-collapse:collapse;font-size:13px;}table.asg th,table.asg td{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top;}table.asg th{background:#f2f3f5;white-space:nowrap;}table.asg td:nth-child(-n+8){white-space:nowrap;}</style>
 <script>
 var SPEC_PATH="file:///home/obigo/Public/memo/ccNC_guide_PickNow_PickAudio_all_v0.3_261023/";
 function copyPath(b){(navigator.clipboard?navigator.clipboard.writeText(SPEC_PATH):Promise.reject()).catch(function(){var t=document.createElement("textarea");t.value=SPEC_PATH;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();}).finally(function(){b.textContent="복사됨";setTimeout(function(){b.textContent="경로 복사";},1200);});}
@@ -13,4 +13,64 @@ function copyPath(b){(navigator.clipboard?navigator.clipboard.writeText(SPEC_PAT
   <button onclick="copyPath(this)">경로 복사</button>
   <div class="note">회사자료라 업로드하지 않음. 로컬 폴더 <code>/home/obigo/Public/memo/ccNC_guide_PickNow_PickAudio_all_v0.3_261023</code> 를 엽니다.<br>github.io(https)에서 열면 브라우저가 file:// 링크를 막을 수 있으니, 그때는 "경로 복사"(file:/// 주소) 후 브라우저 주소창에 붙여넣으세요.</div></li>
 </ul>
+<h3>업무할당 <span class="note" id="asgNote">(2026-12-01 기준, 5건)</span> <button id="asgBtn" onclick="asgRefresh()">갱신</button> <span class="note" id="asgMsg"></span> <a class="note" href="https://obigoinc.atlassian.net/issues/?jql=%28project+%3D+%22GR_HKMC_CCNC_MOBIS_AGB+%22+OR+project+%3D+GR_HKMC_CCIC_LGE_AGB+OR+project+%3D+GR_HKMC_GEN6_LGE_AGB+OR+project+%3D+GR_HKMC_WEBSOLUTION+OR+project+%3D+GR_MOTREX_CCNC_PICKNOW+OR+project+%3D+AppFramework1+OR+project+%3D+GR_WEBENGINE_UPGRADE_RND+OR+project+%3D+GR_KGM_SE10_PICKNOW+OR+project+%3D+MF1%29+AND+issuetype+in+%28Bug%2C+Sub-task%2C+subTaskIssueTypes%28%29%29+AND+status+not+in+%28DONE%2C+CLOSED%2C+MODIFIED%2C+%22INTERNAL+RELEASED%22%2C+PENDING%2C+VERIFIED%2C+CONFIRMED%2C+Cancelled%29+AND+%28assignee+%3D+712020%3A385e1b0b-a0b2-4f82-aaf1-c629d7c229ab+OR+assignee+%3D+712020%3Ae7485331-0f3c-419d-95c5-e4a05e5aa0cc+OR+assignee+%3D+712020%3A956aad46-bc98-4a06-953f-cd013f7e90ec+OR+assignee+%3D+712020%3A565380da-24d7-4ee6-b9e0-b3a741895901+OR+assignee+%3D+712020%3A0d04de4e-54ad-45cd-b489-fe57a3abcc0d+OR+assignee+%3D+5aa7710936a3a82a4e2ea5c3+OR+assignee+%3D+712020%3A4f250bed-c1bc-4829-9f3d-870379d5f635+OR+assignee+%3D+5aa9c90bf75bb52a8232b1df+OR+assignee+%3D+5aa9c90bbbead52a7eed8f13+OR+assignee+%3D+5aa9c90ba903362a5788e919+OR+assignee+%3D+712020%3A9664b55c-b603-426f-815f-78cdfde13305%29+AND+assignee+%3D+5aa9c90bbbead52a7eed8f13+ORDER+BY+duedate+ASC" target="_blank" rel="noopener">Jira에서 보기</a></h3>
+<table class="asg" id="asgTable">
+<tr><th>#</th><th>이슈</th><th>프로젝트</th><th>유형</th><th>상태</th><th>우선순위</th><th>기한</th><th>생성일</th><th>요약</th></tr>
+<tr><td>1</td><td><a href="https://obigoinc.atlassian.net/browse/MF1-29" target="_blank" rel="noopener">MF1-29</a></td><td>MF1</td><td>하위 작업</td><td>해야 할 일</td><td>Medium</td><td>-</td><td>2026-11-25</td><td>차량 프로필 리셋시 pick 시리즈 쿠키 캐시폴더 삭제</td></tr>
+<tr><td>2</td><td><a href="https://obigoinc.atlassian.net/browse/MF1-24" target="_blank" rel="noopener">MF1-24</a></td><td>MF1</td><td>하위 작업</td><td>해야 할 일</td><td>Medium</td><td>-</td><td>2026-11-17</td><td>chrome://inspector 진입점 막기(by keyboard)</td></tr>
+<tr><td>3</td><td><a href="https://obigoinc.atlassian.net/browse/MF1-22" target="_blank" rel="noopener">MF1-22</a></td><td>MF1</td><td>하위 작업</td><td>해야 할 일</td><td>Medium</td><td>-</td><td>2026-11-04</td><td>http 사이트 열리지 않도록</td></tr>
+<tr><td>4</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5649" target="_blank" rel="noopener">HKMCCCNCMO-5649</a></td><td>GR_HKMC_CCNC_MOBIS_AGB</td><td>버그</td><td>RC ANALYSED</td><td>Medium</td><td>-</td><td>2026-09-29</td><td>[AVNSTDG6-422361] [MTCI][SQA2][IVI_V&amp;V1][ccNC][CCS][VIDEO+_AUDIO+]&quot;Preparing...&quot; is not displayed on NPB during preparing screen</td></tr>
+<tr><td>5</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5623" target="_blank" rel="noopener">HKMCCCNCMO-5623</a></td><td>GR_HKMC_CCNC_MOBIS_AGB</td><td>버그</td><td>RC ANALYSED</td><td>Medium</td><td>-</td><td>2026-09-28</td><td>[AVNSTDG6-422289] [MTCI][SQA2][IVI_V&amp;V1][ccNC][CCS][VIDEO+_AUDIO+]Flickering is observed on home media widget when home HK is pressed</td></tr>
+</table>
+<script>
+/* 업무할당 갱신: 버튼 → GitHub Actions(jira-assign.yml) workflow_dispatch → pr-data 브랜치 webdata/jira_assign.json 갱신 → 표 다시 그림.
+   페이지 로드 시에도 JSON 을 읽어 최신 결과로 바꾼다(실패하면 위의 정적 표 유지).
+   토큰: 같은 origin(royasong.github.io) 의 pr-review-live.htm 토큰(localStorage "gh_pr_review_token")을 같이 쓴다 → 따로 입력 불필요.
+   그 토큰에 royasong.github.com Actions 쓰기 권한이 없어 401/403 이면 그때만 전용 PAT 를 입력받아 "gh-dispatch-pat" 에 저장(우선 사용). */
+var ASG_REPO="royasong/royasong.github.com", ASG_WF="jira-assign.yml", ASG_PAT_KEY="gh-dispatch-pat", ASG_SHARED_KEY="gh_pr_review_token", asgNoShared=false;
+function asgPat(ask){var t=null;try{t=localStorage.getItem(ASG_PAT_KEY)||(asgNoShared?null:localStorage.getItem(ASG_SHARED_KEY));}catch(e){}
+  if(!t&&ask){t=prompt("GitHub fine-grained token (royasong.github.com 저장소, Actions: Read and write)");
+    if(t){t=t.trim();try{localStorage.setItem(ASG_PAT_KEY,t);}catch(e){}}}return t;}
+function asgApi(path,opt){opt=opt||{};var h=opt.headers||{};h["Accept"]=h["Accept"]||"application/vnd.github+json";
+  var t=asgPat(false);if(t)h["Authorization"]="Bearer "+t;opt.headers=h;opt.cache="no-store";
+  return fetch("https://api.github.com/repos/"+ASG_REPO+path,opt);}
+function asgEsc(v){return String(v).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function asgMsg(t){document.getElementById("asgMsg").textContent=t;}
+function asgLoad(){
+  return asgApi("/contents/webdata/jira_assign.json?ref=pr-data",{headers:{"Accept":"application/vnd.github.raw+json"}})
+  .then(function(r){if(!r.ok)throw new Error("JSON "+r.status);return r.json();})
+  .then(function(d){
+    var h='<tr><th>#</th><th>이슈</th><th>프로젝트</th><th>유형</th><th>상태</th><th>우선순위</th><th>기한</th><th>생성일</th><th>요약</th></tr>';
+    d.issues.forEach(function(it,i){
+      h+='<tr><td>'+(i+1)+'</td><td><a href="'+asgEsc(d.jiraUrl+"/browse/"+it.key)+'" target="_blank" rel="noopener">'+asgEsc(it.key)+'</a></td><td>'
+        +asgEsc(it.project)+'</td><td>'+asgEsc(it.type)+'</td><td>'+asgEsc(it.status)+'</td><td>'+asgEsc(it.priority)+'</td><td>'
+        +asgEsc(it.due)+'</td><td>'+asgEsc(it.created)+'</td><td>'+asgEsc(it.summary)+'</td></tr>';});
+    document.getElementById("asgTable").innerHTML=h;
+    var k=new Date(new Date(d.updatedAt).getTime()+9*3600e3).toISOString().replace("T"," ").slice(0,16);
+    document.getElementById("asgNote").textContent="("+k+" 기준, "+d.issues.length+"건)";});
+}
+function asgSleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+function asgRefresh(){
+  var b=document.getElementById("asgBtn");if(!asgPat(true))return;
+  b.disabled=true;var t0=Date.now();asgMsg("실행 요청 중…");
+  asgApi("/actions/workflows/"+ASG_WF+"/dispatches",{method:"POST",body:JSON.stringify({ref:"main"})})
+  .then(function(r){
+    if(r.status===401||r.status===403){try{localStorage.removeItem(ASG_PAT_KEY);}catch(e){}asgNoShared=true;throw new Error("토큰 권한 오류("+r.status+"), 다시 눌러 Actions 쓰기 권한 토큰 입력");}
+    if(r.status!==204)throw new Error("dispatch "+r.status);
+    return (function poll(n){
+      if(n>60)throw new Error("시간 초과(Actions 탭 확인)");
+      return asgSleep(5000).then(function(){return asgApi("/actions/workflows/"+ASG_WF+"/runs?event=workflow_dispatch&per_page=5");})
+      .then(function(r){return r.json();}).then(function(d){
+        var run=(d.workflow_runs||[]).filter(function(x){return new Date(x.created_at).getTime()>=t0-15000;}).pop();
+        if(!run){asgMsg("실행 대기 중…");return poll(n+1);}
+        if(run.status!=="completed"){asgMsg("Jira 조회 중… ("+run.status+")");return poll(n+1);}
+        if(run.conclusion!=="success")throw new Error("실패: "+run.conclusion+" "+run.html_url);
+      });})(0);
+  })
+  .then(asgLoad).then(function(){asgMsg("갱신 완료");})
+  .catch(function(e){asgMsg(e.message);})
+  .finally(function(){b.disabled=false;});
+}
+asgLoad().catch(function(){});
+</script>
 </body></html>

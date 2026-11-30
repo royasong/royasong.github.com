@@ -1136,6 +1136,7 @@
           <option value="open">open PR</option>
           <option value="my">my PR(open)</option>
           <option value="myall">my PR(all)</option>
+          <option value="mymerged">my merged PR</option>
           <option value="branches">branches</option>
         </select>
       </div>
@@ -2885,7 +2886,8 @@ const PR_QUERIES = {
   review: "is%3Apr+is%3Aopen+user-review-requested%3A%40me",
   open: "is%3Apr+is%3Aopen",
   my: "is%3Apr+is%3Aopen+author%3A%40me",
-  myall: "is%3Apr+author%3A%40me"
+  myall: "is%3Apr+author%3A%40me",
+  mymerged: "is%3Apr+is%3Amerged+author%3A%40me"
 };
 
 const PR_LABELS = {
@@ -2893,6 +2895,7 @@ const PR_LABELS = {
   open: "open PR",
   my: "my PR(open)",
   myall: "my PR(all)",
+  mymerged: "my merged PR",
   branches: "branches"
 };
 
