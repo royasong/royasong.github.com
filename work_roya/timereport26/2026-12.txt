@@ -1,0 +1,13 @@
+# Jira 업무로그 2026-12 (jira-worklog 자동 입력)
+
+2026-12-01 (화)  총 8h
+  - HKMCCCNCMO-5623    4h  [AVNSTDG6-422289] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+]Flickering is observed on home media widget when home HK is pressed  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5623?focusedWorklogId=119846
+  - HKMCCCNCMO-5572    1h  [AVNSTDG6-422033] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+]Home media wiget content is not displaying as per HMI spec  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5572?focusedWorklogId=119847
+  - HKMCCCNCMO-5986    1h  [AVNSTDG6-429497] [MTCI][SQA-AE][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+] Progress Timer is not displayed for Video+ CP apps  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5986?focusedWorklogId=119848
+  - HKMCCCNCMO-5316    1h  PickAudio - NPP 사양 개발  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5316?focusedWorklogId=119849
+  - HKMCCCNCMO-5819    1h  [AVNSTDG6-424482] [MTCI][SQA-AE][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+] Abnormal behavior is observed on Home Media Widget during marquee operation  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5819?focusedWorklogId=119850
+
+2026-12-02 (수)  총 8h
+  - HKMCCCNCMO-5623    6h  [AVNSTDG6-422289] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+]Flickering is observed on home media widget when home HK is pressed  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5623?focusedWorklogId=119878
+  - HKMCCCNCMO-6064    1h  [AVNSTDG6-432002] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][AUDIO+]"Please select content" is not displayed on home widget  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6064?focusedWorklogId=119879
+  - HKMCCCNCMO-6066    1h  [AVNSTDG6-432016] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][VIDEO+ & AUDIO+] Previously played Audio/Video image is retained and displayed on the NBP screen.  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6066?focusedWorklogId=119880

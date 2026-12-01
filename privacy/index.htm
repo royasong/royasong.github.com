@@ -199,9 +199,15 @@
   <div class="card">
     <ul>
       <li>Mobis 에서 확인하는 Work Log 기준</li>
-      <li>SubTask</li>
-      <li>Label 추가</li>
-      <li>오비고 WorkLog + 30% 추가하여 작성</li>
+      <li>SubTask 생성규칙
+        <ul>
+          <li>SubTask title<br>
+            task 가 [MTCI][SQA2][IVI_V&amp;V1][ccNC][CCS][AUDIO+]"Please select content" is not displayed on home widget 라면<br>
+            sub task는 "Please select content" is not displayed on home widget 로 title 설정</li>
+        </ul>
+      </li>
+      <li>Label 설정 (92 : WebAppM&amp;S(26) / <b>143 : WebAppPick</b>)</li>
+      <li>sub task 에만 work log 기록 - 오비고 WorkLog + 30% 추가하여 작성</li>
       <li style="color:#d93025;font-weight:600">양식에 맞게 수정사항 적을때 수정내용 대해 개발사항을 자세히 쓰면 설명요구받거나 reject될수있으니<br>일반인 대상 쉽고 문제없을만한 문구를 사용하여 수정내용 작성할 것!!</li>
     </ul>
   </div>
@@ -209,10 +215,13 @@
     <div class="tpl-head">ex) 버그 이슈 정리</div>
     <a href="https://jira.mobis.co.kr/browse/AVNSTDG6-420120" target="_blank" rel="noopener">https://jira.mobis.co.kr/browse/AVNSTDG6-420120</a>
     <ol>
-      <li>SubTask 생성</li>
-      <li>SubTask에 Work Time Log 추가 처리</li>
-      <li>SubTask에 라벨 입력 후 Status Done 처리</li>
-      <li>상위 버그 Ticket resolve 처리</li>
+      <li>SubTask 생성(title/label 입력)</li>
+      <li>SubTask에 Work Time Log 기록</li>
+    </ol>
+    <div>이슈 완료후</div>
+    <ol>
+      <li>SubTask done 처리</li>
+      <li>상위 버그 Ticket resolve 처리하면서 아래의 양식에 맞춰서 개선 대책 입력</li>
     </ol>
   </div>
   </div>
@@ -257,7 +266,7 @@ action division : -</textarea>
   </div>
 </div>
 
-<div class="shots-label">예제설명(92의 경우 label:WebAppM&S(26)/143은 WebAppPick)</div>
+<div class="shots-label">예제설명</div>
 <div class="grid shots">
   <a href="mobis_jira1.png" target="_blank"><img src="mobis_jira1.png" alt="Mobis JIRA 1"></a>
   <a href="mobis_jira2.png" target="_blank"><img src="mobis_jira2.png" alt="Mobis JIRA 2"></a>

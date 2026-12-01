@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><title>Roya Work</title><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style>body{font-family:sans-serif;margin:24px;}li{margin:12px 0;font-size:15px;}code{background:#f2f3f5;padding:2px 6px;border-radius:4px;font-size:13px;}button{font-size:12px;margin-left:6px;}.note{font-size:12px;color:#888;margin-top:4px;}table.asg{border-collapse:collapse;font-size:13px;}table.asg th,table.asg td{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top;}table.asg th{background:#f2f3f5;white-space:nowrap;}table.asg td:nth-child(-n+8){white-space:nowrap;}</style>
+<style>body{font-family:sans-serif;margin:24px;}li{margin:12px 0;font-size:15px;}code{background:#f2f3f5;padding:2px 6px;border-radius:4px;font-size:13px;}button{font-size:12px;margin-left:6px;}.note{font-size:12px;color:#888;margin-top:4px;}table.asg{border-collapse:collapse;font-size:13px;}table.asg th,table.asg td{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top;}table.asg th{background:#f2f3f5;white-space:nowrap;}table.asg td:nth-child(-n+8){white-space:nowrap;}table.asg td.chk{text-align:center;}table.asg td.memo{min-width:260px;}table.asg td.memo textarea{width:100%;box-sizing:border-box;min-height:54px;font-size:13px;font-family:sans-serif;resize:vertical;}table.asg td.memo button{margin:2px 0 0;}</style>
 <script>
 var SPEC_PATH="file:///home/obigo/Public/memo/ccNC_guide_PickNow_PickAudio_all_v0.3_261023/";
 function copyPath(b){(navigator.clipboard?navigator.clipboard.writeText(SPEC_PATH):Promise.reject()).catch(function(){var t=document.createElement("textarea");t.value=SPEC_PATH;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();}).finally(function(){b.textContent="복사됨";setTimeout(function(){b.textContent="경로 복사";},1200);});}
@@ -8,19 +8,18 @@ function copyPath(b){(navigator.clipboard?navigator.clipboard.writeText(SPEC_PAT
 <body>
 <h3>Roya Work</h3>
 <ul>
-<li><a href="https://royasong.github.io/work_roya/timereport26/index.htm" target="_blank" rel="noopener">업무링크</a></li>
+<li><a id="trLink" href="https://royasong.github.io/work_roya/timereport26/index.htm" target="_blank" rel="noopener">업무링크</a><script>/* 올해 폴더로 (2027 → timereport27) */document.getElementById("trLink").href="https://royasong.github.io/work_roya/timereport"+String(new Date().getFullYear()).slice(2)+"/index.htm";</script></li>
 <li><a href="file:///home/obigo/Public/memo/ccNC_guide_PickNow_PickAudio_all_v0.3_261023/" target="_blank">사양서 열기</a>
   <button onclick="copyPath(this)">경로 복사</button>
   <div class="note">회사자료라 업로드하지 않음. 로컬 폴더 <code>/home/obigo/Public/memo/ccNC_guide_PickNow_PickAudio_all_v0.3_261023</code> 를 엽니다.<br>github.io(https)에서 열면 브라우저가 file:// 링크를 막을 수 있으니, 그때는 "경로 복사"(file:/// 주소) 후 브라우저 주소창에 붙여넣으세요.</div></li>
 </ul>
-<h3>업무할당 <span class="note" id="asgNote">(2026-12-01 기준, 5건)</span> <button id="asgBtn" onclick="asgRefresh()">갱신</button> <span class="note" id="asgMsg"></span> <a class="note" href="https://obigoinc.atlassian.net/issues/?jql=%28project+%3D+%22GR_HKMC_CCNC_MOBIS_AGB+%22+OR+project+%3D+GR_HKMC_CCIC_LGE_AGB+OR+project+%3D+GR_HKMC_GEN6_LGE_AGB+OR+project+%3D+GR_HKMC_WEBSOLUTION+OR+project+%3D+GR_MOTREX_CCNC_PICKNOW+OR+project+%3D+AppFramework1+OR+project+%3D+GR_WEBENGINE_UPGRADE_RND+OR+project+%3D+GR_KGM_SE10_PICKNOW+OR+project+%3D+MF1%29+AND+issuetype+in+%28Bug%2C+Sub-task%2C+subTaskIssueTypes%28%29%29+AND+status+not+in+%28DONE%2C+CLOSED%2C+MODIFIED%2C+%22INTERNAL+RELEASED%22%2C+PENDING%2C+VERIFIED%2C+CONFIRMED%2C+Cancelled%29+AND+%28assignee+%3D+712020%3A385e1b0b-a0b2-4f82-aaf1-c629d7c229ab+OR+assignee+%3D+712020%3Ae7485331-0f3c-419d-95c5-e4a05e5aa0cc+OR+assignee+%3D+712020%3A956aad46-bc98-4a06-953f-cd013f7e90ec+OR+assignee+%3D+712020%3A565380da-24d7-4ee6-b9e0-b3a741895901+OR+assignee+%3D+712020%3A0d04de4e-54ad-45cd-b489-fe57a3abcc0d+OR+assignee+%3D+5aa7710936a3a82a4e2ea5c3+OR+assignee+%3D+712020%3A4f250bed-c1bc-4829-9f3d-870379d5f635+OR+assignee+%3D+5aa9c90bf75bb52a8232b1df+OR+assignee+%3D+5aa9c90bbbead52a7eed8f13+OR+assignee+%3D+5aa9c90ba903362a5788e919+OR+assignee+%3D+712020%3A9664b55c-b603-426f-815f-78cdfde13305%29+AND+assignee+%3D+5aa9c90bbbead52a7eed8f13+ORDER+BY+duedate+ASC" target="_blank" rel="noopener">Jira에서 보기</a></h3>
+<h3>업무할당 <span class="note" id="asgNote">(2026-12-02 09:33 기준, 4건)</span> <button id="asgBtn" onclick="asgRefresh()">갱신</button> <span class="note" id="asgMsg"></span> <a class="note" href="https://obigoinc.atlassian.net/issues/?jql=%28project+%3D+%22GR_HKMC_CCNC_MOBIS_AGB+%22+OR+project+%3D+GR_HKMC_CCIC_LGE_AGB+OR+project+%3D+GR_HKMC_GEN6_LGE_AGB+OR+project+%3D+GR_HKMC_WEBSOLUTION+OR+project+%3D+GR_MOTREX_CCNC_PICKNOW+OR+project+%3D+AppFramework1+OR+project+%3D+GR_WEBENGINE_UPGRADE_RND+OR+project+%3D+GR_KGM_SE10_PICKNOW+OR+project+%3D+MF1%29+AND+issuetype+in+%28Bug%2C+Sub-task%2C+subTaskIssueTypes%28%29%29+AND+status+not+in+%28DONE%2C+CLOSED%2C+MODIFIED%2C+%22INTERNAL+RELEASED%22%2C+PENDING%2C+VERIFIED%2C+CONFIRMED%2C+Cancelled%29+AND+%28assignee+%3D+712020%3A385e1b0b-a0b2-4f82-aaf1-c629d7c229ab+OR+assignee+%3D+712020%3Ae7485331-0f3c-419d-95c5-e4a05e5aa0cc+OR+assignee+%3D+712020%3A956aad46-bc98-4a06-953f-cd013f7e90ec+OR+assignee+%3D+712020%3A565380da-24d7-4ee6-b9e0-b3a741895901+OR+assignee+%3D+712020%3A0d04de4e-54ad-45cd-b489-fe57a3abcc0d+OR+assignee+%3D+5aa7710936a3a82a4e2ea5c3+OR+assignee+%3D+712020%3A4f250bed-c1bc-4829-9f3d-870379d5f635+OR+assignee+%3D+5aa9c90bf75bb52a8232b1df+OR+assignee+%3D+5aa9c90bbbead52a7eed8f13+OR+assignee+%3D+5aa9c90ba903362a5788e919+OR+assignee+%3D+712020%3A9664b55c-b603-426f-815f-78cdfde13305%29+AND+assignee+%3D+5aa9c90bbbead52a7eed8f13+ORDER+BY+duedate+ASC" target="_blank" rel="noopener">Jira에서 보기</a></h3>
 <table class="asg" id="asgTable">
 <tr><th>#</th><th>이슈</th><th>프로젝트</th><th>유형</th><th>상태</th><th>우선순위</th><th>기한</th><th>생성일</th><th>요약</th></tr>
 <tr><td>1</td><td><a href="https://obigoinc.atlassian.net/browse/MF1-29" target="_blank" rel="noopener">MF1-29</a></td><td>MF1</td><td>하위 작업</td><td>해야 할 일</td><td>Medium</td><td>-</td><td>2026-11-25</td><td>차량 프로필 리셋시 pick 시리즈 쿠키 캐시폴더 삭제</td></tr>
 <tr><td>2</td><td><a href="https://obigoinc.atlassian.net/browse/MF1-24" target="_blank" rel="noopener">MF1-24</a></td><td>MF1</td><td>하위 작업</td><td>해야 할 일</td><td>Medium</td><td>-</td><td>2026-11-17</td><td>chrome://inspector 진입점 막기(by keyboard)</td></tr>
 <tr><td>3</td><td><a href="https://obigoinc.atlassian.net/browse/MF1-22" target="_blank" rel="noopener">MF1-22</a></td><td>MF1</td><td>하위 작업</td><td>해야 할 일</td><td>Medium</td><td>-</td><td>2026-11-04</td><td>http 사이트 열리지 않도록</td></tr>
-<tr><td>4</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5649" target="_blank" rel="noopener">HKMCCCNCMO-5649</a></td><td>GR_HKMC_CCNC_MOBIS_AGB</td><td>버그</td><td>RC ANALYSED</td><td>Medium</td><td>-</td><td>2026-09-29</td><td>[AVNSTDG6-422361] [MTCI][SQA2][IVI_V&amp;V1][ccNC][CCS][VIDEO+_AUDIO+]&quot;Preparing...&quot; is not displayed on NPB during preparing screen</td></tr>
-<tr><td>5</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5623" target="_blank" rel="noopener">HKMCCCNCMO-5623</a></td><td>GR_HKMC_CCNC_MOBIS_AGB</td><td>버그</td><td>RC ANALYSED</td><td>Medium</td><td>-</td><td>2026-09-28</td><td>[AVNSTDG6-422289] [MTCI][SQA2][IVI_V&amp;V1][ccNC][CCS][VIDEO+_AUDIO+]Flickering is observed on home media widget when home HK is pressed</td></tr>
+<tr><td>4</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5623" target="_blank" rel="noopener">HKMCCCNCMO-5623</a></td><td>GR_HKMC_CCNC_MOBIS_AGB </td><td>버그</td><td>RC ANALYSED</td><td>Medium</td><td>-</td><td>2026-09-28</td><td>[AVNSTDG6-422289] [MTCI][SQA2][IVI_V&amp;V1][ccNC][CCS][VIDEO+_AUDIO+]Flickering is observed on home media widget when home HK is pressed</td></tr>
 </table>
 <script>
 /* 업무할당 갱신: 버튼 → GitHub Actions(jira-assign.yml) workflow_dispatch → pr-data 브랜치 webdata/jira_assign.json 갱신 → 표 다시 그림.
@@ -46,6 +45,7 @@ function asgLoad(){
         +asgEsc(it.project)+'</td><td>'+asgEsc(it.type)+'</td><td>'+asgEsc(it.status)+'</td><td>'+asgEsc(it.priority)+'</td><td>'
         +asgEsc(it.due)+'</td><td>'+asgEsc(it.created)+'</td><td>'+asgEsc(it.summary)+'</td></tr>';});
     document.getElementById("asgTable").innerHTML=h;
+    asgAvnBtns();asgChecks();asgMemos();
     var k=new Date(new Date(d.updatedAt).getTime()+9*3600e3).toISOString().replace("T"," ").slice(0,16);
     document.getElementById("asgNote").textContent="("+k+" 기준, "+d.issues.length+"건)";});
 }
@@ -71,6 +71,48 @@ function asgRefresh(){
   .catch(function(e){asgMsg(e.message);})
   .finally(function(){b.disabled=false;});
 }
+/* 요약에 AVNSTDG6-숫자 가 있으면 옆에 작은 복사 버튼(해당 키만 복사). 정적 표·갱신 후 표 모두 적용. */
+function asgCopy(t,b){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();document.execCommand("copy");x.remove();})
+  .finally(function(){b.textContent="복사됨";setTimeout(function(){b.textContent="복사";},1200);});}
+function asgAvnBtns(){document.querySelectorAll("#asgTable tr td:nth-child(9)").forEach(function(td){
+  var n=td.firstChild,m=n&&n.nodeType===3&&n.data.match(/AVNSTDG6-\d+\]?/);if(!m||td.querySelector(".avnCopy"))return;
+  var key=m[0].replace("]","");
+  var b=document.createElement("button");b.className="avnCopy";b.textContent="복사";b.title=key+" 복사";
+  b.style.cssText="font-size:11px;padding:0 4px;margin:0 4px;";b.onclick=function(){asgCopy(key,b);};
+  td.insertBefore(b,n.splitText(m.index+m[0].length));});}  /* [AVNSTDG6-n] 바로 옆 */
+/* 메모 열(맨 끝): 여러 줄 입력 후 "저장" → 이슈 키별로 이 브라우저 localStorage("asg-memo")에 저장. Ctrl+Enter 도 저장. 정적 표·갱신 후 표 모두 적용. */
+var ASG_MEMO_KEY="asg-memo";
+function asgMemoGet(){try{return JSON.parse(localStorage.getItem(ASG_MEMO_KEY))||{};}catch(e){return {};}}
+function asgMemos(){var st=asgMemoGet();
+  document.querySelectorAll("#asgTable tr").forEach(function(tr){
+    if(tr.querySelector(".memo"))return;
+    var th=tr.querySelector("th");
+    if(th){var h=document.createElement("th");h.className="memo";h.textContent="메모";tr.appendChild(h);return;}
+    var a=tr.querySelector("td:nth-child(2)"),key=a&&a.textContent.trim();if(!key)return;
+    var td=document.createElement("td");td.className="memo";
+    var ta=document.createElement("textarea");ta.rows=3;ta.value=st[key]||"";
+    var b=document.createElement("button");b.textContent="저장";
+    function save(){var s=asgMemoGet(),v=ta.value;if(v.trim())s[key]=v;else delete s[key];
+      try{localStorage.setItem(ASG_MEMO_KEY,JSON.stringify(s));b.textContent="저장됨";b.style.color="";}catch(e){b.textContent="저장 실패";}
+      setTimeout(function(){if(b.textContent!=="저장*")b.textContent="저장";},1200);}
+    ta.oninput=function(){b.textContent="저장*";b.style.color="#c00";};
+    ta.onkeydown=function(e){if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();save();}};
+    b.onclick=save;td.appendChild(ta);td.appendChild(document.createElement("br"));td.appendChild(b);tr.appendChild(td);});}
+/* mobis resolved / mobis time 체크박스 열: 이슈 키별로 이 브라우저 localStorage("asg-mobis-chk")에 저장. 정적 표·갱신 후 표 모두 적용. */
+var ASG_CHK_KEY="asg-mobis-chk",ASG_CHK_COLS=[["t","mobis time"],["r","mobis resolved"]];
+function asgChkGet(){try{return JSON.parse(localStorage.getItem(ASG_CHK_KEY))||{};}catch(e){return {};}}
+function asgChecks(){var st=asgChkGet();
+  document.querySelectorAll("#asgTable tr").forEach(function(tr){
+    if(tr.querySelector(".chk"))return;
+    var th=tr.querySelector("th");
+    if(th){ASG_CHK_COLS.forEach(function(c){var h=document.createElement("th");h.className="chk";h.textContent=c[1];tr.appendChild(h);});return;}
+    var a=tr.querySelector("td:nth-child(2)"),key=a&&a.textContent.trim();if(!key)return;
+    ASG_CHK_COLS.forEach(function(c){var td=document.createElement("td");td.className="chk";
+      var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!(st[key]&&st[key][c[0]]);
+      cb.onchange=function(){var s=asgChkGet();s[key]=s[key]||{};if(cb.checked)s[key][c[0]]=1;else delete s[key][c[0]];
+        if(!Object.keys(s[key]).length)delete s[key];try{localStorage.setItem(ASG_CHK_KEY,JSON.stringify(s));}catch(e){}};
+      td.appendChild(cb);tr.appendChild(td);});});}
+asgAvnBtns();asgChecks();asgMemos();
 asgLoad().catch(function(){});
 </script>
 </body></html>

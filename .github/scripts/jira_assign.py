@@ -27,8 +27,11 @@ FIELDS = ['summary', 'project', 'issuetype', 'status', 'priority', 'duedate', 'c
 
 
 def search():
-    auth = base64.b64encode(('%s:%s' % (os.environ['JIRA_USER_EMAIL'],
-                                        os.environ['JIRA_API_KEY'])).encode()).decode()
+    user, key = os.environ.get('JIRA_USER_EMAIL'), os.environ.get('JIRA_API_KEY')
+    if not user or not key:
+        # secret 미등록이면 Jira 가 익명 조회로 0건을 돌려줘 표가 비워진다 → 실패로 끝낸다
+        sys.exit('JIRA_USER_EMAIL / JIRA_API_KEY secret 이 비어 있음 (Settings > Secrets > Actions 에 등록 필요)')
+    auth = base64.b64encode(('%s:%s' % (user, key)).encode()).decode()
     issues, token = [], None
     while True:
         body = {'jql': JQL, 'fields': FIELDS, 'maxResults': 100}
