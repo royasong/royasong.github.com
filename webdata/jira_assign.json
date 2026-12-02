@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-02T00:47:49Z",
+ "updatedAt": "2026-12-02T02:00:15Z",
  "jiraUrl": "https://obigoinc.atlassian.net",
  "issues": [
   {
@@ -31,6 +31,26 @@
    "due": "-",
    "created": "2026-11-04",
    "summary": "http 사이트 열리지 않도록"
+  },
+  {
+   "key": "HKMCCCNCMO-6066",
+   "project": "GR_HKMC_CCNC_MOBIS_AGB ",
+   "type": "버그",
+   "status": "미해결",
+   "priority": "Medium",
+   "due": "-",
+   "created": "2026-12-02",
+   "summary": "[AVNSTDG6-432016] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][VIDEO+ & AUDIO+] Previously played Audio/Video image is retained and displayed on the NBP screen."
+  },
+  {
+   "key": "HKMCCCNCMO-6064",
+   "project": "GR_HKMC_CCNC_MOBIS_AGB ",
+   "type": "버그",
+   "status": "미해결",
+   "priority": "Medium",
+   "due": "-",
+   "created": "2026-12-02",
+   "summary": "[AVNSTDG6-432002] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][AUDIO+]\"Please select content\" is not displayed on home widget"
   },
   {
    "key": "HKMCCCNCMO-5623",
