@@ -1,0 +1,12 @@
+[현 사양 유지/Keep current]
+- Audio+에서 Audio+ 홈진입후, home widget에서 “Please select content“ 가 보여지지 않는 것은 Audio+사양입니다
+- In Audio+, after entering the Audio+ Home screen, the "Please select content" message not being displayed on the home widget is by Audio+ specification.
+I'm attaching the relevant specification document.
+
+[개선 완료/Fixed]
+원인 : Wi-Fi 미연결 상태에서 USB 음악 재생 중 Audio+/Video+를 실행하면, Wi-Fi 연결 안내 팝업이 떠 있는 동안 Audio+/Video+ 정보가 잘못 삭제되어 이전 USB 음악 정보가 남거나 Now Playing Bar가 빈칸으로 표시됨
+대책 : Audio+/Video+가 사운드를 가져온 상태(앱 실행 중)에서는 Audio+/Video+ 정보를 삭제하지 않도록 수정
+일정 : `26.12/3
+Cause: Audio+/Video+ info was wrongly cleared while the Wi-Fi popup was shown, so the previous USB info remained or the Now Playing Bar was blank.
+Countermeasure: Keep Audio+/Video+ info while the app has the sound focus.
+Date : `26.12/3

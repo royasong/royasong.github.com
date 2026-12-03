@@ -1,118 +1,343 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><title>Roya Work</title><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style>body{font-family:sans-serif;margin:24px;}li{margin:12px 0;font-size:15px;}code{background:#f2f3f5;padding:2px 6px;border-radius:4px;font-size:13px;}button{font-size:12px;margin-left:6px;}.note{font-size:12px;color:#888;margin-top:4px;}table.asg{border-collapse:collapse;font-size:13px;}table.asg th,table.asg td{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top;}table.asg th{background:#f2f3f5;white-space:nowrap;}table.asg td:nth-child(-n+8){white-space:nowrap;}table.asg td.chk{text-align:center;}table.asg td.memo{min-width:260px;}table.asg td.memo textarea{width:100%;box-sizing:border-box;min-height:54px;font-size:13px;font-family:sans-serif;resize:vertical;}table.asg td.memo button{margin:2px 0 0;}</style>
+<style>body{font-family:sans-serif;margin:6px 8px;}code{background:#f2f3f5;padding:2px 6px;border-radius:4px;font-size:13px;}button{font-size:12px;margin-left:4px;}.topbar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;font-size:12px;margin:0 0 6px 0;}.topbar button{margin-left:0;font-size:11px;}.topbar .sep{color:#ccc;}h3{margin:4px 0;font-size:15px;}.note{font-size:12px;color:#888;margin-top:0;}span.wl{font-size:12px;white-space:nowrap;}details.mon{margin:2px 0;}details.mon>summary{cursor:pointer;font-size:14px;padding:2px 0;}tr.done td{font-style:italic;background:#e5e7eb;}details.cm{max-width:240px;overflow-wrap:anywhere;}details.cm summary{cursor:pointer;}details.cm pre{white-space:pre-wrap;word-break:break-word;font-size:12px;margin:4px 0 0;}span.prst{display:inline-block;color:#fff;border-radius:4px;padding:0 6px;font-size:12px;}span.prst.merged{background:#8250df;}span.prst.open{background:#1a7f37;}table.asg{border-collapse:collapse;font-size:13px;width:100%;}table.asg th,table.asg td{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top;}table.asg th{background:#f2f3f5;}table.asg td:nth-child(1),table.asg td:nth-child(2),table.asg td:nth-child(8){white-space:nowrap;}table.asg td:nth-child(3){min-width:80px;max-width:110px;overflow-wrap:anywhere;font-size:12px;}table.asg td:nth-child(4){max-width:90px;}table.asg td:nth-child(5){min-width:180px;word-break:break-word;}table.asg td:nth-child(6){min-width:200px;}textarea.memo{width:100%;min-width:160px;box-sizing:border-box;font-size:12px;resize:vertical;border:none;background:transparent;font-family:inherit;}textarea.memo:focus{outline:1px solid #8ab4f8;background:#fff;}</style>
 <script>
 var SPEC_PATH="file:///home/obigo/Public/memo/ccNC_guide_PickNow_PickAudio_all_v0.3_261023/";
 function copyPath(b){(navigator.clipboard?navigator.clipboard.writeText(SPEC_PATH):Promise.reject()).catch(function(){var t=document.createElement("textarea");t.value=SPEC_PATH;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();}).finally(function(){b.textContent="복사됨";setTimeout(function(){b.textContent="경로 복사";},1200);});}
+function goBack(){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&location.protocol!=="file:"&&history.length>1){history.back();return;}}catch(e){}location.href="../index.htm";}
 </script></head>
 <body>
-<h3>Roya Work</h3>
-<ul>
-<li><a id="trLink" href="https://royasong.github.io/work_roya/timereport26/index.htm" target="_blank" rel="noopener">업무링크</a><script>/* 올해 폴더로 (2027 → timereport27) */document.getElementById("trLink").href="https://royasong.github.io/work_roya/timereport"+String(new Date().getFullYear()).slice(2)+"/index.htm";</script></li>
-<li><a href="file:///home/obigo/Public/memo/ccNC_guide_PickNow_PickAudio_all_v0.3_261023/" target="_blank">사양서 열기</a>
-  <button onclick="copyPath(this)">경로 복사</button>
-  <div class="note">회사자료라 업로드하지 않음. 로컬 폴더 <code>/home/obigo/Public/memo/ccNC_guide_PickNow_PickAudio_all_v0.3_261023</code> 를 엽니다.<br>github.io(https)에서 열면 브라우저가 file:// 링크를 막을 수 있으니, 그때는 "경로 복사"(file:/// 주소) 후 브라우저 주소창에 붙여넣으세요.</div></li>
-</ul>
-<h3>업무할당 <span class="note" id="asgNote">(2026-12-02 09:33 기준, 4건)</span> <button id="asgBtn" onclick="asgRefresh()">갱신</button> <span class="note" id="asgMsg"></span> <a class="note" href="https://obigoinc.atlassian.net/issues/?jql=%28project+%3D+%22GR_HKMC_CCNC_MOBIS_AGB+%22+OR+project+%3D+GR_HKMC_CCIC_LGE_AGB+OR+project+%3D+GR_HKMC_GEN6_LGE_AGB+OR+project+%3D+GR_HKMC_WEBSOLUTION+OR+project+%3D+GR_MOTREX_CCNC_PICKNOW+OR+project+%3D+AppFramework1+OR+project+%3D+GR_WEBENGINE_UPGRADE_RND+OR+project+%3D+GR_KGM_SE10_PICKNOW+OR+project+%3D+MF1%29+AND+issuetype+in+%28Bug%2C+Sub-task%2C+subTaskIssueTypes%28%29%29+AND+status+not+in+%28DONE%2C+CLOSED%2C+MODIFIED%2C+%22INTERNAL+RELEASED%22%2C+PENDING%2C+VERIFIED%2C+CONFIRMED%2C+Cancelled%29+AND+%28assignee+%3D+712020%3A385e1b0b-a0b2-4f82-aaf1-c629d7c229ab+OR+assignee+%3D+712020%3Ae7485331-0f3c-419d-95c5-e4a05e5aa0cc+OR+assignee+%3D+712020%3A956aad46-bc98-4a06-953f-cd013f7e90ec+OR+assignee+%3D+712020%3A565380da-24d7-4ee6-b9e0-b3a741895901+OR+assignee+%3D+712020%3A0d04de4e-54ad-45cd-b489-fe57a3abcc0d+OR+assignee+%3D+5aa7710936a3a82a4e2ea5c3+OR+assignee+%3D+712020%3A4f250bed-c1bc-4829-9f3d-870379d5f635+OR+assignee+%3D+5aa9c90bf75bb52a8232b1df+OR+assignee+%3D+5aa9c90bbbead52a7eed8f13+OR+assignee+%3D+5aa9c90ba903362a5788e919+OR+assignee+%3D+712020%3A9664b55c-b603-426f-815f-78cdfde13305%29+AND+assignee+%3D+5aa9c90bbbead52a7eed8f13+ORDER+BY+duedate+ASC" target="_blank" rel="noopener">Jira에서 보기</a></h3>
-<table class="asg" id="asgTable">
-<tr><th>#</th><th>이슈</th><th>프로젝트</th><th>유형</th><th>상태</th><th>우선순위</th><th>기한</th><th>생성일</th><th>요약</th></tr>
-<tr><td>1</td><td><a href="https://obigoinc.atlassian.net/browse/MF1-29" target="_blank" rel="noopener">MF1-29</a></td><td>MF1</td><td>하위 작업</td><td>해야 할 일</td><td>Medium</td><td>-</td><td>2026-11-25</td><td>차량 프로필 리셋시 pick 시리즈 쿠키 캐시폴더 삭제</td></tr>
-<tr><td>2</td><td><a href="https://obigoinc.atlassian.net/browse/MF1-24" target="_blank" rel="noopener">MF1-24</a></td><td>MF1</td><td>하위 작업</td><td>해야 할 일</td><td>Medium</td><td>-</td><td>2026-11-17</td><td>chrome://inspector 진입점 막기(by keyboard)</td></tr>
-<tr><td>3</td><td><a href="https://obigoinc.atlassian.net/browse/MF1-22" target="_blank" rel="noopener">MF1-22</a></td><td>MF1</td><td>하위 작업</td><td>해야 할 일</td><td>Medium</td><td>-</td><td>2026-11-04</td><td>http 사이트 열리지 않도록</td></tr>
-<tr><td>4</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5623" target="_blank" rel="noopener">HKMCCCNCMO-5623</a></td><td>GR_HKMC_CCNC_MOBIS_AGB </td><td>버그</td><td>RC ANALYSED</td><td>Medium</td><td>-</td><td>2026-09-28</td><td>[AVNSTDG6-422289] [MTCI][SQA2][IVI_V&amp;V1][ccNC][CCS][VIDEO+_AUDIO+]Flickering is observed on home media widget when home HK is pressed</td></tr>
+<div class="topbar">
+  <button type="button" onclick="goBack()" title="메인 대시보드로 돌아가기">← 뒤로</button>
+  <span class="sep">|</span>
+  <a href="https://obigoinc.atlassian.net/jira/dashboards/10374" target="_blank" rel="noopener">MF1 dashboard</a>
+  <span class="sep">|</span>
+  <a href="file:///home/obigo/Public/memo/ccNC_guide_PickNow_PickAudio_all_v0.3_261023/" target="_blank" title="회사자료라 업로드하지 않음. 로컬 폴더 /home/obigo/Public/memo/ccNC_guide_PickNow_PickAudio_all_v0.3_261023 를 엽니다. github.io(https)에서 막히면 경로 복사 후 주소창에 붙여넣으세요.">사양서 열기</a>
+  <button onclick="copyPath(this)" title="file:///home/obigo/Public/memo/ccNC_guide_PickNow_PickAudio_all_v0.3_261023/">경로 복사</button>
+</div>
+<h3>업무할당 <span class="note" id="asgNote">(2026-12-07 16:17 기준)</span> <button id="asgBtn" onclick="asgRefresh()">갱신</button> <span class="note" id="asgMsg"></span> <a class="note" href="https://obigoinc.atlassian.net/issues/?jql=%28project+%3D+%22GR_HKMC_CCNC_MOBIS_AGB+%22+OR+project+%3D+GR_HKMC_CCIC_LGE_AGB+OR+project+%3D+GR_HKMC_GEN6_LGE_AGB+OR+project+%3D+GR_HKMC_WEBSOLUTION+OR+project+%3D+GR_MOTREX_CCNC_PICKNOW+OR+project+%3D+AppFramework1+OR+project+%3D+GR_WEBENGINE_UPGRADE_RND+OR+project+%3D+GR_KGM_SE10_PICKNOW+OR+project+%3D+MF1%29+AND+issuetype+in+%28Bug%2C+Sub-task%2C+subTaskIssueTypes%28%29%29+AND+status+not+in+%28DONE%2C+CLOSED%2C+MODIFIED%2C+%22INTERNAL+RELEASED%22%2C+PENDING%2C+VERIFIED%2C+CONFIRMED%2C+Cancelled%29+AND+%28assignee+%3D+712020%3A385e1b0b-a0b2-4f82-aaf1-c629d7c229ab+OR+assignee+%3D+712020%3Ae7485331-0f3c-419d-95c5-e4a05e5aa0cc+OR+assignee+%3D+712020%3A956aad46-bc98-4a06-953f-cd013f7e90ec+OR+assignee+%3D+712020%3A565380da-24d7-4ee6-b9e0-b3a741895901+OR+assignee+%3D+712020%3A0d04de4e-54ad-45cd-b489-fe57a3abcc0d+OR+assignee+%3D+5aa7710936a3a82a4e2ea5c3+OR+assignee+%3D+712020%3A4f250bed-c1bc-4829-9f3d-870379d5f635+OR+assignee+%3D+5aa9c90bf75bb52a8232b1df+OR+assignee+%3D+5aa9c90bbbead52a7eed8f13+OR+assignee+%3D+5aa9c90ba903362a5788e919+OR+assignee+%3D+712020%3A9664b55c-b603-426f-815f-78cdfde13305%29+AND+assignee+%3D+5aa9c90bbbead52a7eed8f13+ORDER+BY+duedate+ASC" target="_blank" rel="noopener">Jira에서 보기</a></h3>
+<div id="asgMonths">
+<details class="mon" open><summary><b>2026-12</b> <span class="note">(생성 2026-12-04 · 14건 · 완료 9 · 32h)</span></summary>
+<table class="asg">
+<tr><th>#</th><th>이슈</th><th>PR</th><th>상태</th><th>요약</th><th>마지막 코멘트</th><th>생성일</th><th>시간</th></tr>
+<tr><td>1</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6087" target="_blank" rel="noopener">HKMCCCNCMO-6087</a></td><td>-</td><td>RC ANALYSED</td><td>[AVNSTDG6-432293] [MTCI][SQA-AE][IVI_V&amp;V1][ccNC][CCS][VIDEO+_AUDIO+] Abnormal behavior is observed in SS when Audio+ pre-listening is playing</td><td><details class="cm"><summary><span class="note">roya.song · 2026-12-07</span><br>[조치 부문 이관/Transfer to action division]</summary><pre>[조치 부문 이관/Transfer to action division]
+조치 부문 : SplitScreen
+action division : SplitScreen
+&lt;Explanation&gt;
+[김희선( KIM Huiseon ) 네이티브미들웨어팀|https://jira.mobis.co.kr/secure/ViewProfile.jspa?name=1628225]  ,
+[장성환( JANG Seonghwan ) 팀장 네이티브미들웨어팀|https://jira.mobis.co.kr/secure/ViewProfile.jspa?name=1625695] 께
+안녕하세요 오비고 송정희입니다. 
+해당 이슈의 비디오를 분석결과 webappmanager 에서 수정진행하였으나, 아래의 현상에 대해서는 모비스의 확인 이 필요합니다.
+첨부된 비디오중 Audio+ 의 한곡 재생  - &gt; splite screen hmi 진입 - &gt;  splite screen hmi 에서 play 완료 -&gt; 현상재현
+splite screen hmi에서  한곡 재생 완료 후 ⏸ 가 나오는 현상은 
+미디어의 상태가 PLAYING(0) → PAUSED(1) → INFO(6) → LOADING(3) 로 진행되며, brs는 재생할 미디어가 없어지면(availability 0) 정지 대신 &quot;CP는 열려 있고 재생 중인 콘텐츠 없음&quot;, 즉 LOADING으로 보냅니다.
+&quot;LOADING/INFO는 재생 중이 아닌 상태인데 splitscreenhmi 에서는  ⏸  로 표시하고 있습니다.
+확인 부탁드립니다 
+참조: 
+[윤수영 기타협력사|https://jira.mobis.co.kr/secure/ViewProfile.jspa?name=DT092095]</pre></details></td><td>2026-12-03</td><td><b>4h</b><br><span class="wl">12/04(3h)</span><br><span class="wl">12/03(1h)</span></td></tr>
+<tr><td>2</td><td><a href="https://obigoinc.atlassian.net/browse/MF1-33" target="_blank" rel="noopener">MF1-33</a></td><td>-</td><td>진행 중</td><td>Audio+ no title/no artist 처리</td><td><details class="cm"><summary><span class="note">roya.song · 2026-12-04</span><br>!home_no_title_no_artist.png|width=745,alt=&quot;home_no_title_no_artist.png&quot;!</summary><pre>!home_no_title_no_artist.png|width=745,alt=&quot;home_no_title_no_artist.png&quot;!
+
+
+
+!no_title_no_artist.png|width=745,alt=&quot;no_title_no_artist.png&quot;!</pre></details></td><td>2026-12-04</td><td>-</td></tr>
+<tr><td>3</td><td><a href="https://obigoinc.atlassian.net/browse/MF1-29" target="_blank" rel="noopener">MF1-29</a></td><td>-</td><td>해야 할 일</td><td>차량 프로필 리셋시 pick 시리즈 쿠키 캐시폴더 삭제</td><td>-</td><td>2026-11-25</td><td>-</td></tr>
+<tr><td>4</td><td><a href="https://obigoinc.atlassian.net/browse/MF1-24" target="_blank" rel="noopener">MF1-24</a></td><td>-</td><td>해야 할 일</td><td>chrome://inspector 진입점 막기(by keyboard)</td><td><details class="cm"><summary><span class="note">roya.song · 2026-11-24</span><br>[Release build DevTools(Inspector) / CDP 차단 검토]</summary><pre>[Release build DevTools(Inspector) / CDP 차단 검토]
+
+■ 적용 범위: obigo_release_mode=1 (SET_RELEASE_MODE) 빌드에만 적용, 개발용 빌드는 기존과 동일
+
+■ 차단 내용
+
+원격: remote debugging 서버 미기동 (--remote-debugging-port/pipe 무시, 9222 기본 옵션 제거)
+
+키보드: F12, Ctrl+Shift+I/J/C, Ctrl+U 단축키 제거
+
+마우스/메뉴: 모든 DevTools 창 생성 경로에서 IsInspectionAllowed()=false로 생성 거부
+
+URL: devtools://, chrome://inspect 이동 차단 (navigation throttle)
+
+■ 검토 결과
+
+코드 분석상 Release 빌드에서 Inspector 진입 경로 없음
+
+참고: worker 대상 chrome.debugger 경로는 이론상 남아 있으나, debugger 권한을 가진 확장이 없어 해당 없음
+
+■ 선검토 필요한 내용
+
+CDP: 서버가 떠도 페이지(frame) 세션 연결 거부 → 자동화 도구(AI 포함) 사용 불가
+release 모드에서는 CDP 도 사용못함.</pre></details></td><td>2026-11-17</td><td>-</td></tr>
+<tr><td>5</td><td><a href="https://obigoinc.atlassian.net/browse/MF1-22" target="_blank" rel="noopener">MF1-22</a></td><td>-</td><td>해야 할 일</td><td>http 사이트 열리지 않도록</td><td><details class="cm"><summary><span class="note">roya.song · 2026-11-06</span><br>아래와 같이 Blinkit  홈 →  instagram → 내계정으로 이동시 내계정에 링크걸린 http 클릭해서  열림.</summary><pre>아래와 같이 Blinkit  홈 →  instagram → 내계정으로 이동시 내계정에 링크걸린 http 클릭해서  열림.
+
+현재 http 에 대해 block 처리되어 있지 않으므로 어떤 방법으로든 http 링크가 연결되게 되면 http 진입 가능함
+
+!http_open.mp4|width=861,alt=&quot;http_open.mp4&quot;!</pre></details></td><td>2026-11-04</td><td>-</td></tr>
+<tr class="done"><td>6</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6066" target="_blank" rel="noopener">HKMCCCNCMO-6066</a></td><td><span class="prst merged">merged</span><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2235" target="_blank" rel="noopener">obigo-af-agb-143#2235</a></td><td>INTERNAL RELEASED</td><td>[AVNSTDG6-432016] [MTCI][SQA2][IVI_V&amp;V1][ccNC][CCS][VIDEO+ &amp; AUDIO+] Previously played Audio/Video image is retained and displayed on the NBP screen.</td><td><details class="cm"><summary><span class="note">roya.song · 2026-12-07</span><br>[개선 완료/Fixed]</summary><pre>[개선 완료/Fixed]
+원인 : USB 재생 중 Audio+/Video+로 바꿀 때 이전 USB 화면 정보가 지워지지 않고 남음
+대책 : Audio+/Video+로 바뀌면 이전 USB 정보를 지우도록 수정
+일정 : {{26.12/03 Cause: Previous USB info was not cleared when switching to Audio+/Video+. Countermeasure: Clear previous USB info when switching to Audio+/Video+. }}
+{{Date : }}26.12/03
+
+merged: https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2235</pre></details></td><td>2026-12-02</td><td><b>8h</b><br><span class="wl">12/04(3h)</span><br><span class="wl">12/03(4h)</span><br><span class="wl">12/02(1h)</span></td></tr>
+<tr class="done"><td>7</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6064" target="_blank" rel="noopener">HKMCCCNCMO-6064</a></td><td>-</td><td>INTERNAL RELEASED</td><td>[AVNSTDG6-432002] [MTCI][SQA2][IVI_V&amp;V1][ccNC][CCS][AUDIO+]&quot;Please select content&quot; is not displayed on home widget</td><td><details class="cm"><summary><span class="note">roya.song · 2026-12-02</span><br>[현 사양 유지/Keep current]</summary><pre>[현 사양 유지/Keep current]
+
+* Audio+에서 Audio+ 홈진입후, home widget에서 “Please select content“ 가 보여지지 않는 것은 Audio+사양입니다
+* In Audio+, after entering the Audio+ Home screen, the &quot;Please select content&quot; message not being displayed on the home widget is by Audio+ specification.
+I&#x27;m attaching the relevant specification document.
+
+!51_videop_home_widget.png|width=745,alt=&quot;51_videop_home_widget.png&quot;!
+
+참조: [~accountid:5aa7710936a3a82a4e2ea5c3]</pre></details></td><td>2026-12-02</td><td><b>1h</b><br><span class="wl">12/02(1h)</span></td></tr>
+<tr class="done"><td>8</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5986" target="_blank" rel="noopener">HKMCCCNCMO-5986</a></td><td><span class="prst merged">merged</span><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2225" target="_blank" rel="noopener">obigo-af-agb-143#2225</a></td><td>INTERNAL RELEASED</td><td>[AVNSTDG6-429497] [MTCI][SQA-AE][IVI_V&amp;V1][ccNC][CCS][VIDEO+_AUDIO+] Progress Timer is not displayed for Video+ CP apps</td><td><details class="cm"><summary><span class="note">roya.song · 2026-12-01</span><br>[원인]</summary><pre>[원인]
+Video+ 의 경우 now playing bar 사양서상 duration 정보를 전달하지 않았음.
+
+[대책]
+Video+ 에서 HUD에 duration 정보가 전달되지 않는 이슈가 있어 전달하도록 수정
+
+https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2225/</pre></details></td><td>2026-11-16</td><td><b>1h</b><br><span class="wl">12/01(1h)</span></td></tr>
+<tr class="done"><td>9</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5819" target="_blank" rel="noopener">HKMCCCNCMO-5819</a></td><td><span class="prst merged">merged</span><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3306" target="_blank" rel="noopener">obigo-ccos-qml-application#3306</a></td><td>INTERNAL RELEASED</td><td>[AVNSTDG6-424482] [MTCI][SQA-AE][IVI_V&amp;V1][ccNC][CCS][VIDEO+_AUDIO+] Abnormal behavior is observed on Home Media Widget during marquee operation</td><td><details class="cm"><summary><span class="note">Kenith Kim · 2026-10-20</span><br>최초에 구현시 ticket은 아래.</summary><pre>최초에 구현시 ticket은 아래.
+
+https://obigoinc.atlassian.net/browse/HKMCCCNCMO-1571 
+
+AudioWidget을 참고했는데 marquee부분이 우리쪽이 다르게 구현됨.
+
+AudioWidget은 mainText가 먼저 marquee 되고 끝나면 subText가 marquee.
+
+검증원이 이야기한대로 구현되어있음.
+
+우리쪽 수정필요.
+
+# maintext, subtext에 대한 marquee를 순차적 진행되게.
+# text가 길면 marquee동작여부에 따라서 fade처리필요
+## maintext와 subtext의 marquee가 순차적으로 되면.. marquee가 동작중일때만 fade처리하는게 맞을거 같음. - bt연결해서 native audio 틀어보면 이렇게 동작함.</pre></details></td><td>2026-10-19</td><td><b>1h</b><br><span class="wl">12/01(1h)</span></td></tr>
+<tr class="done"><td>10</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5623" target="_blank" rel="noopener">HKMCCCNCMO-5623</a></td><td><span class="prst merged">merged</span><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2229" target="_blank" rel="noopener">obigo-af-agb-143#2229</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3332" target="_blank" rel="noopener">obigo-ccos-qml-application#3332</a></td><td>INTERNAL RELEASED</td><td>[AVNSTDG6-422289] [MTCI][SQA2][IVI_V&amp;V1][ccNC][CCS][VIDEO+_AUDIO+]Flickering is observed on home media widget when home HK is pressed</td><td><details class="cm"><summary><span class="note">roya.song · 2026-12-07</span><br>[개선 완료/Fixed]</summary><pre>[개선 완료/Fixed]
+원인 : 곡을 바꾼 직후 이전 곡 정보가 늦게 다시 들어와, 홈 위젯 제목이 이전 곡과 새 곡으로 번갈아 바뀜
+대책 : 늦게 들어온 이전 곡 정보는 화면에 반영하지 않도록 수정
+일정 : {{26.12/03 Cause: Late info from the previous song briefly replaced the new song&#x27;s title. Countermeasure: Ignore late info from the previous song. Date : }}26.12/03</pre></details></td><td>2026-09-28</td><td><b>11h</b><br><span class="wl">12/03(1h)</span><br><span class="wl">12/02(6h)</span><br><span class="wl">12/01(4h)</span></td></tr>
+<tr class="done"><td>11</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5572" target="_blank" rel="noopener">HKMCCCNCMO-5572</a></td><td><span class="prst merged">merged</span><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/450" target="_blank" rel="noopener">obigo-af-agb-143#450</a><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2221" target="_blank" rel="noopener">obigo-af-agb-143#2221</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3281" target="_blank" rel="noopener">obigo-ccos-qml-application#3281</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3329" target="_blank" rel="noopener">obigo-ccos-qml-application#3329</a></td><td>INTERNAL RELEASED</td><td>[AVNSTDG6-422033] [MTCI][SQA2][IVI_V&amp;V1][ccNC][CCS][VIDEO+_AUDIO+]Home media wiget content is not displaying as per HMI spec</td><td><details class="cm"><summary><span class="note">roya.song · 2026-11-30</span><br>[원인] 사양 미구현</summary><pre>[원인] 사양 미구현
+
+[대책] 사양 구현 - 각각 미디어의 재생정보를 바탕으로 사양 구현하였습니다.
+
+https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2221 
+https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3329</pre></details></td><td>2026-09-23</td><td><b>1h</b><br><span class="wl">12/01(1h)</span></td></tr>
+<tr class="done"><td>12</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5316" target="_blank" rel="noopener">HKMCCCNCMO-5316</a></td><td><span class="prst merged">merged</span><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/394" target="_blank" rel="noopener">obigo-af-agb-143#394</a><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/473" target="_blank" rel="noopener">obigo-af-agb-143#473</a><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/475" target="_blank" rel="noopener">obigo-af-agb-143#475</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3265" target="_blank" rel="noopener">obigo-ccos-qml-application#3265</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3289" target="_blank" rel="noopener">obigo-ccos-qml-application#3289</a><br><a href="https://github.com/OBIGOGIT/webappmanager-plugin-pal/pull/1359" target="_blank" rel="noopener">webappmanager-plugin-pal#1359</a><br><a href="https://github.com/OBIGOGIT/webappmanager-plugin-pal/pull/1361" target="_blank" rel="noopener">webappmanager-plugin-pal#1361</a></td><td>완료</td><td>PickAudio - NPP 사양 개발</td><td><details class="cm"><summary><span class="note">jayward · 2026-10-07</span><br>DEV 버그 Fix 건</summary><pre>DEV 버그 Fix 건
+
+# 기본화면 복귀 시 재생 포지션이 리셋 안 되는 버그 수정.
+
+
+
+https://github.com/OBIGOGIT/obigo-af-agb-143/pull/475</pre></details></td><td>2026-08-13</td><td><b>1h</b><br><span class="wl">12/01(1h)</span></td></tr>
+<tr class="done"><td>13</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5250" target="_blank" rel="noopener">HKMCCCNCMO-5250</a></td><td><span class="prst merged">merged</span><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/362" target="_blank" rel="noopener">obigo-af-agb-143#362</a><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/392" target="_blank" rel="noopener">obigo-af-agb-143#392</a><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/477" target="_blank" rel="noopener">obigo-af-agb-143#477</a><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/487" target="_blank" rel="noopener">obigo-af-agb-143#487</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3239" target="_blank" rel="noopener">obigo-ccos-qml-application#3239</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3257" target="_blank" rel="noopener">obigo-ccos-qml-application#3257</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3259" target="_blank" rel="noopener">obigo-ccos-qml-application#3259</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3260" target="_blank" rel="noopener">obigo-ccos-qml-application#3260</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3263" target="_blank" rel="noopener">obigo-ccos-qml-application#3263</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3270" target="_blank" rel="noopener">obigo-ccos-qml-application#3270</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3271" target="_blank" rel="noopener">obigo-ccos-qml-application#3271</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3288" target="_blank" rel="noopener">obigo-ccos-qml-application#3288</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3293" target="_blank" rel="noopener">obigo-ccos-qml-application#3293</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3295" target="_blank" rel="noopener">obigo-ccos-qml-application#3295</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3297" target="_blank" rel="noopener">obigo-ccos-qml-application#3297</a><br><a href="https://github.com/OBIGOGIT/obigo-local-webserver-apps/pull/194" target="_blank" rel="noopener">obigo-local-webserver-apps#194</a><br><a href="https://github.com/OBIGOGIT/obigo-local-webserver-apps/pull/196" target="_blank" rel="noopener">obigo-local-webserver-apps#196</a></td><td>완료</td><td> Media Info 연동 (Media Gate, Media Widget, NPB)</td><td><details class="cm"><summary><span class="note">roya.song · 2026-10-12</span><br>남은 HMI 사양</summary><pre>남은 HMI 사양
+
+# 아래화면에서 UI 사양에 맞게 정렬필요(현재 임의로 배열)
+
+!https://media-cdn.atlassian.com/file/a5a91ae0-2876-4d9a-a109-820d4e09ee06/image/cdn?allowAnimated=true&amp;client=cfb51090-b2c8-4293-b677-a347217168a8&amp;collection=&amp;height=125&amp;max-age=2592000&amp;mode=full-fit&amp;source=mediaCard&amp;token=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJjZmI1MTA5MC1iMmM4LTQyOTMtYjY3Ny1hMzQ3MjE3MTY4YTgiLCJhY2Nlc3MiOnsidXJuOmZpbGVzdG9yZTpmaWxlOmE3NzFjYmE3LWI1NjUtNDhmNi1hMmZkLWU0M2Q4ZGRjODg1OSI6WyJyZWFkIl0sInVybjpmaWxlc3RvcmU6ZmlsZTpiMDY3OWJkYy03MTIzLTQzYzMtOGY1MS1kNzgwNjY2NjUyMzMiOlsicmVhZCJdLCJ1cm46ZmlsZXN0b3JlOmZpbGU6M2UxNjE3MWUtMWZjMy00ZWExLTkzMTItNTU2YzFhMWYzMGViIjpbInJlYWQiXSwidXJuOmZpbGVzdG9yZTpmaWxlOmE1YTkxYWUwLTI4NzYtNGQ5YS1hMTA5LTgyMGQ0ZTA5ZWUwNiI6WyJyZWFkIl0sInVybjpmaWxlc3RvcmU6ZmlsZTphODIxNmU3MC1jYjY2LTQ1OTctOWQ4OS03ZTM3NWQ2ZWU4N2QiOlsicmVhZCJdLCJ1cm46ZmlsZXN0b3JlOmZpbGU6MGZkYjM5OTQtOWNjYi00Y2RjLTljNjUtMzYxOGVjMWZiNzZlIjpbInJlYWQiXSwidXJuOmZpbGVzdG9yZTpmaWxlOjViOWZiMTBkLTNmZTEtNGJmOC05NzJhLWJhNDIyNDViZTVlZiI6WyJyZWFkIl0sInVybjpmaWxlc3RvcmU6ZmlsZTowYzJjMzQ4MS01YmFjLTQ4MjQtYjc5OS02YTI1ZmMzN2VmOWEiOlsicmVhZCJdfSwiZXhwIjoxNzkxNzgzODg1LCJuYmYiOjE3OTE3ODI5ODUsImFhSWQiOiI1YWE5YzkwYmJiZWFkNTJhN2VlZDhmMTMiLCJodHRwczovL2lkLmF0bGFzc2lhbi5jb20vYXBwQWNjcmVkaXRlZCI6ZmFsc2V9.mh0yVXvIAKcpQMK88wam_mNXLfpgkMy7qMkrCDnH748&amp;width=345#media-blob-url=true&amp;id=a5a91ae0-2876-4d9a-a109-820d4e09ee06&amp;clientId=cfb51090-b2c8-4293-b677-a347217168a8&amp;contextId=&amp;collection=|width=250,alt=&quot;pickaudio_4.png&quot;!
+
+# icon size에 맞게 업데이트 필요
+localwebserver-apps/ccos_sample/ccos/apps/share/images-2/ccnc/
+scene_common/icon/co_ic_nowplaying_{videoplus,audioplus}.png  (90x90)
+home/icon/hom_ic_widget_{videoplus,audioplus}.png             (90x90)</pre></details></td><td>2026-07-28</td><td><b>2h</b><br><span class="wl">12/04(2h)</span></td></tr>
+<tr class="done"><td>14</td><td><a href="https://obigoinc.atlassian.net/browse/GWUR-82" target="_blank" rel="noopener">GWUR-82</a></td><td><span class="prst merged">merged</span><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/32" target="_blank" rel="noopener">obigo-af-agb-143#32</a><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/34" target="_blank" rel="noopener">obigo-af-agb-143#34</a><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/74" target="_blank" rel="noopener">obigo-af-agb-143#74</a><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-92/pull/6079" target="_blank" rel="noopener">obigo-af-agb-92#6079</a><br><a href="https://github.com/OBIGOGIT/obigo-af-manifest/pull/99" target="_blank" rel="noopener">obigo-af-manifest#99</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3064" target="_blank" rel="noopener">obigo-ccos-qml-application#3064</a><br><a href="https://github.com/OBIGOGIT/obigo-common-build-suite/pull/2459" target="_blank" rel="noopener">obigo-common-build-suite#2459</a><br><a href="https://github.com/OBIGOGIT/obigo-common-build-suite/pull/2460" target="_blank" rel="noopener">obigo-common-build-suite#2460</a><br><a href="https://github.com/OBIGOGIT/obigo-common-build-suite/pull/2473" target="_blank" rel="noopener">obigo-common-build-suite#2473</a><br><a href="https://github.com/OBIGOGIT/obigo-local-webserver-apps/pull/178" target="_blank" rel="noopener">obigo-local-webserver-apps#178</a><br><a href="https://github.com/OBIGOGIT/webappmanager-plugin-pal/pull/1281" target="_blank" rel="noopener">webappmanager-plugin-pal#1281</a><br><a href="https://github.com/OBIGOGIT/webappmanager-plugin-pal/pull/1283" target="_blank" rel="noopener">webappmanager-plugin-pal#1283</a><br><a href="https://github.com/OBIGOGIT/webappmanager-plugin-pal/pull/1294" target="_blank" rel="noopener">webappmanager-plugin-pal#1294</a></td><td>완료</td><td>Mobis PickNow의 Extension 및 Port통합, Pal ABI 적용</td><td><details class="cm"><summary><span class="note">Kenith Kim · 2026-05-12</span><br>5월 11일 기준 motrex_ccnc 92기준으로 143 branch code sync.</summary><pre>5월 11일 기준 motrex_ccnc 92기준으로 143 branch code sync.
+
+* build쪽  motrex수정 적용(mobis 143 define 수정으로 인한 side effect)
+* pal : ABI 위반 수정적용
+* brs143 extension : motrex 92 branch patch사항 일괄적용(extension까지만)
+
+
+
+motrex target에서 picknow home까지만 보이는것 확인.
+
+mobis target에서 picknow home 아이콘 표시 및 youtube진입 및 영상재생까지 확인</pre></details></td><td>2026-04-16</td><td><b>2h</b><br><span class="wl">12/03(2h)</span></td></tr>
 </table>
+</details>
+<details class="mon"><summary><b>2026-11</b> <span class="note">(생성 2026-11-01 · 12건 · 완료 10 · 50h)</span></summary>
+<table class="asg">
+<tr><th>#</th><th>이슈</th><th>PR</th><th>상태</th><th>요약</th><th>마지막 코멘트</th><th>생성일</th><th>시간</th></tr>
+<tr><td>1</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5623" target="_blank" rel="noopener">HKMCCCNCMO-5623</a></td><td><span class="prst merged">merged</span><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2229" target="_blank" rel="noopener">obigo-af-agb-143#2229</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3332" target="_blank" rel="noopener">obigo-ccos-qml-application#3332</a></td><td>RC ANALYSED</td><td>[AVNSTDG6-422289] [MTCI][SQA2][IVI_V&amp;V1][ccNC][CCS][VIDEO+_AUDIO+]Flickering is observed on home media widget when home HK is pressed</td><td><details class="cm"><summary><span class="note">Kave Kim · 2026-11-25</span><br>[~accountid:5aa9c90bbbead52a7eed8f13] 님, [AVNSTDG6-422289|https://jira.mobis.co.</summary><pre>[~accountid:5aa9c90bbbead52a7eed8f13] 님, [AVNSTDG6-422289|https://jira.mobis.co.kr/browse/AVNSTDG6-422289] Reopen되었습니다. 상기 이슈 확인 부탁드리고 모비스 JIRA로 업데이트 부탁드립니다.
+
+!image-20261125-013752.png|width=600,alt=&quot;image-20261125-013752.png&quot;!</pre></details></td><td>2026-09-28</td><td><b>3h</b><br><span class="wl">11/30(2h)</span><br><span class="wl">11/26(1h)</span></td></tr>
+<tr><td>2</td><td><a href="https://obigoinc.atlassian.net/browse/MF1-24" target="_blank" rel="noopener">MF1-24</a></td><td>-</td><td>해야 할 일</td><td>chrome://inspector 진입점 막기(by keyboard)</td><td><details class="cm"><summary><span class="note">roya.song · 2026-11-24</span><br>[Release build DevTools(Inspector) / CDP 차단 검토]</summary><pre>[Release build DevTools(Inspector) / CDP 차단 검토]
+
+■ 적용 범위: obigo_release_mode=1 (SET_RELEASE_MODE) 빌드에만 적용, 개발용 빌드는 기존과 동일
+
+■ 차단 내용
+
+원격: remote debugging 서버 미기동 (--remote-debugging-port/pipe 무시, 9222 기본 옵션 제거)
+
+키보드: F12, Ctrl+Shift+I/J/C, Ctrl+U 단축키 제거
+
+마우스/메뉴: 모든 DevTools 창 생성 경로에서 IsInspectionAllowed()=false로 생성 거부
+
+URL: devtools://, chrome://inspect 이동 차단 (navigation throttle)
+
+■ 검토 결과
+
+코드 분석상 Release 빌드에서 Inspector 진입 경로 없음
+
+참고: worker 대상 chrome.debugger 경로는 이론상 남아 있으나, debugger 권한을 가진 확장이 없어 해당 없음
+
+■ 선검토 필요한 내용
+
+CDP: 서버가 떠도 페이지(frame) 세션 연결 거부 → 자동화 도구(AI 포함) 사용 불가
+release 모드에서는 CDP 도 사용못함.</pre></details></td><td>2026-11-17</td><td><b>6h</b><br><span class="wl">11/24(6h)</span></td></tr>
+<tr class="done"><td>3</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6029" target="_blank" rel="noopener">HKMCCCNCMO-6029</a></td><td><span class="prst merged">merged</span><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2204" target="_blank" rel="noopener">obigo-af-agb-143#2204</a></td><td>INTERNAL RELEASED</td><td>[AVNSTDG6-430766] [MTCI][SQA-AE][IVI_V&amp;V1][ccNC][Video+,Audio+]Audio+ NPB screen not release after setting HK is pressed.</td><td><details class="cm"><summary><span class="note">jayward · 2026-11-20</span><br>[개선 완료/Fixed]</summary><pre>[개선 완료/Fixed]
+원인 : 사양 미구현.
+대책 : 네이티브 자연의 소리 NPP와 동일한 사양으로 구현 진행함.
+일정 : `26.11/25</pre></details></td><td>2026-11-20</td><td><b>1h</b><br><span class="wl">11/26(1h)</span></td></tr>
+<tr class="done"><td>4</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6009" target="_blank" rel="noopener">HKMCCCNCMO-6009</a></td><td>-</td><td>INTERNAL RELEASED</td><td>[AVNSTDG6-430445] [HMIM-7608] [QY2i] [Obigo] [Issue#33] [Issue Description] : In Skillshare (Video+), while playing any video, random image is overlapped and displaying continually</td><td><details class="cm"><summary><span class="note">Kave Kim · 2026-11-20</span><br>[~accountid:5aa9c90bbbead52a7eed8f13] 님, 파일이 누락되어 HMIE로 다시 요청하여 받았습니다.</summary><pre>[~accountid:5aa9c90bbbead52a7eed8f13] 님, 파일이 누락되어 HMIE로 다시 요청하여 받았습니다.
+
+cc: [~accountid:5aa7710936a3a82a4e2ea5c3] 님</pre></details></td><td>2026-11-19</td><td><b>2h</b><br><span class="wl">11/24(1h)</span><br><span class="wl">11/20(1h)</span></td></tr>
+<tr class="done"><td>5</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6005" target="_blank" rel="noopener">HKMCCCNCMO-6005</a></td><td><span class="prst merged">merged</span><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2201" target="_blank" rel="noopener">obigo-af-agb-143#2201</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3326" target="_blank" rel="noopener">obigo-ccos-qml-application#3326</a></td><td>INTERNAL RELEASED</td><td>[AVNSTDG6-428224] [IND][CR][QY2I] Pick Audio+ 음원 재생 중 SS_미디어 위젯 확인 시, 재생 시간 표시 및 버튼 동작 오류</td><td><details class="cm"><summary><span class="note">roya.song · 2026-11-19</span><br>[원인]</summary><pre>[원인]
+외부 플레이어 정보창에서 시간정보가 이상한 값으로 표시되는 bug fix.
+기존 시간단위 관련코드가 머지되면서 시간 단위가 맞지 않아 버그발생함.
+[대책]
+시간 단위를 92 와 동일하게 InMilliseconds() 로 복원하여 수정함.
+
+https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3326 
+https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2201</pre></details></td><td>2026-11-18</td><td><b>3h</b><br><span class="wl">11/26(1h)</span><br><span class="wl">11/19(2h)</span></td></tr>
+<tr class="done"><td>6</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5986" target="_blank" rel="noopener">HKMCCCNCMO-5986</a></td><td><span class="prst merged">merged</span><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2225" target="_blank" rel="noopener">obigo-af-agb-143#2225</a></td><td>INTERNAL RELEASED</td><td>[AVNSTDG6-429497] [MTCI][SQA-AE][IVI_V&amp;V1][ccNC][CCS][VIDEO+_AUDIO+] Progress Timer is not displayed for Video+ CP apps</td><td><details class="cm"><summary><span class="note">roya.song · 2026-12-01</span><br>[원인]</summary><pre>[원인]
+Video+ 의 경우 now playing bar 사양서상 duration 정보를 전달하지 않았음.
+
+[대책]
+Video+ 에서 HUD에 duration 정보가 전달되지 않는 이슈가 있어 전달하도록 수정
+
+https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2225/</pre></details></td><td>2026-11-16</td><td><b>4h</b><br><span class="wl">11/30(4h)</span></td></tr>
+<tr class="done"><td>7</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5958" target="_blank" rel="noopener">HKMCCCNCMO-5958</a></td><td><span class="prst merged">merged</span><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2135" target="_blank" rel="noopener">obigo-af-agb-143#2135</a><br><a href="https://github.com/OBIGOGIT/webappmanager-plugin-pal/pull/1390" target="_blank" rel="noopener">webappmanager-plugin-pal#1390</a></td><td>INTERNAL RELEASED</td><td>[AVNSTDG6-428993] [MTCI][SQA-AE][IVI_V&amp;V1][ccNC][CCS][VIDEO+_AUDIO+] Screen does not transit to HOME screen when HOME HK is selected in Video+/Audio+ Splash screen</td><td><details class="cm"><summary><span class="note">Kenith Kim · 2026-11-10</span><br>fixed버전 나오면 기입예정</summary><pre>fixed버전 나오면 기입예정</pre></details></td><td>2026-11-09</td><td><b>4h</b><br><span class="wl">11/27(4h)</span></td></tr>
+<tr class="done"><td>8</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5743" target="_blank" rel="noopener">HKMCCCNCMO-5743</a></td><td><span class="prst merged">merged</span><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2202" target="_blank" rel="noopener">obigo-af-agb-143#2202</a></td><td>INTERNAL RELEASED</td><td>[AVNSTDG6-423420] [MTCI][SQA2][IVI_V&amp;V1][ccNC][CCS][VIDEO+_AUDIO+]No media OSD is displayed on RVC screen after current playback is completed and playing next song</td><td><details class="cm"><summary><span class="note">boyd.seo · 2026-11-25</span><br>[개선 완료/Fixed]</summary><pre>[개선 완료/Fixed]
+원인 : 143 업그레이드 시점에 곡 변경 시 OSD 팝업 표출 관련 코드가 누락되었고, 관련 코드가 Pick 시리즈 앱을 고려하지 않음
+대책 : audio+ 인 경우 곡 변경 시 OSD 팝업이 표출되도록 수정함
+일정 : `26.11/25
+
+Cause: The code for displaying the OSD popup on track change was missing after the Chromium 143 upgrade, and the related code did not take Pick-series apps into account.
+Countermeasure: Modified so that the OSD popup is displayed on track change for audio+.
+Date : `26.11/25</pre></details></td><td>2026-10-08</td><td><b>6h</b><br><span class="wl">11/26(1h)</span><br><span class="wl">11/20(5h)</span></td></tr>
+<tr class="done"><td>9</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5603" target="_blank" rel="noopener">HKMCCCNCMO-5603</a></td><td><span class="prst merged">merged</span><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/443" target="_blank" rel="noopener">obigo-af-agb-143#443</a></td><td>INTERNAL RELEASED</td><td>[AVNSTDG6-422231] [MTCI][SQA2][IVI_V&amp;V1][ccNC][CCS][VIDEO+_AUDIO+]&quot;Please select content&quot; is not displayed on home widget and NPB</td><td><details class="cm"><summary><span class="note">roya.song · 2026-09-28</span><br>[원인]</summary><pre>[원인]
+Video+(picknowweb) 홈(런처) 화면에서는 Home Widget / Now Playing Bar에
+&quot;Please select content&quot;가 표시되어야 하지만 아래와 같은 버그가 있었음.
+
+# CP 종료 후 홈으로 돌아와도 직전 CP 이름(service name)이 초기화되지 않아,
+이전 CP 이름이 계속 표시됨.
+# CP 이름이 없는 경우 제목이 빈 값으로 전달되어, 기본 문구(&quot;select content&quot;)가 표시되지 않음.
+
+[대책]
+
+# picknowweb 제목 표시 규칙을 &quot;CP 이름이 있으면 CP 이름, 없으면 select content&quot;로 통일함.
+# 홈(런처) 탭으로 전환될 때 CP 이름을 초기화하도록 수정함.
+# CP 진입 시 기본 정보를 즉시 전달해, 재생 전에도 CP 이름이 바로 표시되도록 함.
+
+patched:
+
+https://github.com/OBIGOGIT/obigo-af-agb-143/pull/443</pre></details></td><td>2026-09-28</td><td><b>4h</b><br><span class="wl">11/27(4h)</span></td></tr>
+<tr class="done"><td>10</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5572" target="_blank" rel="noopener">HKMCCCNCMO-5572</a></td><td><span class="prst merged">merged</span><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/450" target="_blank" rel="noopener">obigo-af-agb-143#450</a><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2221" target="_blank" rel="noopener">obigo-af-agb-143#2221</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3281" target="_blank" rel="noopener">obigo-ccos-qml-application#3281</a><br><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3329" target="_blank" rel="noopener">obigo-ccos-qml-application#3329</a></td><td>INTERNAL RELEASED</td><td>[AVNSTDG6-422033] [MTCI][SQA2][IVI_V&amp;V1][ccNC][CCS][VIDEO+_AUDIO+]Home media wiget content is not displaying as per HMI spec</td><td><details class="cm"><summary><span class="note">roya.song · 2026-11-30</span><br>[원인] 사양 미구현</summary><pre>[원인] 사양 미구현
+
+[대책] 사양 구현 - 각각 미디어의 재생정보를 바탕으로 사양 구현하였습니다.
+
+https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2221 
+https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3329</pre></details></td><td>2026-09-23</td><td><b>14h</b><br><span class="wl">11/30(2h)</span><br><span class="wl">11/26(3h)</span><br><span class="wl">11/25(8h)</span><br><span class="wl">11/24(1h)</span></td></tr>
+<tr class="done"><td>11</td><td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-2867" target="_blank" rel="noopener">HKMCCCNCMO-2867</a></td><td><span class="prst merged">merged</span><br><a href="https://github.com/OBIGOGIT/obigo-af-agb-92/pull/3132" target="_blank" rel="noopener">obigo-af-agb-92#3132</a></td><td>INTERNAL RELEASED</td><td>[AVNSTDG6-189759][SQA][YouTube] YouTube 재생시 Cluster Simulator 내 Playtime 상이함</td><td><details class="cm"><summary><span class="note">Stella Youn · 2024-03-04</span><br>{quote}</summary><pre>{quote}
+
+[~accountid:999854:7a0948a5-6aa6-4ec6-8c9c-02610daa2795] 님
+
+2월 27일 테스트 시 cluster SDK 에 시간이 잘못 표출된 것은
+webappmanager 가 전달하는 duration 및 position 이 millisec 로 전달되어야 하지만 microsec 로 잘못 전달되고 있어 발생한 이슈입니다
+
+2월 27일 테스트 한 컨텐츠 (&quot;서울 &#x27;이 가격대&#x27; 아파트들은 집값 많이 떨어질 겁니다 (채부심 채상욱 대표 2부) - YouTube&quot;) 는 23분 45초 영상이며,
+webappmanager 에서 전달한 duration 은 1425361000 microsec 로 sec 로 환산 시  23분 45.3610000000001초,
+position 은 405213537 microsec 로 sec 로 환산 시 0시간 6분 45.213537초 입니다.
+
+// Log
+15780 2024/02/27 11:46:07.765135 2356.7146 155 ECU1 MGM MGM 1645 log info verbose 1 [1645:1645] : 1645:1645 NowPlayingManager: getNowPlayingInfo() screen:8, current source:28, mainText:서울 &#x27;이 가격대&#x27; 아파트들은 집값 많이 떨어질 겁니다 (채부심 채상욱 대표 2부) - YouTube, subText1:, subText2:, *duration:1425361000*
+15789 2024/02/27 11:46:07.770780 2356.7204 95 ECU1 WMP MGMI 3676 log info verbose 1 [3676:3676] : setPlayPosition() screen:8, source:28, *position:405213537*
+
+그래서 webappmanager 에서 전달하는 sec 의 단위를 변경하면 2월 27일에 발생한 이슈에 대해선 해소됩니다
+
+하지만 이전 8월 31일에 발생한 이슈 영상 확인 시 재생 시간은 1:30, clusterSDK 에 표출되는 시간은 2:49:48 입니다
+이는 webappmanager 의 sec 단위 이슈는 아닌 것으로 판단됩니다
+
+Ticket 에 첨부된 이슈 동영상 (WIN_20230831_09_37_35_Pro.mp4) 은 &quot;김건희 고속도로&#x27; 일타강사 이소영 &quot;양평 고속道 근처 땅 &#x27;영끌 매수&#x27;한 김건희 일가…대출 위해 잔고증명서 위조하다 구속됐다&quot;  이며 
+첨부된 로그  (20230831_093952-headunit) 엔 해당 동영상 관련 Position 전달 로그가 없습니다
+
+그래서 이슈 재현 빈도는 always 이기에 재현 후 테스트 시 Duration 및 Position 이 정상적으로 전달됨을 확인하여,
+webappmanager 에서 전달하는 재생정보는 잘 전달한다고 있다고 판단하였습니다
+
+sec 단위 수정한 webappmanager 는 2월 29일 배포 예정이며, 
+3월 1일 이후 @s6mobis 에 반영될 예정입니다
+
+8월 31일에 발생한 이슈와 2월 27일에 발생한 이슈의 원인은 별개로 판단되며,
+
+저희쪽에선 cluster sdk 테스트 환경을 구성할 수 없어 3월 1일 이후 버전으로 재확인 부탁드립니다
+
+ 
+
+cc.[~accountid:999854:688fcfd5-cda8-43b5-af17-61e0b97a6683] [~accountid:999854:8baf4230-3b82-4727-9986-3d3f2db790f6] [~accountid:999854:a65534d6-92b6-43d3-92cb-61cad62d034f] [~accountid:999854:1c6d5336-f8af-4752-992b-f0c129f8b468] [~accountid:999854:f61d6ade-80b3-4fa2-bdd0-a0fcf5c3dda7] [~accountid:999854:3cff4f37-d5b1-4c4d-a80a-5baa1f6a7bca] [~accountid:999854:930f7bb6-9410-4b29-a047-969c8877315e] 
+
+{quote}</pre></details></td><td>2023-09-01</td><td><b>2h</b><br><span class="wl">11/19(2h)</span></td></tr>
+<tr class="done"><td>12</td><td><a href="https://obigoinc.atlassian.net/browse/GWUR-3" target="_blank" rel="noopener">GWUR-3</a></td><td>-</td><td>완료</td><td>linux용 143 git repo 추가</td><td>-</td><td>2026-01-22</td><td><b>1h</b><br><span class="wl">11/26(1h)</span></td></tr>
+</table>
+</details>
+</div><!--/asgMonths-->
 <script>
-/* 업무할당 갱신: 버튼 → GitHub Actions(jira-assign.yml) workflow_dispatch → pr-data 브랜치 webdata/jira_assign.json 갱신 → 표 다시 그림.
-   페이지 로드 시에도 JSON 을 읽어 최신 결과로 바꾼다(실패하면 위의 정적 표 유지).
-   토큰: 같은 origin(royasong.github.io) 의 pr-review-live.htm 토큰(localStorage "gh_pr_review_token")을 같이 쓴다 → 따로 입력 불필요.
-   그 토큰에 royasong.github.com Actions 쓰기 권한이 없어 401/403 이면 그때만 전용 PAT 를 입력받아 "gh-dispatch-pat" 에 저장(우선 사용). */
-var ASG_REPO="royasong/royasong.github.com", ASG_WF="jira-assign.yml", ASG_PAT_KEY="gh-dispatch-pat", ASG_SHARED_KEY="gh_pr_review_token", asgNoShared=false;
-function asgPat(ask){var t=null;try{t=localStorage.getItem(ASG_PAT_KEY)||(asgNoShared?null:localStorage.getItem(ASG_SHARED_KEY));}catch(e){}
-  if(!t&&ask){t=prompt("GitHub fine-grained token (royasong.github.com 저장소, Actions: Read and write)");
-    if(t){t=t.trim();try{localStorage.setItem(ASG_PAT_KEY,t);}catch(e){}}}return t;}
-function asgApi(path,opt){opt=opt||{};var h=opt.headers||{};h["Accept"]=h["Accept"]||"application/vnd.github+json";
-  var t=asgPat(false);if(t)h["Authorization"]="Bearer "+t;opt.headers=h;opt.cache="no-store";
-  return fetch("https://api.github.com/repos/"+ASG_REPO+path,opt);}
+/* 업무할당 갱신 (사용자 요청 2026-12-04): 이 PC 에서만. 버튼 → 로컬 서버(127.0.0.1:8765, ~/.claude/skills/jira-worklog/assign_server.py)
+   → Jira 조회 → 이 파일 수정 → git add ./work_roya;git commit --amend --no-edit;git push -f → 받은 JSON 으로 표를 바로 다시 그림.
+   평일 09:00 에는 cron(assign_local.py)이 같은 일을 한다. 다른 PC 에서는 버튼이 실패한다(정적 표만 보임). */
+var ASG_LOCAL="http://127.0.0.1:8765/refresh";
 function asgEsc(v){return String(v).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function asgMsg(t){document.getElementById("asgMsg").textContent=t;}
-function asgLoad(){
-  return asgApi("/contents/webdata/jira_assign.json?ref=pr-data",{headers:{"Accept":"application/vnd.github.raw+json"}})
-  .then(function(r){if(!r.ok)throw new Error("JSON "+r.status);return r.json();})
-  .then(function(d){
-    var h='<tr><th>#</th><th>이슈</th><th>프로젝트</th><th>유형</th><th>상태</th><th>우선순위</th><th>기한</th><th>생성일</th><th>요약</th></tr>';
-    d.issues.forEach(function(it,i){
-      h+='<tr><td>'+(i+1)+'</td><td><a href="'+asgEsc(d.jiraUrl+"/browse/"+it.key)+'" target="_blank" rel="noopener">'+asgEsc(it.key)+'</a></td><td>'
-        +asgEsc(it.project)+'</td><td>'+asgEsc(it.type)+'</td><td>'+asgEsc(it.status)+'</td><td>'+asgEsc(it.priority)+'</td><td>'
-        +asgEsc(it.due)+'</td><td>'+asgEsc(it.created)+'</td><td>'+asgEsc(it.summary)+'</td></tr>';});
-    document.getElementById("asgTable").innerHTML=h;
-    asgAvnBtns();asgChecks();asgMemos();
-    var k=new Date(new Date(d.updatedAt).getTime()+9*3600e3).toISOString().replace("T"," ").slice(0,16);
-    document.getElementById("asgNote").textContent="("+k+" 기준, "+d.issues.length+"건)";});
-}
-function asgSleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+function asgRender(d){
+  document.getElementById("asgMonths").innerHTML=d.months.map(function(m,i){return asgMonthHtml(m,d.jiraUrl,i===0);}).join("");
+  asgAvnBtns();asgMemo();
+  var k=new Date(new Date(d.updatedAt).getTime()+9*3600e3).toISOString().replace("T"," ").slice(0,16);
+  document.getElementById("asgNote").textContent="("+k+" 기준)";}
+/* PR 열: 상태 라벨(하나라도 머지면 merged) + 저장소#번호 링크. jira_assign_html.py 의 pr_cell 과 같은 모양. */
+function asgPrCell(ps){if(!ps.length)return "-";var st=ps.some(function(p){return p.state=="merged";})?"merged":"open";
+  return '<span class="prst '+st+'">'+st+'</span><br>'+ps.map(function(p){return '<a href="'+asgEsc(p.url)+'" target="_blank" rel="noopener">'
+    +asgEsc(p.repo)+'#'+p.number+'</a>'+(p.state=="merged"?"":" (open)");}).join("<br>");}
+/* 시간: 내 worklog 합계 / 마지막 코멘트: 작성자·날짜+첫 줄, 펼치면 전문. jira_assign_html.py 의 hours_cell·comment_cell 과 같은 모양. */
+function asgHours(it){var ws=it.worklogs||[];if(!ws.length)return "-";var y=String(new Date().getFullYear());
+  return "<b>"+(+it.hours)+"h</b>"+ws.map(function(w){var d=w.date.slice(0,4)==y?w.date.slice(5):w.date;
+    return '<br><span class="wl">'+asgEsc(d.replace(/-/g,"/"))+"("+(+w.hours)+"h)</span>";}).join("");}
+function asgCmCell(c){if(!c)return "-";var first=(c.body.trim().split("\n")[0]||"").slice(0,80);
+  return '<details class="cm"><summary><span class="note">'+asgEsc(c.author)+' · '+asgEsc(c.date)+'</span><br>'+asgEsc(first)
+    +'</summary><pre>'+asgEsc(c.body)+'</pre></details>';}
+/* 월별 표 (jira_assign_html.py 의 month_html·table_html 과 같은 모양): 이번 달(맨 앞)만 펼치고 지난달은 접음.
+   행 순서: 진행 중 위, 완료 맨 아래, 각 묶음 안에서 [AVNSTDG6-n] 먼저 (스크립트도 같은 순서로 저장) */
+function asgMonthHtml(m,jiraUrl,first){
+  var is=m.issues.slice().sort(function(a,b){return ((a.done?1:0)-(b.done?1:0))||(asgAvn(b)-asgAvn(a));});
+  var done=is.filter(function(it){return it.done;}).length,hrs=is.reduce(function(t,it){return t+(+it.hours||0);},0);
+  var h='<tr><th>#</th><th>이슈</th><th>PR</th><th>상태</th><th>요약</th><th>마지막 코멘트</th><th>생성일</th><th>시간</th></tr>';
+  is.forEach(function(it,i){
+    h+='<tr'+(it.done?' class="done"':'')+'><td>'+(i+1)+'</td><td><a href="'+asgEsc(jiraUrl+"/browse/"+it.key)+'" target="_blank" rel="noopener">'+asgEsc(it.key)+'</a></td><td>'+asgPrCell(it.prs||[])+'</td><td>'
+      +asgEsc(it.status)+'</td><td>'+asgEsc(it.summary)+'</td><td>'+asgCmCell(it.comment)+'</td><td>'
+      +asgEsc(it.created)+'</td><td>'+asgHours(it)+'</td></tr>';});
+  return '<details class="mon"'+(first?' open':'')+'><summary><b>'+asgEsc(m.month)+'</b> <span class="note">(생성 '+asgEsc(m.createdAt||"-")
+    +' · '+is.length+'건 · 완료 '+done+' · '+(+hrs.toFixed(1))+'h)</span></summary><table class="asg">'+h+'</table></details>';}
+function asgAvn(it){return /^\[?AVNSTDG6-/.test(it.summary)?1:0;}
 function asgRefresh(){
-  var b=document.getElementById("asgBtn");if(!asgPat(true))return;
-  b.disabled=true;var t0=Date.now();asgMsg("실행 요청 중…");
-  asgApi("/actions/workflows/"+ASG_WF+"/dispatches",{method:"POST",body:JSON.stringify({ref:"main"})})
-  .then(function(r){
-    if(r.status===401||r.status===403){try{localStorage.removeItem(ASG_PAT_KEY);}catch(e){}asgNoShared=true;throw new Error("토큰 권한 오류("+r.status+"), 다시 눌러 Actions 쓰기 권한 토큰 입력");}
-    if(r.status!==204)throw new Error("dispatch "+r.status);
-    return (function poll(n){
-      if(n>60)throw new Error("시간 초과(Actions 탭 확인)");
-      return asgSleep(5000).then(function(){return asgApi("/actions/workflows/"+ASG_WF+"/runs?event=workflow_dispatch&per_page=5");})
-      .then(function(r){return r.json();}).then(function(d){
-        var run=(d.workflow_runs||[]).filter(function(x){return new Date(x.created_at).getTime()>=t0-15000;}).pop();
-        if(!run){asgMsg("실행 대기 중…");return poll(n+1);}
-        if(run.status!=="completed"){asgMsg("Jira 조회 중… ("+run.status+")");return poll(n+1);}
-        if(run.conclusion!=="success")throw new Error("실패: "+run.conclusion+" "+run.html_url);
-      });})(0);
-  })
-  .then(asgLoad).then(function(){asgMsg("갱신 완료");})
-  .catch(function(e){asgMsg(e.message);})
-  .finally(function(){b.disabled=false;});
-}
+  var b=document.getElementById("asgBtn");b.disabled=true;asgMsg("갱신 중… (Jira 조회 후 push, 1~2분)");
+  fetch(ASG_LOCAL,{method:"POST"})
+  .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||("HTTP "+r.status));return d;});})
+  .then(function(d){asgRender(d);asgMsg("갱신 완료 · push 함 (github.io 반영 1~2분)");})
+  .catch(function(e){asgMsg("실패: "+e.message+" (이 PC 의 assign_server 실행 확인)");})
+  .finally(function(){b.disabled=false;});}
 /* 요약에 AVNSTDG6-숫자 가 있으면 옆에 작은 복사 버튼(해당 키만 복사). 정적 표·갱신 후 표 모두 적용. */
 function asgCopy(t,b){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();document.execCommand("copy");x.remove();})
   .finally(function(){b.textContent="복사됨";setTimeout(function(){b.textContent="복사";},1200);});}
-function asgAvnBtns(){document.querySelectorAll("#asgTable tr td:nth-child(9)").forEach(function(td){
+function asgAvnBtns(){document.querySelectorAll("table.asg tr td:nth-child(5)").forEach(function(td){
   var n=td.firstChild,m=n&&n.nodeType===3&&n.data.match(/AVNSTDG6-\d+\]?/);if(!m||td.querySelector(".avnCopy"))return;
   var key=m[0].replace("]","");
   var b=document.createElement("button");b.className="avnCopy";b.textContent="복사";b.title=key+" 복사";
   b.style.cssText="font-size:11px;padding:0 4px;margin:0 4px;";b.onclick=function(){asgCopy(key,b);};
   td.insertBefore(b,n.splitText(m.index+m[0].length));});}  /* [AVNSTDG6-n] 바로 옆 */
-/* 메모 열(맨 끝): 여러 줄 입력 후 "저장" → 이슈 키별로 이 브라우저 localStorage("asg-memo")에 저장. Ctrl+Enter 도 저장. 정적 표·갱신 후 표 모두 적용. */
-var ASG_MEMO_KEY="asg-memo";
-function asgMemoGet(){try{return JSON.parse(localStorage.getItem(ASG_MEMO_KEY))||{};}catch(e){return {};}}
-function asgMemos(){var st=asgMemoGet();
-  document.querySelectorAll("#asgTable tr").forEach(function(tr){
-    if(tr.querySelector(".memo"))return;
-    var th=tr.querySelector("th");
-    if(th){var h=document.createElement("th");h.className="memo";h.textContent="메모";tr.appendChild(h);return;}
-    var a=tr.querySelector("td:nth-child(2)"),key=a&&a.textContent.trim();if(!key)return;
-    var td=document.createElement("td");td.className="memo";
-    var ta=document.createElement("textarea");ta.rows=3;ta.value=st[key]||"";
-    var b=document.createElement("button");b.textContent="저장";
-    function save(){var s=asgMemoGet(),v=ta.value;if(v.trim())s[key]=v;else delete s[key];
-      try{localStorage.setItem(ASG_MEMO_KEY,JSON.stringify(s));b.textContent="저장됨";b.style.color="";}catch(e){b.textContent="저장 실패";}
-      setTimeout(function(){if(b.textContent!=="저장*")b.textContent="저장";},1200);}
-    ta.oninput=function(){b.textContent="저장*";b.style.color="#c00";};
-    ta.onkeydown=function(e){if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();save();}};
-    b.onclick=save;td.appendChild(ta);td.appendChild(document.createElement("br"));td.appendChild(b);tr.appendChild(td);});}
-/* mobis resolved / mobis time 체크박스 열: 이슈 키별로 이 브라우저 localStorage("asg-mobis-chk")에 저장. 정적 표·갱신 후 표 모두 적용. */
-var ASG_CHK_KEY="asg-mobis-chk",ASG_CHK_COLS=[["t","mobis time"],["r","mobis resolved"]];
-function asgChkGet(){try{return JSON.parse(localStorage.getItem(ASG_CHK_KEY))||{};}catch(e){return {};}}
-function asgChecks(){var st=asgChkGet();
-  document.querySelectorAll("#asgTable tr").forEach(function(tr){
-    if(tr.querySelector(".chk"))return;
-    var th=tr.querySelector("th");
-    if(th){ASG_CHK_COLS.forEach(function(c){var h=document.createElement("th");h.className="chk";h.textContent=c[1];tr.appendChild(h);});return;}
-    var a=tr.querySelector("td:nth-child(2)"),key=a&&a.textContent.trim();if(!key)return;
-    ASG_CHK_COLS.forEach(function(c){var td=document.createElement("td");td.className="chk";
-      var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!(st[key]&&st[key][c[0]]);
-      cb.onchange=function(){var s=asgChkGet();s[key]=s[key]||{};if(cb.checked)s[key][c[0]]=1;else delete s[key][c[0]];
-        if(!Object.keys(s[key]).length)delete s[key];try{localStorage.setItem(ASG_CHK_KEY,JSON.stringify(s));}catch(e){}};
-      td.appendChild(cb);tr.appendChild(td);});});}
-asgAvnBtns();asgChecks();asgMemos();
-asgLoad().catch(function(){});
+/* 메모 열 (사용자 요청 2026-12-07): "마지막 코멘트" 다음 칸. 이슈 키별로 이 브라우저 localStorage 에만 저장(다른 PC·push 안 됨).
+   표 HTML 은 갱신 스크립트가 다시 쓰므로 열은 JS 로 붙인다(정적 표·갱신 후 표 모두). */
+function asgMemo(){document.querySelectorAll("table.asg tr").forEach(function(tr){
+  if(tr.querySelector(".memoCell"))return;
+  var at=tr.children[6]||null;  /* 생성일 칸 앞 = 마지막 코멘트 다음 */
+  if(tr.querySelector("th")){var th=document.createElement("th");th.className="memoCell";th.textContent="메모";tr.insertBefore(th,at);return;}
+  var a=tr.querySelector("td:nth-child(2) a");if(!a)return;
+  var key="asgMemo:"+a.textContent.trim(),td=document.createElement("td"),t=document.createElement("textarea");
+  td.className="memoCell";t.className="memo";t.rows=2;t.title="메모 (이 PC 에만 저장)";
+  t.value=localStorage.getItem(key)||"";
+  t.oninput=function(){if(t.value)localStorage.setItem(key,t.value);else localStorage.removeItem(key);};
+  td.appendChild(t);tr.insertBefore(td,at);});}
+asgAvnBtns();asgMemo();
 </script>
 </body></html>
