@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03T01:29:12Z",
+ "updatedAt": "2026-12-03T05:22:28Z",
  "jiraUrl": "https://obigoinc.atlassian.net",
  "issues": [
   {
@@ -33,6 +33,16 @@
    "summary": "http 사이트 열리지 않도록"
   },
   {
+   "key": "HKMCCCNCMO-6087",
+   "project": "GR_HKMC_CCNC_MOBIS_AGB ",
+   "type": "버그",
+   "status": "미해결",
+   "priority": "Medium",
+   "due": "-",
+   "created": "2026-12-03",
+   "summary": "[AVNSTDG6-432293] [MTCI][SQA-AE][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+] Abnormal behavior is observed in SS when Audio+ pre-listening is playing"
+  },
+  {
    "key": "HKMCCCNCMO-6066",
    "project": "GR_HKMC_CCNC_MOBIS_AGB ",
    "type": "버그",
@@ -41,16 +51,6 @@
    "due": "-",
    "created": "2026-12-02",
    "summary": "[AVNSTDG6-432016] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][VIDEO+ & AUDIO+] Previously played Audio/Video image is retained and displayed on the NBP screen."
-  },
-  {
-   "key": "HKMCCCNCMO-6064",
-   "project": "GR_HKMC_CCNC_MOBIS_AGB ",
-   "type": "버그",
-   "status": "미해결",
-   "priority": "Medium",
-   "due": "-",
-   "created": "2026-12-02",
-   "summary": "[AVNSTDG6-432002] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][AUDIO+]\"Please select content\" is not displayed on home widget"
   },
   {
    "key": "HKMCCCNCMO-5623",
