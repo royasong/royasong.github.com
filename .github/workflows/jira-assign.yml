@@ -5,7 +5,7 @@ name: Update Jira assign list
 # 토큰 없는 외부에서도 보이도록 main 의 work_roya/index.htm 정적 표도 고쳐
 # main 최신 커밋에 amend + force-push 한다(사용자 요청, 2026-12-02).
 # 페이지의 "갱신" 버튼이 workflow_dispatch 로 이 워크플로우를 실행한다.
-# 필요한 secret: JIRA_USER_EMAIL, JIRA_API_KEY
+# 필요한 secret: JIRA_USER_EMAIL, JIRA_API_KEY, PR_REVIEW_PAT(PR 열, 없으면 PR 칸 빈칸)
 
 on:
   workflow_dispatch: {}
@@ -38,7 +38,8 @@ jobs:
         env:
           JIRA_USER_EMAIL: ${{ secrets.JIRA_USER_EMAIL }}
           JIRA_API_KEY: ${{ secrets.JIRA_API_KEY }}
-        run: python3 src/.github/scripts/jira_assign.py data/webdata/jira_assign.json
+          GH_TOKEN: ${{ secrets.PR_REVIEW_PAT }}   # 이슈별 PR(OBIGOGIT) 조회용, PR 열
+        run: python3 src/.github/scripts/jira_assign.py data/webdata/jira_assign.json src/work_roya   # 업무로그(timereport txt) 이슈도 포함
 
       - name: Commit and push
         working-directory: data
