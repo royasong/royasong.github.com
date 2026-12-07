@@ -26,3 +26,14 @@
 2026-12-07 (월)  총 8h
   - HKMCCCNCMO-5623    4h  [AVNSTDG6-422289] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+]Flickering is observed on home media widget when home HK is pressed  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5623?focusedWorklogId=120212
   - MF1-33             4h  Audio+ no title/no artist 처리  https://obigoinc.atlassian.net/browse/MF1-33?focusedWorklogId=120213
+
+2026-12-08 (화)  총 8h
+  - MF1-29             3h  차량 프로필 리셋시 pick 시리즈 쿠키 캐시폴더 삭제  https://obigoinc.atlassian.net/browse/MF1-29?focusedWorklogId=121259
+  - HKMCCCNCMO-6128    1h  [AVNSTDG6-432837] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+] Abnormal behavior is observed at NPB when Switch Radio to Video mode.  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6128?focusedWorklogId=121260
+  - HKMCCCNCMO-6066    1h  [AVNSTDG6-432016] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][VIDEO+ & AUDIO+] Previously played Audio/Video image is retained and displayed on the NBP screen.  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6066?focusedWorklogId=121261
+  - HKMCCCNCMO-5663    1h  [AVNSTDG6-422423] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+]NPP screen is not displaying as per HMI spec  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5663?focusedWorklogId=121262
+  - HKMCCCNCMO-5623    1h  [AVNSTDG6-422289] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+]Flickering is observed on home media widget when home HK is pressed  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5623?focusedWorklogId=121263
+  - MF1-33             1h  Audio+ no title/no artist 처리  https://obigoinc.atlassian.net/browse/MF1-33?focusedWorklogId=121264
+
+2026-12-09 (수)  총 2h
+  - MF1-34             2h  방문기록 저장 기능 disable   https://obigoinc.atlassian.net/browse/MF1-34?focusedWorklogId=121298
