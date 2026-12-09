@@ -35,5 +35,16 @@
   - HKMCCCNCMO-5623    1h  [AVNSTDG6-422289] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+]Flickering is observed on home media widget when home HK is pressed  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5623?focusedWorklogId=121263
   - MF1-33             1h  Audio+ no title/no artist 처리  https://obigoinc.atlassian.net/browse/MF1-33?focusedWorklogId=121264
 
-2026-12-09 (수)  총 2h
-  - MF1-34             2h  방문기록 저장 기능 disable   https://obigoinc.atlassian.net/browse/MF1-34?focusedWorklogId=121298
+2026-12-09 (수)  총 8h
+  - MF1-29             2h  차량 프로필 리셋시 pick 시리즈 쿠키 캐시폴더 삭제  https://obigoinc.atlassian.net/browse/MF1-29?focusedWorklogId=121334
+  - MF1-34             2h  불필요한 chromium data 저장 disable - ex)방문기록 저장 기능  https://obigoinc.atlassian.net/browse/MF1-34?focusedWorklogId=121298
+  - MF1-33             2h  Audio+ no title/no artist 처리  https://obigoinc.atlassian.net/browse/MF1-33?focusedWorklogId=121335
+  - HKMCCCNCMO-6071    1h  [AVNSTDG6-432162] [MTCI][SQA-AE][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+] Abnormality observed in Menu bar for Video+/Audio+  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6071?focusedWorklogId=121336
+  - HKMCCCNCMO-6087    1h  [AVNSTDG6-432293] [MTCI][SQA-AE][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+] Abnormal behavior is observed in SS when Audio+ pre-listening is playing  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6087?focusedWorklogId=121337
+
+2026-12-10 (목)  총 8h
+  - HKMCCCNCMO-6152    2h  [AVNSTDG6-433346] [MTCI][SQA-AE][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+] Album art is flickered after ACC OFF/ON  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6152?focusedWorklogId=121385
+  - HKMCCCNCMO-6154    2h  [AVNSTDG6-433352] [MTCI][SQA-AE][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+] NBP Screen is flickered after call ended in Phone screen.  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6154?focusedWorklogId=121386
+  - HKMCCCNCMO-6153    2h  [AVNSTDG6-433347] [MTCI][SQA-AE][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+] NBP Screen is flickered after Mute OFF/ON State.  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6153?focusedWorklogId=121387
+  - GMCP-2439          1h  Motrex 오비고 Setting 신규 사양 적용  https://obigoinc.atlassian.net/browse/GMCP-2439?focusedWorklogId=121388
+  - HKMCCCNCMO-4558    1h  AVNSTDG6-318027 [MTCA-CA][P2 Audit][NQ5PE] #050. If Youtube video is playing and vehicle is turned off, when vehicle is turned back on it flashes YT  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-4558?focusedWorklogId=121389

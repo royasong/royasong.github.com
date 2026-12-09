@@ -133,9 +133,46 @@ def prs_for(key, token):
     for it in items:
         st = 'merged' if (it.get('pull_request') or {}).get('merged_at') else ('open' if it['state'] == 'open' else '')
         if st and pat.search(it['title']):
-            out.append({'repo': it['repository_url'].rsplit('/', 1)[-1], 'number': it['number'],
-                        'url': it['html_url'], 'state': st})
+            pr = {'repo': it['repository_url'].rsplit('/', 1)[-1], 'number': it['number'],
+                  'url': it['html_url'], 'state': st}
+            if st == 'open':
+                try:
+                    pr['reviewers'] = reviewers_for(pr['repo'], pr['number'], token)
+                except Exception as e:
+                    print('리뷰어 조회 실패 %s#%d: %s' % (pr['repo'], pr['number'], e))
+            out.append(pr)
     return sorted(out, key=lambda p: (p['repo'], p['number']))
+
+
+def gh_get(path, token):
+    req = urllib.request.Request('https://api.github.com' + path)
+    req.add_header('Authorization', 'Bearer ' + token)
+    req.add_header('Accept', 'application/vnd.github+json')
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read())
+
+
+def reviewers_for(repo, number, token):
+    """open PR 의 리뷰어별 리뷰 상태 [{login, state}] (사용자 요청 2026-12-09).
+    state: approved / changes(수정요청) / commented / pending(요청됨·아직 리뷰 없음 또는 재요청).
+    리뷰는 사람별 마지막 APPROVED·CHANGES_REQUESTED·DISMISSED 가 우선, 없으면 COMMENTED. 지금 요청 목록에 있으면 pending."""
+    base = '/repos/OBIGOGIT/%s/pulls/%d' % (repo, number)
+    req = gh_get(base + '/requested_reviewers', token)
+    got = {}
+    for rv in gh_get(base + '/reviews?per_page=100', token):
+        who, st = (rv.get('user') or {}).get('login'), rv.get('state')
+        if not who or st == 'PENDING':
+            continue
+        if st in ('APPROVED', 'CHANGES_REQUESTED', 'DISMISSED'):
+            got[who] = {'APPROVED': 'approved', 'CHANGES_REQUESTED': 'changes', 'DISMISSED': 'commented'}[st]
+        else:
+            got.setdefault(who, 'commented')
+    out = dict(got)
+    for u in req.get('users', []):
+        out[u['login']] = 'pending'
+    for t in req.get('teams', []):
+        out['@' + t['slug']] = 'pending'
+    return [{'login': k, 'state': v} for k, v in out.items()]
 
 
 def add_prs(rows):

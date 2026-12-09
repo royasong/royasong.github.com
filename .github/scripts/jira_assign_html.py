@@ -13,16 +13,25 @@ import sys
 
 
 def pr_cell(prs):
-    """PR 열: 상태 라벨(하나라도 머지면 merged, 아니면 open) + 저장소#번호 링크 (사용자 요청 2026-12-04).
-    index.htm 의 asgPrCell(JS) 과 같은 모양으로 유지."""
+    """PR 열: PR 마다 칸을 나눠(점선) 상태 라벨 + 저장소#번호 링크 + (open 이면) 리뷰어별 리뷰 상태.
+    PR 이 2개 이상이면 칸 안이 PR 수만큼 분할된다 (사용자 요청 2026-12-04, 2026-12-09). index.htm 의 asgPrCell(JS) 과 같은 모양."""
     if not prs:
         return '-'
     e = lambda v: html.escape(str(v), quote=True)
-    st = 'merged' if any(p['state'] == 'merged' for p in prs) else 'open'
-    return ('<span class="prst %s">%s</span><br>' % (st, st)
-            + '<br>'.join('<a href="%s" target="_blank" rel="noopener">%s#%d</a>%s'
-                          % (e(p['url']), e(p['repo']), p['number'], '' if p['state'] == 'merged' else ' (open)')
-                          for p in prs))
+    return ''.join('<div class="prb"><span class="prst %s">%s</span><br><a href="%s" target="_blank" rel="noopener">%s#%d</a>%s</div>'
+                   % (e(p['state']), e(p['state']), e(p['url']), e(p['repo']), p['number'],
+                      rv_html(p.get('reviewers')) if p['state'] == 'open' else '')
+                   for p in prs)
+
+
+RV_LABEL = {'approved': '승인', 'changes': '수정요청', 'commented': '코멘트', 'pending': '대기'}
+
+
+def rv_html(rvs):
+    """open PR 아래 리뷰어별 리뷰 상태 'jije 승인' (사용자 요청 2026-12-09). index.htm 의 asgRvHtml 과 같은 모양."""
+    e = lambda v: html.escape(str(v), quote=True)
+    return ''.join('<br><span class="rv %s">%s %s</span>' % (e(r['state']), e(r['login']), RV_LABEL.get(r['state'], e(r['state'])))
+                   for r in rvs or [])
 
 
 def hours_cell(it):
@@ -50,7 +59,7 @@ def comment_cell(c):
 def table_html(issues, jira_url):
     e = lambda v: html.escape(str(v), quote=True)
     # 상태·생성일은 한 칸 (좌우 스크롤 방지, 사용자 요청 2026-12-09). 시간은 맨 끝.
-    # 메모 열은 index.htm 의 asgMemo 가 시간 앞에 붙인다.
+    # 메모 열은 index.htm 의 asgMemo 가 상태/생성일 오른쪽(요약 앞)에 붙인다.
     rows = ['<tr><th>#</th><th>이슈</th><th>PR</th><th>상태<br>생성일</th><th>요약</th>'
             '<th>마지막 코멘트</th><th>시간</th></tr>']
     for i, it in enumerate(issues, 1):

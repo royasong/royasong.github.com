@@ -1115,7 +1115,6 @@
 	  <li><a href="https://obigoinc.atlassian.net/wiki/spaces/~roya.song/overview?homepageId=80347142" target="_blank" rel="noopener noreferrer">roya confluence</a></li>
       <li><a href="https://obigoinc.atlassian.net/wiki/spaces/YVMJ/overview?homepageId=962331091" target="_blank" rel="noopener noreferrer">motrex confluence</a></li>
       <div class="memo-label" style="margin-top:12px;">PickNow</div>
-      <li><a href="https://stg-picknow.obigo.ai/admin-web/#/" target="_blank" rel="noopener noreferrer">STG Admin-web(admin/1***)</a></li>
       <li><a href="https://obigoinc.atlassian.net/wiki/spaces/PicknowOpe/pages/1110835237/3+Configuration" target="_blank" rel="noopener noreferrer">Picknow Config</a></li>
       <li><a href="http://10.28.3.180:8888/" target="_blank" rel="noopener noreferrer">Picknow 서버 현황 대시보드</a></li>
       <li><a href="https://obigoinc.atlassian.net/wiki/x/NgFcEg" target="_blank" rel="noopener noreferrer">PICK NOW JS Interface(Android)</a></li>
@@ -1624,7 +1623,15 @@ CP 로 설정
         <div class="memo-row">
           <span class="memo-label">고객전달binary</span>
           <pre>\\krsefs01\ISODev\Customer Delivery\MOTREX\HKMX_CCNC</pre>
-        </div>                
+        </div>
+        <div class="memo-row">
+          <span class="memo-label">복합기 드라이버 원클릭 설치</span>
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <pre id="misc-printer-driver" style="flex:1;margin:0;">\\krsefs01\Public\후지필름복합기 (돈카츠)</pre>
+            <button class="copy-btn" onclick='copyText(document.getElementById("misc-printer-driver").innerText, this)'>Copy</button>
+          </div>
+          <pre>위 경로 접근 &gt; 사용할 프린터 폴더 접근 &gt; setup.exe &gt; 설치시작 &gt; 자동으로 설치 진행 &gt; 다시 시작 '아니오' 클릭</pre>
+        </div>
         <div class="memo-row">
           <span class="memo-label">!!공유기 타국가 설정!!</span>
           <pre>
@@ -2237,6 +2244,33 @@ HTTP 캐시: /ccos/data/web/AGBAsset/users/1/Storage/ext/picknowweb/def/Cache/Ca
             <pre id="lm-ccnc-pickaudioweb-storage" style="flex:1;margin:0;">쿠키     : /ccos/data/web/AGBSecure/users/1/Storage/ext/pickaudioweb/def/Cookies
 HTTP 캐시: /ccos/data/web/AGBAsset/users/1/Storage/ext/pickaudioweb/def/Cache/Cache_Data/</pre>
             <button class="copy-btn" onclick='copyText(document.getElementById("lm-ccnc-pickaudioweb-storage").innerText, this)'>Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="memo-item" style="margin-top:10px;">
+      <div class="memo-title">now playing bar 이미지 저장 위치</div>
+      <div class="memo-body">
+        <div class="memo-row">
+          <span class="memo-label">경로</span>
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <pre id="lm-ccnc-npb-image" style="flex:1;margin:0;">/ccos/data/web/AGBAsset/nowplaying/images/&lt;appId&gt;_image.png</pre>
+            <button class="copy-btn" onclick='copyText(document.getElementById("lm-ccnc-npb-image").innerText, this)'>Copy</button>
+          </div>
+        </div>
+        <div class="memo-row">
+          <span class="memo-label">Audio+</span>
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <pre id="lm-ccnc-npb-image-audio" style="flex:1;margin:0;">/ccos/data/web/AGBAsset/nowplaying/images/pickaudioweb_image.png</pre>
+            <button class="copy-btn" onclick='copyText(document.getElementById("lm-ccnc-npb-image-audio").innerText, this)'>Copy</button>
+          </div>
+        </div>
+        <div class="memo-row">
+          <span class="memo-label">Video+</span>
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <pre id="lm-ccnc-npb-image-video" style="flex:1;margin:0;">/ccos/data/web/AGBAsset/nowplaying/images/picknowweb_image.png</pre>
+            <button class="copy-btn" onclick='copyText(document.getElementById("lm-ccnc-npb-image-video").innerText, this)'>Copy</button>
           </div>
         </div>
       </div>
