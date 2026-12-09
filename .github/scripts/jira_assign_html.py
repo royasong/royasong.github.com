@@ -49,15 +49,16 @@ def comment_cell(c):
 
 def table_html(issues, jira_url):
     e = lambda v: html.escape(str(v), quote=True)
-    # 생성일·시간은 맨 끝 (사용자 요청 2026-12-07). 메모 열은 index.htm 의 asgMemo 가 생성일 앞에 붙인다.
-    rows = ['<tr><th>#</th><th>이슈</th><th>PR</th><th>상태</th><th>요약</th>'
-            '<th>마지막 코멘트</th><th>생성일</th><th>시간</th></tr>']
+    # 상태·생성일은 한 칸 (좌우 스크롤 방지, 사용자 요청 2026-12-09). 시간은 맨 끝.
+    # 메모 열은 index.htm 의 asgMemo 가 시간 앞에 붙인다.
+    rows = ['<tr><th>#</th><th>이슈</th><th>PR</th><th>상태<br>생성일</th><th>요약</th>'
+            '<th>마지막 코멘트</th><th>시간</th></tr>']
     for i, it in enumerate(issues, 1):
         rows.append('<tr%s><td>%d</td><td><a href="%s/browse/%s" target="_blank" rel="noopener">%s</a></td>'
-                    '<td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+                    '<td>%s</td><td>%s<br><span class="note cr">%s</span></td><td>%s</td><td>%s</td><td>%s</td></tr>'
                     % (' class="done"' if it.get('done') else '', i, e(jira_url), e(it['key']), e(it['key']),
-                       pr_cell(it.get('prs') or []), e(it['status']), e(it['summary']),
-                       comment_cell(it.get('comment')), e(it['created']), hours_cell(it)))
+                       pr_cell(it.get('prs') or []), e(it['status']), e(it['created']), e(it['summary']),
+                       comment_cell(it.get('comment')), hours_cell(it)))
     return '<table class="asg">\n' + '\n'.join(rows) + '\n</table>'
 
 
