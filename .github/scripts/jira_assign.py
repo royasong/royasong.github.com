@@ -201,7 +201,9 @@ def build_month(month, keys, me, with_open):
     have = {it['key'] for it in issues}
     extra = [k for k in dict.fromkeys(keys) if k not in have]
     for i in range(0, len(extra), 50):
-        issues += search('key in (%s)' % ','.join(extra[i:i + 50]))
+        # 담당자가 나인 이슈만 (사용자 규칙 2026-12-15: 리뷰만 한 남의 이슈 제외).
+        # 해결 후 QA 등으로 담당자가 바뀐 내 이슈는 남긴다(assignee WAS 나).
+        issues += search('key in (%s) AND (assignee = %s OR assignee WAS %s)' % (','.join(extra[i:i + 50]), me, me))
     rows = []
     for it in issues:
         f = it['fields']

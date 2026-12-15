@@ -1507,6 +1507,7 @@ export OBIGO_COUNTRY_CODE="KR"</pre>
       <li><a href="https://obigoinc.atlassian.net/wiki/x/BYDoQg" target="_blank" rel="noopener noreferrer">Motrex contents config</a></li>
       <li><a href="https://obigoinc.atlassian.net/wiki/x/JYDldg" target="_blank" rel="noopener noreferrer">Android SE10 엔지니어모드</a></li>
       <li><a href="https://obigoinc.atlassian.net/wiki/x/pAmvB" target="_blank" rel="noopener noreferrer">CCNC Ethernet 환경 Network 설정 가이드</a></li>
+      <li><a href="https://obigoinc.atlassian.net/wiki/x/L4AOgw" target="_blank" rel="noopener noreferrer">motrex android 로그 압축해제</a></li>
       <li><a href="https://github.com/OBIGOGIT/android-obigo-brs-133#script-for-performance-measurement-perfanalyzer3" target="_blank" rel="noopener noreferrer">Android PickNow pss측정하는 법</a></li>
       <li><a href="ai_doc/index.html" target="_blank" rel="noopener noreferrer">ai_doc (AI 문서 목록)</a></li>
     </ul>
@@ -2188,6 +2189,41 @@ disable-filtering-urls : off</pre>
           </div>
         </div>
 
+        <div class="memo-row">
+          <span class="memo-label">[ccnc] release 모드에서 audio+/video+ 띄우기 (아래 경로에 webappmanager.config 생성)</span>
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <pre id="lm-ccnc-release-pick-config-path" style="flex:1;margin:0;">vi /ccos/apps/manager/webappmanager-pick/configuration/webappmanager.config</pre>
+            <button class="copy-btn" onclick='copyText(document.getElementById("lm-ccnc-release-pick-config-path").innerText, this)'>Copy</button>
+          </div>
+          <span class="memo-label">아래 내용 붙여넣기</span>
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <pre id="lm-ccnc-release-pick-config" style="flex:1;margin:0;"># Browser
+# finishload-on-fcp : on/off [default:on]
+finishload-on-fcp : on
+
+# disable-web-security : on/off [default:off]
+disable-web-security : off
+
+# BRS sandbox enable : on/off [default : on]
+enable-sandbox : on
+
+# disable-check-network-state : on/off [default:off]
+disable-check-network-state : on
+
+# disable-check-ccs-available : on/off [default:off]
+disable-check-ccs-available : on
+
+# disable-check-driving-restriction-state : on/off [default:off]
+disable-check-driving-restriction-state : off
+
+# disable-check-wifi-state : on/off [default:off]
+disable-check-wifi-state : off
+
+# disable-filtering-urls : on/off [default:off]
+disable-filtering-urls : on</pre>
+            <button class="copy-btn" onclick='copyText(document.getElementById("lm-ccnc-release-pick-config").innerText, this)'>Copy</button>
+          </div>
+        </div>
       </div>
     </div>
 
