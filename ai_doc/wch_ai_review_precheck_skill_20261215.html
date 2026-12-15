@@ -1,0 +1,351 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>webcommonhmi AI 리뷰 선검토 스킬 공유 2026-12-15</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg:#f7f8fa; --surface:#fff; --fg:#1d2330; --muted:#5b6474; --line:#dde1e8;
+  --accent:#1f5fae; --accent-soft:#e6eef9; --ok:#1d7a46; --ok-soft:#e3f3ea;
+  --warn:#9a5b00; --warn-soft:#fbf0dc; --off:#8a3b3b; --off-soft:#f6e6e6; --code-bg:#eef1f5;
+  --font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#12151b; --surface:#1a1f27; --fg:#e4e8ef; --muted:#9aa3b2; --line:#2c333e;
+    --accent:#7fb0f0; --accent-soft:#1d2a3d; --ok:#6cc896; --ok-soft:#17291f;
+    --warn:#e2b05c; --warn-soft:#2e2516; --off:#e39a9a; --off-soft:#2f1c1c; --code-bg:#222833; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#12151b; --surface:#1a1f27; --fg:#e4e8ef; --muted:#9aa3b2; --line:#2c333e;
+  --accent:#7fb0f0; --accent-soft:#1d2a3d; --ok:#6cc896; --ok-soft:#17291f;
+  --warn:#e2b05c; --warn-soft:#2e2516; --off:#e39a9a; --off-soft:#2f1c1c; --code-bg:#222833; color-scheme:dark;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font-family:var(--font-body); font-size:15px; line-height:1.7; }
+.wrap { max-width:920px; margin:0 auto; padding:40px 16px 72px; display:grid; gap:36px; }
+header { display:grid; gap:8px; }
+.eyebrow { font-family:var(--font-mono); font-size:12px; letter-spacing:.06em; color:var(--muted); }
+h1 { font-size:1.6rem; line-height:1.3; margin:0; }
+h2 { font-size:1.15rem; margin:0 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+h3 { font-size:1rem; margin:20px 0 8px; }
+p, ul, ol { margin:0 0 10px; }
+.lead { color:var(--muted); margin:0; }
+.verdict { background:var(--ok-soft); border-left:4px solid var(--ok); padding:12px 16px; border-radius:6px; }
+.note { background:var(--warn-soft); border-left:4px solid var(--warn); padding:12px 16px; border-radius:6px; }
+.box { overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--surface); }
+table { border-collapse:collapse; width:100%; font-size:14px; }
+th, td { text-align:left; vertical-align:top; padding:8px 12px; border-top:1px solid var(--line); }
+thead th { border-top:none; background:var(--accent-soft); font-weight:600; white-space:nowrap; }
+code { font-family:var(--font-mono); font-size:.88em; background:var(--code-bg); padding:1px 5px; border-radius:4px; word-break:break-all; }
+pre { font-family:var(--font-mono); font-size:13px; background:var(--code-bg); padding:12px 14px; border-radius:6px; overflow-x:auto; margin:0 0 10px; line-height:1.55; }
+.chip { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:10px; white-space:nowrap; }
+.chip.ok { background:var(--ok-soft); color:var(--ok); }
+.chip.warn { background:var(--warn-soft); color:var(--warn); }
+.chip.off { background:var(--off-soft); color:var(--off); }
+a { color:var(--accent); }
+</style>
+<style>
+.dl { display:flex; gap:8px; margin:8px 0; flex-wrap:wrap; }
+button { font:inherit; font-size:13px; padding:4px 12px; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--fg); cursor:pointer; }
+button:hover { background:var(--accent-soft); }
+pre.file { max-height:420px; overflow:auto; }
+ol.steps li { margin-bottom:6px; }
+</style></head><body><div class="wrap">
+<header>
+<div class="eyebrow">CLAUDE CODE SKILL · webcommonhmi · 2026-12-15</div>
+<h1>webcommonhmi AI 리뷰 선검토 스킬 공유 (2026-12-15)</h1>
+<p class="lead">모비스 M.GPT 코드리뷰에서 받은 지적 8건을 15개 유형(A~O)으로 정리하고, webcommonhmi 를 고칠 때 Claude Code 가 그 유형과 92 brs 영향을 먼저 점검하도록 만든 스킬입니다.</p>
+</header>
+
+<section>
+<div class="verdict"><b>요약</b> — webcommonhmi 를 고치기 전에 ① 지난 AI 리뷰 지적(A~O)에 걸리는지, ② 92 brs(pick OFF) 동작이 바뀌는지를 Claude 가 먼저 보고하고, 고친 뒤 같은 기준으로 셀프 리뷰합니다. 새 리뷰 이미지를 주면 텍스트로 옮겨 기록과 체크리스트에 더합니다.</div>
+</section>
+
+<section>
+<h2>1. 동작 흐름</h2>
+<ol class="steps">
+<li><b>수정 전 · AI 리뷰 기록 재검토</b> — 리뷰 기록 폴더의 <code>HISTORY.md</code> 와 리뷰 <code>*.md</code> 를 모두 읽고, 새 코드와 diff 주변 코드를 체크리스트 A~O 에 대조합니다.</li>
+<li><b>수정 전 · 92 영향 선검토</b> — 92 checkout 과 diff 해서, 143 전용 코드를 어느 분기법(2절 표)으로 막을지 정합니다.</li>
+<li><b>먼저 보고</b> — 걸리는 유형, 분기법, 92 OFF 경로가 바뀌지 않는 근거를 짧게 보고한 뒤 코드를 고칩니다.</li>
+<li><b>수정 후 · 셀프 리뷰</b> — M.GPT 처럼 "diff hunk + 주변 코드"를 다시 읽고 줄바꿈(CRLF·끝 개행)까지 점검해 정해진 형식으로 보고합니다.</li>
+</ol>
+<div class="box"><table><thead><tr><th>호출</th><th>동작</th></tr></thead><tbody>
+<tr><td><code>/webcommonhmi-precheck</code> (또는 wch 수정 중 자동 로드)</td><td>현재 diff 에 위 1~4 전체 적용</td></tr>
+<tr><td><code>/webcommonhmi-precheck ~/Downloads/review.png</code></td><td>새 리뷰 이미지를 <code>&lt;YYMMDD&gt;.md</code> 로 텍스트화, 도입 커밋·143 타당성·92 영향 판정, 새 유형이면 체크리스트에 추가, <code>HISTORY.md</code> 갱신</td></tr>
+<tr><td><code>/webcommonhmi-precheck &lt;파일/커밋/PR&gt;</code></td><td>그 변경만 점검해 보고 (수정은 요청할 때만)</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2>2. 체크리스트 A~O (반복된 지적 유형)</h2>
+<p>M.GPT 는 diff hunk 와 주변 코드를 봅니다. 마지막 열은 지적이 나온 리뷰 기록 파일입니다.</p>
+<div class="box"><table><thead><tr><th>#</th><th>유형</th><th>실제 예</th><th>방어</th><th>출처</th></tr></thead><tbody>
+<tr><td><b>A</b></td><td>stale 상태 — 실패 경로에서 일부만 초기화</td><td>unknown appId 시 titleText 남음</td><td>보이는 상태 전부 함께 초기화</td><td><code>0930, wch_review2</code></td></tr>
+<tr><td><b>B</b></td><td>외부 입력 미검증 (CWE-20/345)</td><td>guideJson·appId 그대로 신뢰</td><td>allowlist·typeof·null 검사 후 early return</td><td><code>wch_review2</code></td></tr>
+<tr><td><b>C</b></td><td>다른 소스 이벤트로 현재 UI 지워짐</td><td>다른 source 이벤트에 clearPlayerMediaData()</td><td>비활성 소스 무시, 소스 변경 시에만 초기화</td><td><code>wch_review</code></td></tr>
+<tr><td><b>D</b></td><td>info/status 순서 경쟁</td><td>status 선도착으로 이전 곡 텍스트 재표시</td><td>텍스트 출처 source 저장·일치 시만 표시</td><td><code>(내부 사례)</code></td></tr>
+<tr><td><b>E</b></td><td>ReferenceError/TypeError</td><td>핸들러에서 subText1 참조</td><td>지역 변수만 사용, undefined 검사</td><td><code>wch_review2</code></td></tr>
+<tr><td><b>F</b></td><td>명령 전송 가드 누락</td><td>source NONE 인데 setCommand</td><td>전송 직전 source/status 검증</td><td><code>wch_review2</code></td></tr>
+<tr><td><b>G</b></td><td>QML 앵커/레이아웃</td><td>anchors.fill 자기 참조</td><td>anchors.fill: parent, 줄별 폭 계산</td><td><code>wch_review, wch_review2</code></td></tr>
+<tr><td><b>H</b></td><td>입력 처리 회귀</td><td>전체 MouseArea 가 스와이프 가로챔</td><td>TapHandler 사용</td><td><code>0930</code></td></tr>
+<tr><td><b>I</b></td><td>중복 코드</td><td>setAppName() 과 호출부에서 같은 초기화</td><td>한 곳에서만</td><td><code>(내부 사례)</code></td></tr>
+<tr><td><b>J</b></td><td>외부 문자열 렌더링</td><td>CP serviceName 표시</td><td>Text.PlainText, trim 후 fallback</td><td><code>(내부 사례)</code></td></tr>
+<tr><td><b>K</b></td><td>C++ 리스너 수명</td><td>리스너가 매니저보다 오래 살아 댕글링</td><td>소멸자에서 해제</td><td><code>261119</code></td></tr>
+<tr><td><b>L</b></td><td>빌드 레시피/systemd 격리 해제 (REJECT)</td><td>PrivateNetwork·BindPaths 주석 처리</td><td>격리 유지, 보안 검토 기록</td><td><code>1027</code></td></tr>
+<tr><td><b>M</b></td><td>과잉 초기화</td><td>title 변경 시 serviceName clear</td><td>채우는 이벤트에서만 지움</td><td><code>261208</code></td></tr>
+<tr><td><b>N</b></td><td>번역 ID → 하드코딩 (지역화 회귀)</td><td>qsTrId → ko/en 삼항</td><td>항상 qsTrId(공식 ID)</td><td><code>261210</code></td></tr>
+<tr><td><b>O</b></td><td>구독 중 포인터 교체 스레드 경쟁</td><td>setListener() 무동기 대입</td><td>std::atomic/mutex, 지역 복사본</td><td><code>261214</code></td></tr>
+</tbody></table></div>
+<div class="note" style="margin-top:12px"><b>방어 코드 주의</b> — 방어 코드가 새 지적을 만들지 않게 합니다(빈 값을 "무시"하면 A 가 다시 생기므로 trim 후 fallback). C 와 D 는 반대 방향 위험이라 트레이드오프를 설명합니다. PR 이 건드리지 않은 파일의 기존 문제는 고치지 않고 "범위 밖"으로 보고합니다.</div>
+</section>
+
+<section>
+<h2>3. 92/143 분리 분기법</h2>
+<p>92 variant 는 <code>SW.FEATURE_WEBAPP_PICK</code> OFF 로 확정되어 있어, OFF 경로(오류 경로 포함) 동작이 92 와 같은지만 봅니다. 새 분기 방식은 만들지 않습니다.</p>
+<div class="box"><table><thead><tr><th>위치</th><th>방법</th><th>92</th><th>143</th></tr></thead><tbody>
+<tr><td>C++ 컴파일 분기</td><td><code>#if defined(WEBCOMMONHMI_PICK)</code></td><td>디파인 없음 → 제외</td><td>켜짐</td></tr>
+<tr><td>QML / C++ 런타임 분기</td><td><code>webAppPickFeatureEnabled</code> / <code>isWebAppPickFeatureEnabled()</code></td><td>OFF</td><td>ON</td></tr>
+<tr><td>NowPlayingManager Audio+ 소스</td><td><code>IsWebAppPickAudioStreaming(source)</code></td><td>컴파일 시 false</td><td>실제 판정</td></tr>
+</tbody></table></div>
+<p style="margin-top:10px">QML 에는 <code>WEBCOMMONHMI_PICK</code> 디파인이 없으므로 QML 분기는 항상 <code>webAppPickFeatureEnabled</code> 를 씁니다. pick 전용 새 시각 요소는 <code>Loader { active: webAppPickFeatureEnabled }</code>, 기존 요소를 숨길 때는 기존 조건을 유지하고 <code>&amp;&amp; !webAppPickFeatureEnabled</code> 를 덧붙입니다.</p>
+</section>
+
+<section>
+<h2>4. 지금까지 받은 리뷰 (8건)</h2>
+<div class="box"><table><thead><tr><th>리뷰일</th><th>모델</th><th>대상</th><th>유형</th></tr></thead><tbody>
+<tr><td>2026-09-23</td><td>GPT-5.4 mini</td><td>NPP 신규 화면</td><td>C, G</td></tr>
+<tr><td>2026-09-23</td><td>GPT-5.4 mini</td><td>홈 위젯 play/pause 버튼</td><td>A, B, E, F, G</td></tr>
+<tr><td>2026-09-30</td><td>GPT-5.4 mini</td><td>홈 위젯 전체 클릭 실행</td><td>H, A</td></tr>
+<tr><td>2026-10-27</td><td>Claude Haiku 4.5</td><td>webappmanager-pick .bb/.service 패키징 (REJECT)</td><td>L</td></tr>
+<tr><td>2026-11-19</td><td>GPT-6 Luna</td><td>DrivingRestrictionManager 세션 리스너</td><td>K</td></tr>
+<tr><td>2026-12-08</td><td>GPT-6 Luna</td><td>HKMCCCNCMO-5663 NPP CP service name</td><td>M</td></tr>
+<tr><td>2026-12-10</td><td>GPT-6 Luna</td><td>HKMCCCNCMO-6095/6081 팝업 문구·상태표시줄</td><td>N</td></tr>
+<tr><td>2026-12-14</td><td>GPT-6 Luna</td><td>HKMCCCNCMO-6071 pal PopupMonitor</td><td>O</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2>5. 설치 방법 (Claude Code)</h2>
+<ol class="steps">
+<li>아래 <b>SKILL.md</b> 를 <code>~/.claude/skills/webcommonhmi-precheck/SKILL.md</code> 로 저장합니다.</li>
+<li>SKILL.md 맨 위 "경로 설정" 표의 <code>WCH_REPO</code>(143 checkout), <code>WCH92_DIR</code>(92 checkout), <code>REVIEW_DIR</code>(리뷰 기록 폴더)를 자기 환경 경로로 고칩니다.</li>
+<li><code>REVIEW_DIR</code> 에 리뷰 기록을 둡니다. 기존 기록 8건(<code>HISTORY.md</code> + <code>*.md</code>)이 필요하면 요청해 주세요. 새 리뷰는 png 경로를 넘기면 스킬이 텍스트로 옮깁니다.</li>
+<li>(선택) 훅을 쓰면 스킬을 로드하지 않은 세션에서 <code>*/webcommonhmi/*</code> 수정이 막히고, 로드한 뒤에는 코드 룰 리마인더가 붙습니다. <code>wch_precheck_guard.py</code> 를 <code>~/.claude/hooks/</code> 에 두고 <code>~/.claude/settings.json</code> 에 아래를 추가합니다.</li>
+</ol>
+<pre>&quot;hooks&quot;: {
+  &quot;PreToolUse&quot;: [
+    { &quot;matcher&quot;: &quot;Edit|Write|MultiEdit|NotebookEdit|Bash&quot;,
+      &quot;hooks&quot;: [ { &quot;type&quot;: &quot;command&quot;,
+                   &quot;command&quot;: &quot;python3 ~/.claude/hooks/wch_precheck_guard.py&quot;,
+                   &quot;timeout&quot;: 10 } ] }
+  ]
+}</pre>
+</section>
+
+<section>
+<h2>6. 파일</h2>
+<h3>SKILL.md</h3>
+<div class="dl"><button data-t="f-skill" data-n="SKILL.md" class="dlb">다운로드</button><button data-t="f-skill" class="cpb">복사</button></div>
+<pre class="file" id="f-skill">---
+name: webcommonhmi-precheck
+description: webcommonhmi(obigo-ccos-qml-application) 코드를 수정하거나 리뷰할 때 반드시 거치는 선검토 절차. AI 코드리뷰(M.GPT) 지적 누적 기록(wch_ai_review_history/*.md)을 먼저 읽어 같은 지적이 다시 나오지 않도록 방어 코드를 넣고, 92 brs checkout 과 대조해 92 동작에 영향이 없도록(pick 기능 OFF 경로, Audio+ 소스 trait 가드) 검토한다. 새 AI 리뷰 이미지(png)를 받으면 텍스트로 옮겨 저장하고 143 타당성·92 영향을 판정한다. webcommonhmi QML/C++ 수정, hwebappwidget 위젯 수정, webcommonhmi PR/diff 리뷰, &quot;/webcommonhmi-precheck&quot;, &quot;ai 리뷰 지적사항 안 나오게&quot;, &quot;ai review 이미지 정리&quot;, &quot;92 영향 확인&quot; 요청 시 사용.
+---
+
+# webcommonhmi-precheck — webcommonhmi 수정 선검토 (AI 리뷰 + 92 brs 영향)
+
+## 경로 설정 (설치 후 각자 환경에 맞게 수정)
+| 이름 | 의미 | 예 |
+|---|---|---|
+| `WCH_REPO` | 143 작업 저장소 (PR base `origin/mobis_ccnc`) | `~/work/ccnc_143/webcommonhmi` |
+| `WCH92_DIR` | 92 brs 기준 checkout (같은 저장소의 예전 커밋) | `~/server/92cve/webcommonhmi` |
+| `REVIEW_DIR` | AI 리뷰 텍스트 기록 폴더 (`HISTORY.md` + `&lt;YYMMDD&gt;.md`) | `~/memo/wch_ai_review_history` |
+
+## 필수 순서 — 모든 wch 수정에 예외 없이 적용
+목표: **모비스 측 AI 리뷰(M.GPT)에 지적당하지 않는 코드**, **143 반영이 92 brs 에 영향 없는 코드**.
+1. **수정 전 — AI 리뷰 기록 재검토:** `REVIEW_DIR/HISTORY.md` 와 모든 리뷰 `*.md` 를 읽고, 고칠 코드(새 코드 + diff hunk 주변 기존 코드)를 1-2 체크리스트(A~O) 각 행에 대조한다. 걸리는 유형은 방어 코드를 설계에 미리 넣는다.
+2. **수정 전 — 92 영향 선검토:** 2절 기준으로 92 checkout 과 대조하고, 143 전용 코드는 2-3 분기법 중 무엇으로 막을지 정한다.
+3. 1·2 결과를 **코드를 고치기 전에 사용자에게 짧게 보고**(해당 유형, 분기법, 92 OFF 경로 동작 변화 없음 근거)한 뒤 수정한다.
+4. **수정 후 — 같은 기준으로 셀프 리뷰:** M.GPT 가 보는 방식대로 &quot;diff hunk + 주변 코드&quot;를 리뷰어 입장에서 다시 읽고 1-2 표·2절·3절 줄바꿈을 점검한 뒤 4절 형식으로 보고한다. 지적될 만한 점이 남으면 고치거나 &quot;다시 지적될 수 있음&quot;으로 명시한다.
+
+## 0. 호출 방식
+| 호출 | 동작 |
+|---|---|
+| 인자 없음 / 수정 작업 중 자동 로드 | 현재 diff(또는 수정할 파일)에 1~4절 전체 적용 |
+| `&lt;png 경로&gt;` (새 AI 리뷰 이미지) | 0-1 절차로 텍스트화·저장 → 143 타당성·92 영향 판정 → 필요 시 1-2 에 새 유형 추가 |
+| `&lt;파일/커밋/PR&gt;` | 그 변경을 대상으로 1~2절 점검만 하고 보고(코드 수정은 요청 시) |
+
+### 0-1. 새 AI 리뷰 이미지 등록
+1. 이미지를 읽어 `REVIEW_DIR/&lt;YYMMDD&gt;.md` 로 저장(같은 날짜가 있으면 `_2`). 형식: 제목(`# &lt;이름&gt;.png — M.GPT(&lt;모델&gt;) Code Review (날짜)`), 원본 경로·대상 커밋, Summary, 지적별 `## &lt;구분&gt; — &lt;파일&gt; — &lt;함수&gt; (Severity)`, 설명, As-Is/To-Be 코드블록, Runtime/Security 결과. 세로로 긴 이미지는 1000px 높이씩 잘라 읽는다.
+2. 지적 코드의 도입 커밋을 `git log`/`git blame` 으로 찾아 적는다.
+3. 맨 아래 `## 분석 메모 (날짜)` 에 143 에서 실제 발생 가능한지, To-Be 적용 시 부작용, 92 영향(2절 기준)과 근거를 적는다.
+4. 기존 1-2 유형에 안 맞는 새 패턴이면 1-2 표에 다음 문자로 행을 추가한다(출처 파일명 표기).
+5. `HISTORY.md` 표에 한 줄(리뷰일·파일·모델·대상 이슈/커밋·지적(Severity)·유형·판정)을 추가한다.
+6. 기록 폴더 커밋·push 는 각자(또는 팀 공유 저장소) 규칙대로 한다.
+
+## 1. AI 리뷰 지적사항 선검토
+
+### 1-1. 매번 새로 읽기
+- `REVIEW_DIR` 의 **모든 `*.md`를 읽는다.** 이미지(png)는 `.md` 가 없는 새 리뷰만 연다.
+- 지적마다 File·Severity·As-Is/To-Be 를 뽑아 &quot;이번 수정 대상에 해당&quot; / &quot;다른 파일이지만 같은 유형이 나올 수 있음&quot; 으로 나눈다.
+
+### 1-2. 반복된 지적 유형 (체크리스트)
+리뷰어(M.GPT)는 **diff hunk와 그 주변 코드**를 본다. 새 코드를 아래 표에 하나씩 대조한다.
+
+| # | 유형 | 실제 예 | 방어 방법 |
+|---|---|---|---|
+| A | **stale 상태**: 실패·알 수 없는 경로에서 일부 상태만 초기화 | unknown appId일 때 `activeAppInfo`만 비우고 `titleText`는 남김 / invalid status일 때 play/pause 버튼 유지 | early return 경로마다 화면에 보이는 상태(제목/텍스트/로고/아이콘/버튼/source)를 **모두** 함께 초기화 |
+| B | **외부 입력 미검증** (CWE-20/345) | guideJson·appId·source를 그대로 믿고 명령 전송 | allowlist(`app_info`) 확인, `typeof`·null 검사, NONE/unknown이면 early return |
+| C | **다른 소스의 이벤트로 현재 UI가 지워짐** | 다른 source 이벤트 하나에 `clearPlayerMediaData()` | 비활성 소스 이벤트는 무시, 소스가 실제로 바뀐 시점에만 초기화 |
+| D | **이벤트 순서 경쟁**: info와 status가 따로 도착 | status가 먼저 와서 이전 곡/앱 텍스트가 다시 표시 | 텍스트의 출처 source를 저장해 현재 status source와 같을 때만 표시 |
+| E | **ReferenceError/TypeError** | `onImageUrlChanged`에서 `subText1` 참조 / `app_info[appId].icon` 에서 appId unknown | 핸들러 안에서 직접 파싱한 지역 변수만 사용, lookup 결과 `undefined` 검사 |
+| F | **명령 전송 가드 누락** | `currentPlaySource === NONE`인데 `setCommand` | 전송 직전에 source/status 검증 |
+| G | **QML 앵커/레이아웃 오류** | `anchors.fill: idSelf`(자기 참조) / 버튼 폭을 artist 줄까지 같이 뺌 | `anchors.fill: parent`, 줄마다 폭 따로 계산 |
+| H | **입력 처리 회귀** | 위젯 전체 `MouseArea`가 부모 스와이프를 가로챔 | `TapHandler` 등 드래그를 뺏지 않는 handler |
+| I | **중복 코드** | `setAppName()`에서 하는 `titleText = &quot;&quot;`를 호출부에서 또 함 | 한 곳에서만 처리 |
+| J | **외부 문자열 렌더링** (보안) | CP가 준 serviceName/mainText | `textFormat: Text.PlainText` 확인, 공백만 있는 값은 `trim()` 후 fallback |
+| K | **C++ 리스너 수명** | `addSessionListener(m_listener)` 리스너가 매니저보다 오래 살아 댕글링 | 소멸자에서 등록 해제, 또는 콜백이 매니저 수명 확인 |
+| L | **빌드 레시피/systemd 서비스 변경** (REJECT) | `PrivateNetwork`, `JoinsNamespaceOf`, `BindPaths` 주석 처리 | 격리 설정 유지, 바꿀 땐 이유·보안 영향·AppArmor/SEPolicy 검토를 남김 |
+| M | **과잉 초기화**: 다른 이벤트에서만 복원되는 필드를 지움 | title 변경 시 `m_playerMediaServiceName.clear()` — status에서만 다시 채워짐 | 필드마다 &quot;어느 이벤트가 채우는가&quot;를 확인하고 그 이벤트(또는 소스 변경·전체 초기화)에서만 지움 |
+| N | **번역 ID를 하드코딩 문구로 대체** (지역화 회귀) | `qsTrId(...)` → `systemLanguage === &quot;ko_KR&quot; ? &quot;한글&quot; : &quot;English&quot;` | 항상 `qsTrId(&lt;공식 String ID&gt;)`. ID가 없으면 스트링 담당에 발급 요청 |
+| O | **구독 중 교체되는 포인터/상태의 스레드 경쟁** | `setListener()`가 `m_listener`를 그냥 대입, 콜백 스레드는 동기화 없이 읽음 | `std::atomic`(또는 mutex), 콜백은 `load()`한 지역 복사본만 사용, 1회 구독은 `exchange(true)` |
+
+### 1-3. 방어 코드를 넣을 때 주의
+- **방어 코드가 새 지적을 만들지 않게 한다.** 빈 `serviceName`을 &quot;무시&quot;하면 CP가 이름을 지우려 해도 남아 A(stale)가 생긴다 → 무시보다 정규화(trim) 후 fallback.
+- C와 D는 반대 방향 위험(다른 소스 무시 ↔ 앱 전환 직후 stale). 트레이드오프를 설명한다.
+- 이번 PR이 건드리지 않은 파일의 기존 지적은 임의로 고치지 않고 &quot;범위 밖, 다시 지적될 수 있음&quot;으로 보고한다.
+
+## 2. 92 brs 영향 검토
+
+### 2-1. 대조 방법
+```bash
+cd $WCH92_DIR &amp;&amp; git log --oneline -1                  # 92 기준 커밋
+cd $WCH_REPO
+git merge-base --is-ancestor &lt;92커밋&gt; HEAD &amp;&amp; echo ancestor
+diff &lt;(sed &#x27;s/\r$//&#x27; $WCH92_DIR/&lt;파일&gt;) &lt;(sed &#x27;s/\r$//&#x27; &lt;파일&gt;)
+git log --oneline &lt;92커밋&gt;..HEAD -- &lt;디렉터리&gt;
+```
+- 92 이후 커밋 중 **이번 PR이 만든 차이**와 **이미 머지된 다른 PR이 만든 차이**를 구분해 보고한다.
+
+### 2-2. 핵심 기준: pick 기능 OFF 경로 동작이 같을 것
+- pick 기능(Video+/Audio+, play/pause 버튼, 위젯 클릭 실행 등)은 variant `SW.FEATURE_WEBAPP_PICK`으로 켜고 끈다. C++ `NowPlayingManager::isWebAppPickFeatureEnabled()`, QML `webAppPickFeatureEnabled`.
+- **92 variant 는 `SW.FEATURE_WEBAPP_PICK` OFF 확정.** 92 영향은 OFF 경로만 검토한다.
+- 신규 동작·상태 변경은 `if (webAppPickFeatureEnabled)` 안에만 넣는다.
+- pick 전용 새 시각 요소는 `Loader { active: webAppPickFeatureEnabled }`. 기존 요소 숨김은 `visible: &lt;기존조건&gt; &amp;&amp; !webAppPickFeatureEnabled`. `visible`을 직접 대입하는 함수가 있으면 `opacity` 바인딩으로 숨긴다. 공용 함수(`setAppName`, `setIcon`, `setOttLogoImage`, `setContentName` 등)를 바꾸면 OFF 경로 동작을 꼭 확인한다.
+- **오류 경로까지 같아야 한다.** 92에서 예외(TypeError → `catch` → reset)로 끝나던 경로에 가드를 넣으면 화면 결과가 달라질 수 있다. 분기별로 92 결과와 비교하는 표를 만든다.
+- C++ `NowPlayingManager` 의 Audio+ 전용 코드는 `IsWebAppPickAudioStreaming(source)` early return 뒤에 둔다(92 SDK enum에 `WEBAPP_PICKAUDIO_STREAMING` 이 없어 컴파일 시 `false`).
+
+### 2-3. 92/143 분리 분기법 (새 분기 방식을 만들지 않는다)
+| 위치 | 방법 | 92 | 143 |
+|---|---|---|---|
+| C++ 컴파일 분기 | `#if defined(WEBCOMMONHMI_PICK)` … `#endif` | 디파인 없음 → 제외 | 켜짐 |
+| QML / C++ 런타임 분기 | `webAppPickFeatureEnabled` / `isWebAppPickFeatureEnabled()` | OFF | ON |
+| NowPlayingManager Audio+ 소스 | `IsWebAppPickAudioStreaming(source)` / `HasWebAppPickAudioStreaming&lt;T&gt;` (`common/mediagate/MediaGateSourceStreamingTraits.h`) | 컴파일 시 `false` | 실제 판정 |
+
+- `WEBCOMMONHMI_PICK`: 143 빌드 스크립트 `hyundai-mobis-ccnc-target_brs143.sh` 의 `export WEBCOMMONHMI_PICK=${YES}` → `webcommonhmi.pro` 의 `DEFINES += WEBCOMMONHMI_PICK`. 92 에는 export 없음.
+- **QML/JS 에는 `WEBCOMMONHMI_PICK` 디파인이 없다.** QML 분기는 반드시 `webAppPickFeatureEnabled`.
+- 헤더에서 `#if defined(WEBCOMMONHMI_PICK)` 로 멤버·시그널을 추가하면 .cc 정의·connect·moc 대상도 같은 조건으로 감싼다.
+
+## 3. 수정 시 공통 주의 (줄바꿈)
+- `hwebappwidget/qml/*.qml` 등 CRLF 파일이 있다. 수정 전 `git ls-files --eol -- &lt;파일&gt;` 과 `tail -c1 &lt;파일&gt; | xxd -p` 로 줄바꿈·끝 개행 확인, Python 은 `open(p, newline=&#x27;&#x27;)`.
+- 수정 후: `git diff -U0 -- &lt;파일&gt; | grep &#x27;^+&#x27; | grep -v &#x27;^+++&#x27;` 가 CRLF 파일이면 전부 `\r$`, `\ No newline at end of file` 신규 없음, `git diff --stat` 이 파일 전체 변경 아님.
+- `{}`/`()` 개수와 충돌 마커 확인.
+
+## 4. 보고 형식
+1. 리뷰 지적 유형별 점검 결과 표 (유형 → 해결/해당 없음/범위 밖)
+2. 이번에 넣은 방어 코드
+3. 92 영향 표 (전제: 92 = pick OFF, 어느 분기법으로 막았는가 열 포함)
+4. 일부러 바꾸지 않은 부분과 이유, 리뷰에서 다시 나올 수 있는 질문
+5. 빌드 안내와 추천 커밋 메시지
+</pre>
+<h3>wch_precheck_guard.py (선택, PreToolUse 훅)</h3>
+<div class="dl"><button data-t="f-hook" data-n="wch_precheck_guard.py" class="dlb">다운로드</button><button data-t="f-hook" class="cpb">복사</button></div>
+<pre class="file" id="f-hook">#!/usr/bin/env python3
+&quot;&quot;&quot;PreToolUse guard: webcommonhmi 코드 수정은 webcommonhmi-precheck 스킬 룰 기반으로만.
+
+- Edit/Write/MultiEdit/NotebookEdit 대상 경로가 */webcommonhmi/* 이거나,
+  Bash 명령이 webcommonhmi 파일을 고치는 형태(sed -i, python 쓰기, 리다이렉트, patch/apply)면 검사.
+- 이 세션 transcript 에 webcommonhmi-precheck 스킬 로드 기록이 없으면 deny.
+- 로드돼 있으면 허용하고 스킬 코드 룰 리마인더를 additionalContext 로 넣는다.
+&quot;&quot;&quot;
+import json
+import re
+import sys
+
+SKILL_RE = re.compile(r&#x27;&quot;skill&quot;\s*:\s*&quot;webcommonhmi-precheck&quot;|&lt;command-name&gt;/?webcommonhmi-precheck&#x27;)
+PATH_RE = re.compile(r&#x27;/webcommonhmi/&#x27;)
+BASH_EDIT_RE = re.compile(r&#x27;sed\s+-i|perl\s+-[a-z]*i|open\([^)]*[\&#x27;&quot;][wa]|newline=|&gt;\s*\S*webcommonhmi/|tee\s|git\s+apply|patch\s+-p&#x27;)
+
+REMINDER = (
+    &quot;[webcommonhmi-precheck 코드 룰] 필수 순서: 수정 전 AI 리뷰 기록(HISTORY.md·*.md) 재검토 + 92 영향 선검토 결과를 먼저 보고했는가? 안 했으면 이 수정을 멈추고 먼저 수행. &quot;
+    &quot;이 수정은 ~/.claude/skills/webcommonhmi-precheck/SKILL.md 기준으로 작성: &quot;
+    &quot;wch_ai_review_history/*.md 지적 유형(1-2 체크리스트 A~O: stale 상태 일괄 초기화, 외부입력 검증, 다른 소스 이벤트 무시, &quot;
+    &quot;info/status 순서 경쟁, undefined 검사, 명령 전송 가드, 과잉 초기화 금지 등) 회피 / &quot;
+    &quot;92 영향 없음(pick OFF 경로·IsWebAppPickAudioStreaming 가드 뒤에만 신규 동작) / &quot;
+    &quot;92/143 분기(2-3): C++ 컴파일 분기 #if defined(WEBCOMMONHMI_PICK), QML·런타임 분기 webAppPickFeatureEnabled(QML 에는 디파인 없음) / &quot;
+    &quot;줄바꿈(CRLF·끝 개행) 보존 / 수정 후 같은 기준 셀프체크·보고 형식 준수.&quot;
+)
+
+
+def main():
+    try:
+        data = json.load(sys.stdin)
+    except Exception:
+        return 0
+    tool = data.get(&quot;tool_name&quot;, &quot;&quot;)
+    ti = data.get(&quot;tool_input&quot;) or {}
+    target = False
+    if tool in (&quot;Edit&quot;, &quot;Write&quot;, &quot;MultiEdit&quot;, &quot;NotebookEdit&quot;):
+        p = ti.get(&quot;file_path&quot;) or ti.get(&quot;notebook_path&quot;) or &quot;&quot;
+        target = bool(PATH_RE.search(p))
+    elif tool == &quot;Bash&quot;:
+        cmd = ti.get(&quot;command&quot;, &quot;&quot;)
+        target = &quot;webcommonhmi/&quot; in cmd and bool(BASH_EDIT_RE.search(cmd))
+    if not target:
+        return 0
+
+    loaded = False
+    tp = data.get(&quot;transcript_path&quot;)
+    if tp:
+        try:
+            with open(tp, encoding=&quot;utf-8&quot;, errors=&quot;ignore&quot;) as f:
+                for line in f:
+                    if SKILL_RE.search(line):
+                        loaded = True
+                        break
+        except OSError:
+            pass
+
+    if loaded:
+        out = {&quot;hookSpecificOutput&quot;: {&quot;hookEventName&quot;: &quot;PreToolUse&quot;,
+                                      &quot;additionalContext&quot;: REMINDER}}
+    else:
+        out = {&quot;hookSpecificOutput&quot;: {
+            &quot;hookEventName&quot;: &quot;PreToolUse&quot;,
+            &quot;permissionDecision&quot;: &quot;deny&quot;,
+            &quot;permissionDecisionReason&quot;: (
+                &quot;webcommonhmi 코드 수정 전에 Skill 도구로 webcommonhmi-precheck 를 먼저 로드하고 &quot;
+                &quot;그 절차(wch_ai_review_history/*.md 지적 유형 선검토 + 92 영향 검토)를 따른 뒤 다시 수정하세요.&quot;),
+        }}
+    print(json.dumps(out, ensure_ascii=False))
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
+</pre>
+</section>
+</div>
+<script>
+document.querySelectorAll('.dlb').forEach(b => b.onclick = () => {
+  const t = document.getElementById(b.dataset.t).textContent;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([t], {type:'text/plain;charset=utf-8'}));
+  a.download = b.dataset.n; a.click(); URL.revokeObjectURL(a.href);
+});
+document.querySelectorAll('.cpb').forEach(b => b.onclick = () => {
+  navigator.clipboard.writeText(document.getElementById(b.dataset.t).textContent)
+    .then(() => { b.textContent = '복사됨'; setTimeout(() => b.textContent = '복사', 1500); });
+});
+</script>
+</body></html>

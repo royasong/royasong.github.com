@@ -60,3 +60,21 @@
   - HKMCCCNCMO-6152    1h  [AVNSTDG6-433346] [MTCI][SQA-AE][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+] Album art is flickered after ACC OFF/ON  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6152?focusedWorklogId=121489
   - GWUR-192           1h  X86 환경 및 브라우저 구성  https://obigoinc.atlassian.net/browse/GWUR-192?focusedWorklogId=121490
   - GWUR-193           1h  기능 정리 (define, feature 등)  https://obigoinc.atlassian.net/browse/GWUR-193?focusedWorklogId=121491
+
+2026-12-15 (화)  총 8h
+  - MF1-24             4h  chrome://inspector 진입점 막기  https://obigoinc.atlassian.net/browse/MF1-24?focusedWorklogId=121519
+  - HKMCCCNCMO-5649    1h  [AVNSTDG6-422361] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+]"Preparing..." is not displayed on NPB during preparing screen  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5649?focusedWorklogId=121520
+  - HKMCCCNCMO-6152    1h  [AVNSTDG6-433346] [MTCI][SQA-AE][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+] Album art is flickered after ACC OFF/ON  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6152?focusedWorklogId=121521
+  - HKMCCCNCMO-5782    1h  [AVNSTDG6-423991] [MTCI][SQA-AE][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+] Abnormality observed in PlayTime in HUD while Video+/Audio+ CP is being played  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5782?focusedWorklogId=121522
+  - HKMCCCNCMO-6087    1h  [AVNSTDG6-432293] [MTCI][SQA-AE][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+] Abnormal behavior is observed in SS when Audio+ pre-listening is playing  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6087?focusedWorklogId=121523
+
+2026-12-16 (수)  총 8h
+  - GMCP-2594          4h  [DQA][MOTREX][CCNC-6059] Youtube에서 임의의 영상 전체 화면으로 재생 중 하단 영역 Drag 동작 시, 관련 영상 리스트 버벅 거리면서 표출 됨  https://obigoinc.atlassian.net/browse/GMCP-2594?focusedWorklogId=121560
+  - HKMCCCNCMO-5782    4h  [AVNSTDG6-423991] [MTCI][SQA-AE][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+] Abnormality observed in PlayTime in HUD while Video+/Audio+ CP is being played  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-5782?focusedWorklogId=121561
+
+2026-12-17 (목)  총 8h
+  - HKMCCCNCMO-6176    4h  [AVNSTDG6-434268] [MTCI][SQA-AE][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+]Blank is displayed on NPP after Video+ is selected  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6176?focusedWorklogId=121601
+  - HKMCCCNCMO-6205    4h  [AVNSTDG6-434253] [MTCI][SQA-AE][IVI_V&V1][ccNC][Video+,Audio+]Soundcloud ,Youtube, Spotify ,Sony LIV album art image is not displayed in HUD  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6205?focusedWorklogId=121602
+
+2026-12-18 (금)  총 8h
+  - HKMCCCNCMO-6201    8h  [AVNSTDG6-434431] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+_HMI] Conflict observed with "Preparing...." text display in Split Screen  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6201?focusedWorklogId=121637
