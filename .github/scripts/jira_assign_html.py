@@ -56,6 +56,12 @@ def comment_cell(c):
             % (e(c['author']), e(c['date']), e(first), e(c['body'])))
 
 
+def row_class(it):
+    """행 class: 완료=done(이탤릭·회색), 제목에 [Pre-G4] = urgent(빨간 글씨, 사용자 요청 2026-12-21). index.htm 의 asgRowCls 와 같은 규칙."""
+    cls = (['done'] if it.get('done') else []) + (['urgent'] if '[pre-g4]' in (it.get('summary') or '').lower() else [])
+    return ' class="%s"' % ' '.join(cls) if cls else ''
+
+
 def table_html(issues, jira_url):
     e = lambda v: html.escape(str(v), quote=True)
     # 상태·생성일은 한 칸 (좌우 스크롤 방지, 사용자 요청 2026-12-09). 시간은 맨 끝.
@@ -65,7 +71,7 @@ def table_html(issues, jira_url):
     for i, it in enumerate(issues, 1):
         rows.append('<tr%s><td>%d</td><td><a href="%s/browse/%s" target="_blank" rel="noopener">%s</a></td>'
                     '<td>%s</td><td>%s<br><span class="note cr">%s</span></td><td>%s</td><td>%s</td><td>%s</td></tr>'
-                    % (' class="done"' if it.get('done') else '', i, e(jira_url), e(it['key']), e(it['key']),
+                    % (row_class(it), i, e(jira_url), e(it['key']), e(it['key']),
                        pr_cell(it.get('prs') or []), e(it['status']), e(it['created']), e(it['summary']),
                        comment_cell(it.get('comment')), hours_cell(it)))
     return '<table class="asg">\n' + '\n'.join(rows) + '\n</table>'

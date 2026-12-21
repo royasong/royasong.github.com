@@ -725,6 +725,26 @@ GEN6, ccIC / MOBIS CCNC 가 사용하는 시간단위가 달라 발생한 이슈
     <td><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2265" target="_blank" rel="noopener">obigo-af-agb-143#2265</a></td>
     <td class="c">release(official) 빌드에서 키보드·마우스·URL·원격(CDP) 경로의 Inspector(DevTools) 및 view-source 진입 차단</td>
   </tr>
+  <tr>
+    <td>2026-12-21</td>
+    <td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6199" target="_blank" rel="noopener">HKMCCCNCMO-6199</a></td>
+    <td><a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2277" target="_blank" rel="noopener">obigo-af-agb-143#2277</a></td>
+    <td class="c">Audio+ 곡 변경 OSD에 artist/재생시간 표시하도록 title/artist/duration 정보 전달 수정
+- Audio+ 곡 변경 OSD에 title/artist/duration을 JSON 하나로 묶어 전달 (webcommonhmi PLAYING_INFO에서 표시)
+- OSD 표시 시점을 재생 중 첫 위치 이벤트로 변경 (새 곡의 duration이 함께 들어오는 시점)
+- 곡 변경 판단: title 변경, artist 변경(#2274), title이 없는 media는 media id 변경
+  (Amazon이 새 media id를 이전 곡 title과 먼저 보내 이전 곡이 OSD에 보이던 문제 방지)
+- title/artist가 없으면 OSD에서만 &quot;No Title Info&quot;/&quot;No Artist Info&quot; 문구 사용 (NPB/위젯/media gate 영향 없음)</td>
+  </tr>
+  <tr>
+    <td>2026-12-21</td>
+    <td><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6199" target="_blank" rel="noopener">HKMCCCNCMO-6199</a></td>
+    <td><a href="https://github.com/OBIGOGIT/obigo-ccos-qml-application/pull/3354" target="_blank" rel="noopener">obigo-ccos-qml-application#3354</a></td>
+    <td class="c">- PLAYING_INFO OSD에서 brs가 보낸 description JSON(title/artist/duration)을 파싱해 &quot;CP | title-artist | 재생시간&quot; 형식의 OSD 표시 (mobis 사양 적용)
+- duration을 mm:ss(1시간 이상이면 h:mm:ss)로 변환
+- JSON이 아니거나 필드가 없거나 타입이 다르면 빈 값/0으로 처리 (문자열 전체는 title로 표시)
+- 모든 코드를 #if defined(WEBCOMMONHMI_PICK) 안에 넣어 92 빌드는 영향 없음</td>
+  </tr>
 </table>
 <footer style="margin-top:20px;"><img src="../chicawa2_t.png" alt="chicawa" style="width:32px;height:32px;vertical-align:middle;"></footer>
 </body>
