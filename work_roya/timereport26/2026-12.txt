@@ -78,3 +78,20 @@
 
 2026-12-18 (금)  총 8h
   - HKMCCCNCMO-6201    8h  [AVNSTDG6-434431] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+_HMI] Conflict observed with "Preparing...." text display in Split Screen  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6201?focusedWorklogId=121637
+
+2026-12-21 (월)  총 8h
+  - HKMCCCNCMO-6199    8h  [AVNSTDG6-434388] [MTCI][SQA2][IVI V&V_1][ccNC][Audio+_Video+]Playback time is not displayed when song is changed  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6199?focusedWorklogId=121668
+
+2026-12-22 (화)  총 8h
+  - HKMCCCNCMO-6205    4h  [AVNSTDG6-434253] [MTCI][SQA-AE][IVI_V&V1][ccNC][Video+,Audio+]Soundcloud ,Youtube, Spotify ,Sony LIV album art image is not displayed in HUD  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6205?focusedWorklogId=121712
+  - HKMCCCNCMO-6224    4h  [DEV] ccnc audio+ 에서 미디어 재생시 home widget 에서 play duration 원호 깜빡이는 현상 (youtube music only)  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6224?focusedWorklogId=121713
+
+2026-12-23 (수)  총 8h
+  - HKMCCCNCMO-6224    2h  [DEV] ccnc audio+ 에서 미디어 재생시 home widget 에서 play duration 원호 깜빡이는 현상 (youtube music only)  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6224?focusedWorklogId=121761
+  - HKMCCCNCMO-6087    2h  [AVNSTDG6-432293] [MTCI][SQA-AE][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+] Abnormal behavior is observed in SS when Audio+ pre-listening is playing  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6087?focusedWorklogId=121762
+  - HKMCCCNCMO-6152    2h  [AVNSTDG6-433346] [MTCI][SQA-AE][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+] Album art is flickered after ACC OFF/ON  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6152?focusedWorklogId=121763
+  - HKMCCCNCMO-6201    1h  [AVNSTDG6-434431] [MTCI][SQA2][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+_HMI] Conflict observed with "Preparing...." text display in Split Screen  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6201?focusedWorklogId=121764
+  - HKMCCCNCMO-6205    1h  [AVNSTDG6-434253] [MTCI][SQA-AE][IVI_V&V1][ccNC][Video+,Audio+]Soundcloud ,Youtube, Spotify ,Sony LIV album art image is not displayed in HUD  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6205?focusedWorklogId=121765
+
+2026-12-24 (목)  총 8h
+  - HKMCCCNCMO-6224    8h  [DEV] ccnc audio+ 에서 미디어 재생시 home widget 에서 play duration 원호 깜빡이는 현상 (youtube music only)  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6224?focusedWorklogId=121830
