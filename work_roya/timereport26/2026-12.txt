@@ -95,3 +95,10 @@
 
 2026-12-24 (목)  총 8h
   - HKMCCCNCMO-6224    8h  [DEV] ccnc audio+ 에서 미디어 재생시 home widget 에서 play duration 원호 깜빡이는 현상 (youtube music only)  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6224?focusedWorklogId=121830
+
+2026-12-28 (월)  총 8h
+  - HKMCCCNCMO-6087    6h  [AVNSTDG6-432293] [MTCI][SQA-AE][IVI_V&V1][ccNC][CCS][VIDEO+_AUDIO+] Abnormal behavior is observed in SS when Audio+ pre-listening is playing  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6087?focusedWorklogId=121840
+  - HKMCCCNCMO-6224    2h  [DEV] ccnc audio+ 에서 미디어 재생시 home widget 에서 play duration 원호 깜빡이는 현상 (youtube music only)  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6224?focusedWorklogId=121841
+
+2026-12-29 (화)  총 8h
+  - HKMCCCNCMO-6224    8h  [DEV] ccnc audio+ 에서 미디어 재생시 home widget 에서 play duration 원호 깜빡이는 현상 (youtube music only)  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6224?focusedWorklogId=121880
