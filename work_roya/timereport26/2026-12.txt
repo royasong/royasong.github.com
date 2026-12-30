@@ -102,3 +102,7 @@
 
 2026-12-29 (화)  총 8h
   - HKMCCCNCMO-6224    8h  [DEV] ccnc audio+ 에서 미디어 재생시 home widget 에서 play duration 원호 깜빡이는 현상 (youtube music only)  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6224?focusedWorklogId=121880
+
+2026-12-30 (수)  총 8h
+  - HKMCCCNCMO-6224    6h  [DEV] ccnc audio+ 에서 미디어 재생시 home widget 에서 play duration 원호 깜빡이는 현상 (youtube music only)  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6224?focusedWorklogId=121950
+  - HKMCCCNCMO-6240    2h  [DEV] Audio+ 곡 시작 직후 간헐적으로 재생이 멈추는 현상 (Amazon Music, Spotify)  https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6240?focusedWorklogId=121951

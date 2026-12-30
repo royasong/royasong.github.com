@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Audio+ 홈 위젯 원호·탐색 수정 6224 2026-12-22 (12-30 갱신)</title>
+<title>Audio+ 홈 위젯 원호·탐색 수정 (HKMCCCNCMO-6224) 2026-12-30</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
@@ -39,52 +39,107 @@ ul,ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px}
 </style>
 </head><body>
 <main>
-<h1>Audio+ 홈 위젯 원호·탐색 수정 (HKMCCCNCMO-6224) 2026-12-22 (12-30 갱신)</h1>
-<div class="meta"><span>수정: brs_143 <code>media_session_impl.cc/.h</code> (webcommonhmi 변경 없음)</span><span>브랜치: dev_roya_HKMCCCNCMO-6224_01</span><span>상태: <code>c4c4a7df343</code> push 완료 + 12-30 조건 1줄 미커밋(개발 로그 제거됨), PR 없음</span></div>
+<h1>Audio+ 홈 위젯 원호·탐색 수정 (HKMCCCNCMO-6224) 2026-12-30</h1>
+<div class="meta"><span>수정: brs_143 <code>media_session_impl.cc/.h</code> (webcommonhmi 변경 없음)</span><span>브랜치: dev_roya_HKMCCCNCMO-6224_01</span><span>상태: <code>c9a98546bfc</code> push 완료, <a href="https://github.com/OBIGOGIT/obigo-af-agb-143/pull/2639">PR #2639</a> 머지 전, 단말 테스트 정상</span></div>
 
 <section class="callout">
 <h2>요약</h2>
 <ul>
-<li><b>처음 현상:</b> YouTube Music 연속 재생 중 홈 위젯 play/pause 둘레의 원호가 깜빡임.</li>
+<li><b>문제:</b> YouTube Music 연속 재생 중 홈 위젯 play/pause 둘레의 원호가 깜빡임.</li>
 <li><b>원인:</b> YouTube Music은 다음 곡을 같은 플레이어에 이어 붙여 플레이어 길이가 계속 늘어남 → 위젯이 새 곡으로 보고 원호를 0부터 다시 그림.</li>
 <li><b>수정 원칙:</b> CP가 시간을 알려 주고 <b>탐색까지 직접 처리하면 CP 시간</b>, 아니면 화면과 탐색 모두 <b>플레이어 시간</b>. Audio+에만 적용.</li>
-<li><b>확인:</b> YouTube Music, SoundCloud, Spotify, Amazon Music은 12-29 단말에서 정상. <b>12-30 Audible 수정은 빌드·단말 확인 전.</b></li>
+<li><b>결과:</b> 최종 빌드로 5개 CP를 약 1시간 테스트, 원호·탐색 모두 정상 (탐색 20/20번).</li>
 </ul>
 </section>
 
 <section>
-<h2>수정한 이슈</h2>
+<h2>용어: CP 시간과 플레이어 시간</h2>
+<p><b>이 문서의 "플레이어"</b>: CP 웹 페이지의 <code>&lt;audio&gt;</code>/<code>&lt;video&gt;</code>를 실제로 재생하는 <b>brs(브라우저) 내부의 미디어 플레이어</b>.</p>
+<ul>
+<li>CP 화면의 재생 바나 홈 위젯, 외부 플레이어(NPB/NPP) 화면을 뜻하지 않음. 이 화면들은 시간을 받아 표시만 함.</li>
+<li>웹이 음원을 새로 로드하면 새 플레이어로 보고 <code>media id</code>가 바뀜. YouTube Music처럼 이어 붙이면 곡이 바뀌어도 같은 플레이어임.</li>
+<li>코드에서는 <code>ObigoPlayerPosition()</code>이 가져오는 값, 로그에서는 <code>player position</code>, <code>player duration</code>.</li>
+</ul>
 <div class="tbl"><table>
-<tr><th>날짜</th><th>현상</th><th>원인</th><th>수정</th><th>상태</th></tr>
-<tr><td>12-22~23</td><td>YouTube Music 원호 깜빡임</td><td>플레이어 길이가 곡을 이어 붙일 때마다 늘어남</td><td>길이·위치는 CP가 알려 준 값, 진행은 플레이어가 움직인 만큼. 0.25초마다 전송</td><td class="done">단말 정상</td></tr>
-<tr><td>12-29</td><td>버퍼링 중 일시정지하면 원호가 앞으로 튐 (21.0 → 30.5초)</td><td>재생/정지 때 Blink가 지난 시간만큼 더한 값을 다시 보내는데, CP의 새 값으로 받음</td><td>길이가 같고 재생 속도만 바뀐 값은 새 값으로 보지 않음 (<code>sent_by_blink</code>)</td><td>로그 재계산으로 확인</td></tr>
-<tr><td>12-29</td><td>SoundCloud 탐색 뒤 원호가 꽉 찬 채 고정 (9.4 → 158초 탐색 시 181초로 표시)</td><td>CP가 새 위치를 먼저 알리고 플레이어가 나중에 움직여, 이동한 거리를 두 번 더함</td><td>플레이어가 1초 넘게 움직이면 더하지 않고 CP 위치를 그대로 사용</td><td class="done">단말 정상 (탐색 9번)</td></tr>
-<tr class="bad"><td>12-30</td><td>Audible 탐색 바에서 누른 위치보다 28.65초 뒤로 감 (12번 모두)</td><td>화면은 CP 시간, 탐색은 플레이어 시간. 6224 수정으로 생긴 부작용</td><td>CP가 탐색을 처리하지 않으면 CP 시간을 쓰지 않음 (조건 1줄)</td><td class="todo">빌드·단말 확인 전</td></tr>
+<tr><th>구분</th><th>뜻</th><th>장점</th><th>약점</th></tr>
+<tr><td>CP 시간</td><td>웹 페이지가 <code>mediaSession.setPositionState()</code>로 알려 주는 곡 길이와 위치</td><td>CP 화면에 보이는 곡 기준과 같음</td><td>알려 주지 않는 CP가 있음. 가끔만 알려 주며, 버퍼링으로 멈춰도 시간이 흐른 것으로 계산됨</td></tr>
+<tr><td>플레이어 시간</td><td>브라우저의 미디어 플레이어가 실제로 재생 중인 음원의 길이와 위치</td><td>CP와 상관없이 얻을 수 있고, 실제 재생과 함께 움직이고 멈춤</td><td>음원 기준이라, 곡을 이어 붙이거나 일부만 잘라 쓰면 CP 화면의 시간과 다름</td></tr>
 </table></div>
 </section>
 
 <section>
-<h2>CP별 기준 (12-30 수정 후)</h2>
+<h2>CP별 특성과 사용하는 시간</h2>
 <div class="tbl"><table>
-<tr><th>CP</th><th>CP가 시간을 알려 줌</th><th>CP가 탐색을 처리</th><th>화면</th><th>탐색</th></tr>
-<tr><td>YouTube Music</td><td>예 (약 60초마다, 곡 변경·탐색 때)</td><td>예 (4/4번)</td><td>CP</td><td>CP</td></tr>
-<tr><td>SoundCloud</td><td>예</td><td>예 (20/20번)</td><td>CP</td><td>CP</td></tr>
-<tr><td>Audible</td><td>예 (1초마다)</td><td><b>아니요 (0/12번)</b></td><td>플레이어 (수정 전 CP)</td><td>플레이어</td></tr>
-<tr><td>Spotify, Amazon Music</td><td>아니요</td><td>-</td><td>플레이어</td><td>플레이어</td></tr>
+<tr><th>CP</th><th>CP가 시간을 알려 줌</th><th>CP가 탐색을 처리</th><th>음원 특성</th><th>사용하는 시간</th></tr>
+<tr><td>YouTube Music</td><td>예. 곡 변경·탐색 때와 재생 중 약 60초마다</td><td>예</td><td>다음 곡을 같은 플레이어에 이어 붙임. 플레이어 길이와 위치가 곡마다 0으로 돌아가지 않고 계속 커짐</td><td><b>CP</b></td></tr>
+<tr><td>SoundCloud</td><td>예. 재생/정지·탐색 때</td><td>예</td><td>곡마다 새 플레이어. CP 길이와 플레이어 길이가 1초 이내로 다름. 탐색하면 CP가 새 위치를 먼저 알리고 플레이어가 약 0.1초 뒤 이동</td><td><b>CP</b></td></tr>
+<tr><td>Audible</td><td>예. 약 1초마다</td><td><b>아니요</b></td><td>미리듣기는 책의 일부만 잘라낸 음원. CP는 책 기준, 플레이어는 잘라낸 음원 기준</td><td><b>플레이어</b></td></tr>
+<tr><td>Spotify</td><td>아니요</td><td>아니요</td><td>곡마다 새 플레이어. 플레이어 길이가 곡 길이</td><td><b>플레이어</b></td></tr>
+<tr><td>Amazon Music</td><td>아니요</td><td>아니요</td><td>곡마다 새 플레이어. 플레이어 길이가 곡 길이. 광고도 별도 플레이어로 재생</td><td><b>플레이어</b></td></tr>
 </table></div>
-<p class="note">CP의 탐색 처리 여부는 Blink 로그 <code>DidReceiveAction action: 8</code>(seekto)로 확인. Video+는 항상 플레이어 시간.</p>
+<p><b>로그에서 확인한 실제 값</b> (단위: 초)</p>
+<div class="tbl"><table>
+<tr><th>CP</th><th>CP 위치 / 길이</th><th>플레이어 위치 / 길이</th><th>홈 위젯에 보낸 위치 / 길이</th></tr>
+<tr><td>YouTube Music</td><td>93.2 / 177.4</td><td><b>476.0 / 560.1</b></td><td>93.2 / 177.4 (CP)</td></tr>
+<tr><td>SoundCloud</td><td>95.2 / 124.0</td><td>95.8 / 124.7</td><td>95.2 / 124.0 (CP)</td></tr>
+<tr><td>Audible (Project Hail Mary)</td><td>109.4 / 311.6</td><td>98.2 / 300.4</td><td>98.2 / 300.4 (플레이어)</td></tr>
+<tr><td>Spotify</td><td>없음</td><td>74.3 / 269.7</td><td>74.3 / 269.7 (플레이어)</td></tr>
+<tr><td>Amazon Music</td><td>없음</td><td>203.5 / 206.1</td><td>203.5 / 206.1 (플레이어)</td></tr>
+</table></div>
+<p class="note">재생 중 한 시점의 값. CP의 탐색 처리 여부는 웹이 <code>seekto</code> 핸들러를 등록했는지로 판단. 등록 여부만 알 수 있고 CP가 올바르게 이동하는지는 알 수 없음. Video+는 항상 플레이어 시간.</p>
+</section>
+
+<section>
+<h2>플레이어 시간을 쓴 이유</h2>
+<p><b>핵심: 화면에 보이는 시간과 탐색에 쓰는 시간이 같아야 함.</b></p>
+<p>외부 플레이어의 탐색 바를 누르면 그 위치가 brs로 전달됨. CP가 탐색을 처리하면 CP로, 처리하지 않으면 플레이어로 바로 보냄. 플레이어로 보낼 위치를 CP 시간으로 표시하면 누른 곳과 다른 곳으로 이동함.</p>
+<p><b>1. Audible: CP 시간이 있어도 플레이어 시간을 쓰는 이유</b></p>
+<ul>
+<li>탐색을 CP에 맡길 수 없어 플레이어가 직접 이동해야 함.</li>
+<li>미리듣기(<code>isSample=true</code>)는 책의 일부만 있는 음원이라 두 시간이 다름. 예: Dopamine Detox는 CP 226.6초, 플레이어 198.0초로 <b>28.65초 차이</b>.</li>
+<li>화면을 CP 시간으로 표시하면 탐색할 때마다 누른 위치보다 28.65초 뒤로 감. 플레이어 시간으로 통일하면 누른 위치로 정확히 이동함.</li>
+<li>책이 바뀐 뒤 CP가 새 시간을 1~2초 늦게 알려 줌. 그동안 CP 시간은 이전 책의 값이지만, 플레이어 시간은 바로 새 책으로 바뀜.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>책 (미리듣기)</th><th>CP 길이</th><th>플레이어 길이</th><th>차이</th></tr>
+<tr><td>Dopamine Detox</td><td>226.6초</td><td>198.0초</td><td>28.65초</td></tr>
+<tr><td>Dune</td><td>361.4초</td><td>300.4초</td><td>61.04초</td></tr>
+<tr><td>Project Hail Mary</td><td>311.6초</td><td>300.4초</td><td>11.26초</td></tr>
+<tr><td>Atomic Habits (힌디어)</td><td>299.4초</td><td>299.4초</td><td>없음</td></tr>
+</table></div>
+<p><b>2. Spotify, Amazon Music: CP 시간이 없음</b></p>
+<ul>
+<li>쓸 수 있는 값이 플레이어 시간뿐임.</li>
+<li>곡마다 새 플레이어를 만들어 플레이어 길이가 곧 곡 길이이므로 그대로 써도 정확함.</li>
+</ul>
+<p><b>3. CP 시간을 쓰는 YouTube Music, SoundCloud도 진행은 플레이어 기준</b></p>
+<ul>
+<li>길이와 시작 위치는 CP 값을 쓰고, 그 뒤에는 플레이어가 실제로 움직인 만큼만 더함.</li>
+<li>CP는 가끔만 시간을 알려 주므로, 그 사이를 시계로 계산하면 버퍼링 중에도 원호가 앞으로 가게 됨. 플레이어가 움직인 양을 쓰면 소리가 멈출 때 원호도 멈춤.</li>
+</ul>
+<p><b>한쪽으로 통일하지 않은 이유</b></p>
+<div class="tbl"><table>
+<tr><th>방법</th><th>문제</th></tr>
+<tr><td>모두 플레이어 시간</td><td>YouTube Music은 곡을 이어 붙일 때마다 길이가 바뀌어 원호가 다시 깜빡임</td></tr>
+<tr><td>모두 CP 시간</td><td>Spotify·Amazon Music은 값이 없고, Audible은 탐색 위치가 어긋남</td></tr>
+<tr><td>CP 시간 + 탐색할 때 차이 보정</td><td>CP마다 보정 코드가 계속 늘어날 수 있음</td></tr>
+</table></div>
 </section>
 
 <section>
 <h2>최종 코드</h2>
-<p>1. CP 시간을 쓸지 결정 (<code>kSeekTo</code> 줄이 12-30 추가분)</p>
+<p>1. CP 시간을 쓸지 결정: 네 조건을 모두 만족할 때만 CP 시간</p>
 <pre>bool MediaSessionImpl::ObigoUsesWebPosition() const {
   return routed_service_ &amp;&amp; routed_service_-&gt;position() &amp;&amp;
          !routed_service_-&gt;position()-&gt;duration().is_negative() &amp;&amp;
          ShouldRouteAction(media_session::mojom::MediaSessionAction::kSeekTo) &amp;&amp;
          web_contents()-&gt;GetAppID() == &quot;pickaudioweb&quot;;
 }</pre>
-<p>2. 위치 계산</p>
+<ul>
+<li>CP가 시간을 알려 줌, 길이가 음수가 아님, CP가 탐색(<code>kSeekTo</code>)을 처리함, Audio+(<code>pickaudioweb</code>)임.</li>
+<li>CP 이름으로 나누지 않으므로 새 CP에도 같은 기준이 적용됨.</li>
+</ul>
+<p>2. 위치 계산: CP가 새 위치를 줬거나 플레이어가 1초 넘게 움직이면(탐색) CP 위치로 맞추고, 아니면 움직인 만큼 더함</p>
 <pre>  if (is_new || moved.magnitude() &gt; base::Seconds(1)) {
     // The website has set a new position, or the player has seeked to it.
     obigo_track_position_ = web_position.GetPosition();
@@ -96,39 +151,97 @@ ul,ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px}
 </section>
 
 <section>
-<h2>Audible이 어긋난 이유</h2>
-<p>재생 페이지가 무료 미리듣기(<code>isSample=true</code>)라 음원이 책의 일부만 있음. CP는 책 기준 시간을, 플레이어는 잘라낸 음원 기준 시간을 씀.</p>
+<h2>추가한 변수와 함수의 역할</h2>
+<p>선언은 <code>media_session_impl.h</code>, 사용은 <code>media_session_impl.cc</code>. 변수는 <b>위치 계산용 3개</b>와 <b>홈 위젯 전송용 5개</b>로 나뉨.</p>
+<p><b>처리 순서</b></p>
+<ol>
+<li>플레이어나 CP의 시간이 바뀌거나 타이머가 울리면 <code>RebuildAndNotifyMediaPositionChanged()</code> 실행.</li>
+<li><code>ObigoUsesWebPosition()</code>으로 CP 시간을 쓸지 결정.</li>
+<li>CP 시간이면 <code>ObigoWebPositionByPlayer()</code>로 현재 곡 위치 계산. 아니면 플레이어 시간을 그대로 사용.</li>
+<li>CP 시간으로 재생 중이면 0.25초 간격으로 전송. 새 위치나 재생/정지 변경은 바로 전송.</li>
+</ol>
+<p><b>1. 위치 계산용</b> (CP 시간을 쓸 때만 의미 있음)</p>
+<p>계산식: <b>현재 곡 위치 = 이전 곡 위치 + 플레이어가 움직인 만큼</b></p>
 <div class="tbl"><table>
-<tr><th>책</th><th>CP 길이</th><th>플레이어 길이</th><th>차이</th></tr>
-<tr><td>Dopamine Detox</td><td>226.6초</td><td>198.0초</td><td>28.65초</td></tr>
-<tr><td>Dune</td><td>361.4초</td><td>300.4초</td><td>61.04초</td></tr>
-<tr><td>Atomic Habits (힌디어)</td><td>299.4초</td><td>299.4초</td><td>없음</td></tr>
+<tr><th>변수</th><th>담는 값</th><th>쓰는 곳</th></tr>
+<tr><td><code>obigo_web_position_</code></td><td>CP가 마지막으로 알려 준 길이·위치·재생 속도</td><td>다음에 읽은 값과 비교해 CP가 새 위치를 준 것인지 판단. 플레이어 시간으로 바뀌면 비워서, 다음 CP 값을 새 값으로 받음</td></tr>
+<tr><td><code>obigo_track_position_</code></td><td>계산한 현재 곡 위치</td><td>홈 위젯에 보내는 위치</td></tr>
+<tr><td><code>obigo_player_now_</code></td><td>마지막 계산 때의 플레이어 위치</td><td>지금 플레이어 위치에서 빼서 움직인 양을 구함. 1초를 넘으면 탐색으로 보고 CP 위치로 다시 맞춤</td></tr>
 </table></div>
-<p><b>검토한 다른 방법</b></p>
-<ul>
-<li><b>탐색할 때 차이만큼 보정:</b> CP마다 보정이 계속 늘어날 수 있어 제외.</li>
-<li><b>모두 CP 시간 사용:</b> Spotify·Amazon Music은 시간이 없고, Audible은 탐색을 CP에 넘길 수 없으며, 버퍼링 중에도 시간이 흘러 제외.</li>
-</ul>
-</section>
-
-<section>
-<h2>side effect 확인 (저장 로그)</h2>
-<ul>
-<li>12-30 수정으로 동작이 바뀌는 CP는 Audible뿐.</li>
-<li>Audible 로그 약 2,700건을 플레이어 시간으로 재계산: 탐색과 무관한 튐 2번 → 0번, 챕터 끝·전환에서 원호가 꽉 찬 시간 1.7초 → 0.26초.</li>
-<li>YouTube Music은 플레이어 길이가 로그 하나에서 최대 287번 바뀌므로 CP 시간을 계속 써야 함.</li>
-</ul>
-</section>
-
-<section>
-<h2>단말 테스트</h2>
+<p><b>2. 홈 위젯 전송용</b></p>
 <div class="tbl"><table>
-<tr><th>날짜</th><th>대상</th><th>결과</th></tr>
-<tr><td>12-23</td><td>YouTube Music 약 80분, 자동 넘김 24회</td><td>깜빡임 없음</td></tr>
-<tr><td>12-29 15:53</td><td>YouTube Music 약 49분, 자동 넘김 11회, 탐색 3번</td><td>정상</td></tr>
-<tr><td>12-29 17:37</td><td>SoundCloud 탐색 6번 (탐색 수정 빌드)</td><td>정상</td></tr>
-<tr><td>12-29 17:42</td><td>Amazon Music, SoundCloud, Spotify, YouTube Music</td><td>정상. 위젯이 그린 원호 4,981번이 계산과 일치</td></tr>
-<tr class="bad"><td>12-30 10:12</td><td>Audible 외부 플레이어 탐색 12번</td><td>모두 28.65초 어긋남 → 조건 1줄 추가</td></tr>
+<tr><th>변수</th><th>담는 값</th><th>쓰는 곳</th></tr>
+<tr><td><code>obigo_web_set_</code></td><td>CP 위치로 다시 맞췄고 아직 보내지 않았다는 표시</td><td><code>true</code>면 0.25초를 기다리지 않고 바로 전송. 보낸 뒤 <code>false</code></td></tr>
+<tr><td><code>obigo_sent_time_</code></td><td>마지막으로 보낸 시각</td><td>0.25초가 지났는지 확인</td></tr>
+<tr><td><code>obigo_sent_rate_</code></td><td>마지막으로 보낸 재생 속도 (0이면 정지)</td><td>재생/정지가 바뀌면 바로 전송하고 로그 출력</td></tr>
+<tr><td><code>obigo_sent_duration_</code></td><td>마지막으로 보낸 곡 길이</td><td><b>로그 출력 여부 판단에만 사용.</b> 전송 동작에는 영향 없음</td></tr>
+<tr><td><code>obigo_position_timer_</code></td><td>0.25초 타이머</td><td>CP 시간으로 재생 중일 때만 동작. 정지하거나 플레이어 시간을 쓰면 멈춤</td></tr>
+</table></div>
+<p><b>3. 함수</b></p>
+<div class="tbl"><table>
+<tr><th>함수</th><th>역할</th></tr>
+<tr><td><code>ObigoUsesWebPosition()</code></td><td>CP 시간을 쓸지 결정. Audio+이고, CP가 시간을 알려 주고, 탐색도 직접 처리할 때만 <code>true</code></td></tr>
+<tr><td><code>ObigoPlayerPosition()</code></td><td>플레이어의 현재 시간을 가져옴. 플레이어가 정확히 하나일 때만 값이 있음</td></tr>
+<tr><td><code>ObigoWebPositionByPlayer()</code></td><td>위 계산식으로 보낼 위치를 만듦</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>숫자로 보는 계산 예</h2>
+<p>가정: YouTube Music처럼 곡을 이어 붙여 플레이어 위치가 310초인데, 실제 곡은 200초 중 10초인 경우.</p>
+<div class="tbl"><table>
+<tr><th>상황</th><th>CP가 준 값</th><th>플레이어 위치</th><th>움직인 양</th><th>보내는 곡 위치</th><th>설명</th></tr>
+<tr><td>CP가 새 위치를 알림</td><td>10초 / 200초</td><td>310.00초</td><td>-</td><td><b>10.00초</b></td><td>CP 위치로 맞추고 바로 전송</td></tr>
+<tr><td>0.25초 재생</td><td>그대로</td><td>310.25초</td><td>0.25초</td><td><b>10.25초</b></td><td>움직인 만큼 더함</td></tr>
+<tr><td>버퍼링</td><td>그대로</td><td>310.25초</td><td>0초</td><td><b>10.25초</b></td><td>플레이어가 멈추면 원호도 멈춤</td></tr>
+<tr><td>일시정지</td><td>Blink가 시간을 더해 다시 보냄 (길이 같음, 속도만 바뀜)</td><td>310.25초</td><td>0초</td><td><b>10.25초</b></td><td>CP의 새 값이 아니므로 무시. 정지 상태는 바로 전송</td></tr>
+<tr><td>100초로 탐색: CP가 먼저 알림</td><td>100초 / 200초</td><td>310.25초</td><td>0초</td><td><b>100.00초</b></td><td>새 위치로 맞추고 바로 전송</td></tr>
+<tr><td>탐색: 플레이어가 뒤따라 이동</td><td>그대로</td><td>400.25초</td><td>90초</td><td><b>약 100초</b></td><td>1초를 넘었으므로 더하지 않고 CP 위치 사용. 더하면 190초로 튐</td></tr>
+<tr><td>다음 곡</td><td>0초 / 180초</td><td>500.25초</td><td>-</td><td><b>0.00초</b></td><td>플레이어 위치와 상관없이 CP 위치로 맞춤</td></tr>
+</table></div>
+<p class="note">이해를 돕기 위한 가정값이며 로그 측정값이 아님. Audible·Spotify·Amazon Music은 이 계산을 하지 않음.</p>
+</section>
+
+<section>
+<h2>불필요한 변수가 없는지 검토</h2>
+<p><b>결론: 동작에 불필요한 변수는 없음.</b> <code>obigo_sent_duration_</code>만 로그용. 코드를 읽고 변수를 하나씩 뺐다고 가정해 확인했으며, 실제로 빼서 테스트한 것은 아님.</p>
+<div class="tbl"><table>
+<tr><th>변수</th><th>빼면 생기는 일</th><th>판단</th></tr>
+<tr><td><code>obigo_web_position_</code></td><td>CP의 새 위치와 이미 받은 값을 구분하지 못함</td><td>필요</td></tr>
+<tr><td><code>obigo_track_position_</code></td><td>움직인 양을 더할 기준 위치가 없음</td><td>필요</td></tr>
+<tr><td><code>obigo_player_now_</code></td><td>움직인 양을 계산하지 못해 버퍼링 때 원호를 멈추거나 탐색을 감지할 수 없음</td><td>필요</td></tr>
+<tr><td><code>obigo_web_set_</code></td><td>곡 변경·탐색이 최대 0.25초 늦게 표시됨. 플레이어 시간에서 CP 시간으로 바뀐 직후 타이머가 바로 시작되지 않을 수 있음</td><td>필요</td></tr>
+<tr><td><code>obigo_sent_time_</code></td><td>0.25초 간격을 지키지 못해 불규칙하게 전송</td><td>필요</td></tr>
+<tr><td><code>obigo_sent_rate_</code></td><td>일시정지 직후 바로 재생하면 전송과 타이머 시작이 늦어질 수 있음</td><td>필요</td></tr>
+<tr><td><code>obigo_position_timer_</code></td><td>플레이어가 불규칙하게 알려 줄 때만 전송되어 원호가 끊겨 보일 수 있음</td><td>필요</td></tr>
+<tr><td><code>obigo_sent_duration_</code></td><td>재생 상태가 그대로인 채 곡만 바뀌면 <code>[MediaPosition]</code> 로그가 남지 않음</td><td><b>로그용, 유지 추천</b></td></tr>
+</table></div>
+<p><code>obigo_sent_duration_</code>을 유지하는 이유: 곡을 이어서 재생하면 재생 속도가 바뀌지 않으므로, 이 변수가 있어야 곡이 바뀐 시점이 로그에 남음. 리뷰에서 줄여 달라고 하면 이 변수를 먼저 빼면 됨 (선언, 저장하는 줄, 로그 조건의 길이 비교).</p>
+</section>
+
+<section>
+<h2>단말 테스트 결과</h2>
+<div class="tbl"><table>
+<tr><th>CP</th><th>사용한 시간</th><th>탐색 (누른 위치로 이동)</th><th>원호</th></tr>
+<tr><td>Amazon Music</td><td>플레이어</td><td>6/6</td><td>정상</td></tr>
+<tr><td>Audible</td><td>플레이어</td><td>5/5</td><td>정상</td></tr>
+<tr><td>Spotify</td><td>플레이어</td><td>3/3</td><td>정상</td></tr>
+<tr><td>SoundCloud</td><td>CP</td><td>3/3</td><td>정상</td></tr>
+<tr><td>YouTube Music</td><td>CP</td><td>3/3</td><td>정상</td></tr>
+</table></div>
+<ul>
+<li>빌드 <code>c9a98546bfc</code>, 2026-12-30 10:48~11:47.</li>
+<li>원호 깜빡임·튐·멈춤 0번, brs·홈 재시작 없음.</li>
+</ul>
+<p class="note">로그: <code>/home/obigo/aa__target/alltest1230/</code></p>
+</section>
+
+<section>
+<h2>테스트 중 발견한 다른 문제 (6224와 무관)</h2>
+<div class="tbl"><table>
+<tr><th>문제</th><th>현상</th><th>판단</th><th>상태</th></tr>
+<tr><td>Amazon Music 제목 누락</td><td>진입 후 첫 곡에서 "No title information" 표시. 광고가 아닌 210초 곡이며 다음 곡부터 정상</td><td>CP 이슈로 판단. brs에 제목이 들어온 기록 없음. 웹에서 직접 확인한 값은 없음</td><td>brs 수정 없음</td></tr>
+<tr><td>재생 표시인데 멈춤</td><td>Amazon Music 광고가 0.25초에서 멈춤</td><td>gstreamer에서 예약된 일시정지가 재생 요청보다 늦게 실행됨</td><td class="todo">별도 Jira 등록 예정, 미수정</td></tr>
 </table></div>
 </section>
 
@@ -137,27 +250,28 @@ ul,ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px}
 <pre>[MediaPosition] app id, media id, by, rate, position, duration, media session duration, player duration, player position</pre>
 <ul>
 <li>머지 후에도 남는 로그. 길이나 재생/정지가 바뀔 때만 출력.</li>
-<li><code>by : web</code> = CP 시간, <code>by : player</code> = 플레이어 시간. 12-30 수정 후 Audible은 <code>player</code>가 정상.</li>
-<li>테스트용 <code>[RLOG][6224]</code> 로그는 12-30 제거함. 다시 필요하면 <code>a_backup/6224/</code>의 <code>6224_test_log_brs_v4.diff</code>, <code>6224_test_log_wch_v3.diff</code>를 적용.</li>
+<li><code>by : web</code> = CP 시간, <code>by : player</code> = 플레이어 시간. YouTube Music·SoundCloud는 <code>web</code>, Audible·Spotify·Amazon Music은 <code>player</code>가 정상.</li>
+<li>테스트용 <code>[RLOG][6224]</code> 로그는 커밋과 PR에 없음. 테스트를 위해 로컬 작업 폴더에만 넣어 둠 (<code>a_backup/6224/</code>의 <code>6224_test_log_brs_v4.diff</code>, <code>6224_test_log_wch_v3.diff</code>).</li>
 </ul>
 </section>
 
 <section>
 <h2>알려진 한계</h2>
 <ul>
-<li>Audible 미리듣기의 전체 길이는 책 기준이 아닌 음원 길이(예: 198초)로 표시됨. 6224 수정 전과 같음.</li>
+<li>Audible 미리듣기의 전체 길이는 책 기준이 아닌 음원 길이(예: 198초)로 표시됨.</li>
 <li>SoundCloud는 탐색 뒤 원호가 실제보다 최대 약 0.7초 늦을 수 있음.</li>
-<li>YouTube Music이 재생 중 탐색 기능을 끄면 그동안 플레이어 시간으로 바뀜. 광고가 있는 무료 재생은 미확인.</li>
+<li>YouTube Music이 재생 중 탐색 기능을 끄면 그동안 플레이어 시간으로 바뀜. 테스트에서는 발생하지 않음.</li>
 <li>Audible 구매 도서는 로그가 없어 미확인.</li>
+<li>버퍼링 중 일시정지할 때 원호가 튀지 않는 것은 저장된 로그를 다시 계산해 확인함. 단말에서 같은 상황을 만들어 확인하지는 않음.</li>
 </ul>
 </section>
 
 <section>
 <h2>남은 일</h2>
 <ol>
-<li>조건 1줄을 6224 커밋에 amend 후 push (개발 로그는 brs·webcommonhmi 모두 제거함).</li>
-<li>brs 빌드 후 단말 확인: Audible 탐색·일시정지 → 재생·챕터 전환, YouTube Music 연속 재생·일시정지 → 재생, SoundCloud 빠른 연속 탐색. <code>[MediaPosition]</code>에서 Audible은 <code>by : player</code>, YouTube Music·SoundCloud는 <code>by : web</code>이면 정상.</li>
-<li>확인 후 brs PR 1개 생성.</li>
+<li>PR #2639 머지. 6087(PR #2636, webcommonhmi PR #3357)이 먼저 머지되면 rebase.</li>
+<li>테스트가 끝나면 로컬 개발 로그 제거 (brs, webcommonhmi).</li>
+<li>gstreamer 멈춤은 Jira 등록 후 별도 브랜치에서 수정.</li>
 <li>SoundCloud 원호 표시 여부 결정: 사양(<code>ccNC_UX_Scenario_004_08_PickNow_PickAudio_V004_20260930.pptx</code> 슬라이드 51~53)은 Progress Bar X. 6224와 별개.</li>
 </ol>
 </section>

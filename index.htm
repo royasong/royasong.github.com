@@ -1795,6 +1795,24 @@ Current Screen is saved at /tmp/front-screen-1920x720@135448.jpeg</pre>
       </div>
     </div>
 
+
+    <div class="memo-item" style="margin-top:10px;">
+      <div class="memo-title">CONSOLE에서 media meta data</div>
+      <div class="memo-body">
+        <div class="memo-row">
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <pre id="lm-media-metadata" style="flex:1;margin:0;">navigator.mediaSession.metadata</pre>
+            <button class="copy-btn" onclick='copyText(document.getElementById("lm-media-metadata").innerText, this)'>Copy</button>
+          </div>
+        </div>
+        <div class="memo-row">
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <pre id="lm-media-metadata-title-artist" style="flex:1;margin:0;">navigator.mediaSession.metadata?.title + ' / ' + navigator.mediaSession.metadata?.artist</pre>
+            <button class="copy-btn" onclick='copyText(document.getElementById("lm-media-metadata-title-artist").innerText, this)'>Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="section accent-linux" id="sec-linux">

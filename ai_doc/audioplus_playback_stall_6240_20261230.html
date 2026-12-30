@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audio+ 곡 시작 직후 재생 멈춤 수정 (HKMCCCNCMO-6240) 2026-12-30</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#1b2130; --muted:#5b6474; --line:#dde1e8;
+  --accent:#2b5fb8; --hi:#c2372f; --mid:#b8740f; --ok:#2f7a4f; --chip:#eef1f6;
+  --sans:"IBM Plex Sans KR",system-ui,-apple-system,"Noto Sans KR",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1a1f28; --fg:#e4e8ef; --muted:#9aa3b2; --line:#2c3340;
+  --accent:#7ea6ec; --hi:#f07a70; --mid:#e2a94a; --ok:#6fcf97; --chip:#232a36; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1a1f28; --fg:#e4e8ef; --muted:#9aa3b2; --line:#2c3340;
+  --accent:#7ea6ec; --hi:#f07a70; --mid:#e2a94a; --ok:#6fcf97; --chip:#232a36; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+main{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1{font-size:1.6rem;margin:0;text-wrap:balance}
+h2{font-size:1.15rem;margin:0 0 10px;text-wrap:balance}
+p{margin:0}
+.meta{color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px 16px}
+code{font-family:var(--mono);font-size:.84em;background:var(--chip);padding:1px 5px;border-radius:4px;word-break:break-all}
+pre{font-family:var(--mono);font-size:.82rem;background:var(--chip);padding:12px;border-radius:6px;overflow-x:auto;margin:8px 0 0}
+section{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.78rem;letter-spacing:.04em}
+td:first-child{white-space:nowrap;font-family:var(--mono);font-size:.84rem}
+tr.bad td{background:color-mix(in srgb,var(--hi) 9%,transparent)}
+ul,ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px}
+.note{color:var(--muted);font-size:.88rem}
+.callout{border:2px solid var(--hi)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid currentColor}
+.todo{color:var(--mid)} .done{color:var(--ok)}
+</style>
+</head><body>
+<main>
+<h1>Audio+ 곡 시작 직후 재생 멈춤 수정 (HKMCCCNCMO-6240) 2026-12-30</h1>
+<div class="meta"><span>대상: brs_143 <code>gstreamer_renderer_impl.cc</code></span><span><a href="https://obigoinc.atlassian.net/browse/HKMCCCNCMO-6240">HKMCCCNCMO-6240</a></span><span>상태: 패치 준비, 미적용</span></div>
+
+<section class="callout">
+<h2>요약</h2>
+<ul>
+<li><b>현상:</b> 곡이나 광고가 시작된 직후(약 0.25초) 음악이 멈춤. 화면은 재생 중으로 표시됨.</li>
+<li><b>원인:</b> 새 플레이어를 만들 때 저장해 둔 "정지 상태로 준비" 지시가 재생 요청보다 늦게 실행됨. 사용자나 웹이 일시정지한 것이 아님.</li>
+<li><b>수정:</b> 저장해 둔 지시를 실행하기 직전에 마지막 요청을 확인하고, 이미 지난 지시면 건너뜀.</li>
+<li><b>빈도:</b> 저장 로그 기준 곡 시작 약 50번에 1번. Amazon Music과 Spotify에서 확인.</li>
+<li><b>상태:</b> <span class="todo">패치 준비 완료. 소스 미적용, 빌드·단말 확인 전.</span></li>
+</ul>
+</section>
+
+<section>
+<h2>원인</h2>
+<p>재생 관련 작업은 한 줄로 서서 하나씩 처리됨 (같은 스레드).</p>
+<ol>
+<li>브라우저는 새 플레이어를 만들 때마다 재생 속도 초기값 0(정지)을 gstreamer에 보냄. 모든 곡에서 생기는 정상 동작.<br><code>src/media/base/pipeline_impl.cc:48</code> <code>kDefaultPlaybackRate = 0.0</code>, <code>:1421</code> <code>SetPlaybackRate(playback_rate_)</code></li>
+<li>gstreamer가 아직 음원을 여는 중이면 바로 실행하지 못하고 저장해 둠 (<code>PendingSetState</code>).</li>
+<li>준비가 끝나면 저장해 둔 지시를 줄 맨 뒤에 넣음 (<code>PendingJob</code>). 그 앞에 재생 요청이 들어와 있으면 순서가 뒤바뀜.</li>
+</ol>
+<pre>정상: 준비 완료 → 정지 → 재생   ⇒ 재생됨 (이미 정지 상태라 정지 지시는 아무 일도 하지 않음)
+문제: 준비 완료 → 재생 → 정지   ⇒ 멈춤</pre>
+<p>웹과 화면은 재생 중으로 알고 있어 다시 재생을 요청하지 않으므로 계속 멈춰 있음.</p>
+</section>
+
+<section>
+<h2>재현 로그 (2026-12-30 15:44:25, Amazon Music)</h2>
+<div class="tbl"><table>
+<tr><th>시각</th><th>로그</th><th>의미</th></tr>
+<tr><td>.608371</td><td><code>PendingSetState - pending, target_state : 3</code></td><td>정지 지시를 저장</td></tr>
+<tr><td>.625438</td><td><code>READY -&gt; PAUSED</code></td><td>준비 완료. 저장한 지시를 줄 맨 뒤에 넣음</td></tr>
+<tr><td>.625632</td><td><code>SetPlaybackRate(1)</code></td><td>재생 요청 (0.19ms 뒤)</td></tr>
+<tr><td>.626810</td><td><code>PAUSED -&gt; PLAYING</code>, paused: false</td><td>재생 시작</td></tr>
+<tr><td>.626971</td><td><code>PLAYING -&gt; PAUSED</code>, paused: false</td><td><b>저장한 정지 지시가 실행되어 멈춤</b></td></tr>
+</table></div>
+<ul>
+<li>재생 상태로 표시된 채 0.251초에서 로그 끝까지 약 50초 멈춤.</li>
+<li>해당 플레이어에는 재생 요청(<code>kPlay</code>)만 있고 일시정지 요청(<code>kPause</code>)은 없음.</li>
+<li>28.8초 길이에 제목이 없는 음원으로, 광고로 추정.</li>
+</ul>
+<p class="note">로그: <code>/home/obigo/aa__target/261230_1230_music_stop_bug/log_24_20261230-120902.dlt</code></p>
+</section>
+
+<section>
+<h2>발생 빈도 (저장 로그 11-26~12-30)</h2>
+<div class="tbl"><table>
+<tr><th>구분</th><th>횟수</th></tr>
+<tr><td>곡 시작</td><td>약 430번</td></tr>
+<tr><td>정지 지시가 재생보다 늦게 실행됨</td><td>15번 (약 30번에 1번)</td></tr>
+<tr><td>그중 실제로 멈춤</td><td><b>9번 (약 50번에 1번)</b>: Amazon Music 6, Spotify 3</td></tr>
+<tr><td>그중 0.4초 안에 다시 재생됨</td><td>6번 (재생 요청이 한 번 더 들어온 경우)</td></tr>
+</table></div>
+<ul>
+<li>12-01 로그에도 있으므로 HKMCCCNCMO-6224 수정과 무관.</li>
+<li>문제가 있을 때 저장한 로그가 많아 실제 빈도는 더 낮을 수 있음.</li>
+</ul>
+</section>
+
+<section>
+<h2>수정</h2>
+<p>파일: <code>src/media/renderers/obigo/gstreamer/gstreamer_renderer_impl.cc</code>, <code>PendingJob()</code>. 원칙은 <b>마지막에 들어온 요청이 우선</b>.</p>
+<pre>  // Play or pause was requested after this state was reserved: the last request
+  // wins.
+  if ((GST_STATE_PLAYING == state &amp;&amp; paused_) ||
+      (GST_STATE_PAUSED == state &amp;&amp; !paused_ &amp;&amp; !paused_by_buffering_)) {
+    LOG(INFO) &lt;&lt; __func__ &lt;&lt; &quot; - skip outdated state : &quot; &lt;&lt; static_cast&lt;int32_t&gt;(state);
+    return;
+  }</pre>
+<div class="tbl"><table>
+<tr><th>저장된 지시</th><th>마지막 요청</th><th>동작</th></tr>
+<tr><td>정지</td><td>재생</td><td><b>건너뜀</b> (이번 이슈)</td></tr>
+<tr><td>정지</td><td>일시정지</td><td>그대로 실행 → 멈춤 유지</td></tr>
+<tr><td>정지</td><td>재생, 버퍼링으로 멈춘 상태</td><td>그대로 실행 → 버퍼링 정지 유지</td></tr>
+<tr><td>재생</td><td>일시정지</td><td><b>건너뜀</b> (일시정지했는데 소리가 나는 반대 경우 방지)</td></tr>
+<tr><td>재생</td><td>재생</td><td>그대로 실행</td></tr>
+</table></div>
+<ul>
+<li>저장된 탐색은 이 조건보다 먼저 실행되므로 그대로 동작.</li>
+<li>재생을 건너뛰는 반대 경우는 저장 로그에 0건. 코드상 가능해 같은 자리에서 함께 막음.</li>
+</ul>
+<p><b>변수</b></p>
+<div class="tbl"><table>
+<tr><th>변수</th><th>뜻</th></tr>
+<tr><td><code>paused_</code></td><td>마지막 요청이 일시정지면 <code>true</code>, 재생이면 <code>false</code></td></tr>
+<tr><td><code>paused_by_buffering_</code></td><td>버퍼링 때문에 멈춘 상태면 <code>true</code></td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>요청에 시간을 붙이는 방법을 쓰지 않은 이유</h2>
+<div class="tbl"><table>
+<tr><th>방법</th><th>변경 범위</th><th>판단</th></tr>
+<tr><td>웹에서부터 시간을 붙임</td><td>브라우저 여러 단계와 프로세스 간 통신 형식(mojom)</td><td>복잡하고 Chromium 업그레이드 때 충돌 가능</td></tr>
+<tr><td>gstreamer 코드에서만 시간 기록</td><td>변수 2개 정도와 비교 코드</td><td>결과가 현재 수정과 같음</td></tr>
+<tr><td><code>paused_</code> 확인</td><td>조건 1개, 새 변수 없음</td><td><b>채택</b></td></tr>
+</table></div>
+<p>요청은 보낸 순서대로 도착해 한 스레드에서 처리되므로, 마지막 요청이 무엇인지는 <code>paused_</code>로 이미 알 수 있음. 요청하는 곳이 여러 스레드로 나뉘면 그때는 시간이나 순번이 필요함.</p>
+</section>
+
+<section>
+<h2>92 영향</h2>
+<div class="tbl"><table>
+<tr><th>재생 요청 시점</th><th>143에서 멈춤</th><th>92</th></tr>
+<tr><td>준비 완료를 처리하기 전</td><td>6건</td><td>막음 (<code>is_pending_jobs_</code> 조건이 있음)</td></tr>
+<tr><td>준비 완료를 처리한 직후</td><td>3건 (12-30 재현 포함)</td><td>막지 못함 (코드가 143과 같음)</td></tr>
+</table></div>
+<ul>
+<li>143은 <code>8986d3123d5</code>(GWUR-51, 2026-03-19)에서 이 조건이 빠져 더 자주 생기는 것으로 보임.</li>
+<li>92의 조건만 되살리면 두 번째 경우가 남으므로 현재 수정이 필요함.</li>
+<li>코드 비교로 판단한 것이며 92에서 실제로 멈춘 로그는 없음. 보고가 없으면 92는 수정하지 않는 것을 추천.</li>
+</ul>
+</section>
+
+<section>
+<h2>단말 확인 방법</h2>
+<ol>
+<li>Amazon Music이나 Spotify에서 다음 곡을 누르고 2~3초 재생되는지 본 뒤 다시 넘김. 100번 이상 반복.</li>
+<li>로그에 <code>skip outdated state : 3</code>(정지를 건너뜀)이 나온 뒤에도 재생이 계속되면 수정이 동작한 것. 약 30번에 1번 예상. <code>4</code>는 재생을 건너뛴 것.</li>
+<li>곡을 넘긴 직후 바로 일시정지했을 때 소리가 나지 않는지 확인.</li>
+<li>Video+와 Audio+에서 일시정지/재생, 탐색, 버퍼링 후 재생, 통화 후 복귀 확인 (두 앱 공통 코드).</li>
+</ol>
+<p class="note">YouTube Music은 곡을 이어 붙여 새로 시작하는 횟수가 적고, SoundCloud는 gstreamer를 쓰지 않아 재현 테스트에 맞지 않음.</p>
+</section>
+
+<section>
+<h2>남은 일</h2>
+<ol>
+<li>새 브랜치에 패치 적용: <code>/home/obigo/a_backup/6240/6240_fix_20261230_v2.diff</code></li>
+<li>빌드, 단말 확인, 커밋, PR.</li>
+<li>Jira 원인 설명 정정: "웹이 일시정지 → 재생을 요청"이 아니라 새 플레이어의 초기 정지 지시.</li>
+</ol>
+</section>
+</main>
+</body>
+</html>
